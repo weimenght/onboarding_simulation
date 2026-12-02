@@ -3671,7 +3671,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       return '<button type="button" role="tab" aria-selected="' + on + '" data-tab="' + tb.k + '" class="button-press flex-1 min-w-[90px] py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap ' +
         (on ? 'bg-deloitte-green text-black shadow-lg shadow-deloitte-green/20' : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white') + '"><i class="fa-solid ' + tb.icon + ' text-[11px]"></i><span>' + esc(tx(tb.k)) + '</span></button>';
     }).join('');
-    mob.className = 'max-w-md mx-auto grid gap-1 px-1.5 pt-1.5 grid-cols-' + Math.max(vis.length, 1);
+    mob.className = 'max-w-md mx-auto grid gap-1 px-1.5 pt-1.5';
+    mob.style.gridTemplateColumns = 'repeat(' + Math.max(vis.length, 1) + ', minmax(0, 1fr))';
     mob.innerHTML = vis.map(function (tb) {
       var on = tb.k === current;
       return '<button type="button" data-tab="' + tb.k + '" class="button-press py-1.5 flex flex-col items-center justify-center gap-1 ' + (on ? 'text-deloitte-green' : 'text-gray-400 hover:text-gray-200') + '"><i class="fa-solid ' + tb.icon + ' text-sm"></i><span class="text-[10px] font-bold leading-none">' + esc(tx(tb.k)) + '</span></button>';
