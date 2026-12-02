@@ -1168,7 +1168,7 @@ html[lang^="zh"] .sw-sec { letter-spacing: .04em; }
     return srcCache[id];
   }
   // Website version: each page is its own cached file (DL_SPLIT). Single-file version: pages are embedded.
-  function splitUrl(id) { var S = window.DL_SPLIT; return S && S.files[id] ? new URL(S.base + S.files[id], location.href).href : null; }
+  function splitUrl(id) { var S = window.DL_SPLIT; if (!S || !S.files[id]) return null; var url = new URL(S.base + S.files[id], location.href); if (id === 'admin') url.searchParams.set('v', '0601e7d'); return url.href; }
   function moduleUrl(id) {
     var su = splitUrl(id); if (su) return su;
     if (!urlCache[id]) {
