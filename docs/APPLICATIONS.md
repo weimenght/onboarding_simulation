@@ -33,3 +33,7 @@ The shared language selector supports EN, Simplified Chinese (zh-Hans) and Tradi
 ## Change checklist
 
 Verify active module resolution, deep links, back navigation, staff access, release switches, all affected locales, small-screen scrolling and big-screen readability. When replacing a versioned module, update all loaders/references and confirm a fresh and an already-open browser obtain the intended version. Do not infer that every module under m/ is an active route.
+
+## Shared route inventory
+
+The staff and participant shells now use a single cache-versioned route manifest; see [FOUNDATIONS](FOUNDATIONS.md). Preserve the participant subset and distinct shell access logic.
