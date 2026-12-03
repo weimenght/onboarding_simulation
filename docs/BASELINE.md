@@ -38,3 +38,7 @@ Established: 2026-12-03. Application baseline: [2828f41734c52c529e35f7c28c87dfb6
 | Medium | Programme governance | Confirm learning objectives, brand/usage approval, accessibility standards and privacy procedure with owner |
 
 The working principles and operations checklist are maintainer interpretations; owner approval of those principles, exact event procedures and governance is still outstanding. Do not represent this baseline as certification or as an official corporate policy. Keep this record current when decisions or behavior change.
+
+## Phase 1 technical foundations (review branch)
+
+Shared shell runtime and route inventory extracted without changing individual script bodies, event logic, database or hosting. Added static regression tests; browser verification and production deployment remain separate release gates. See [FOUNDATIONS](FOUNDATIONS.md). This does not resolve the wider reliability/security items above.
