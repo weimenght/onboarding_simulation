@@ -1,0 +1,44 @@
+# Event operations and release checklist
+
+This is a baseline operational checklist derived from the current interfaces and facilitator guide. Actual programme owners, rehearsal timing, reset approvals and retention responsibilities must be agreed before use.
+
+## Before the event
+
+- Confirm date, time zone and team count (24/36/48 schedule variant as appropriate), station venues, timings and facilitator roles.
+- Use staff sign-in to verify host and super-admin access. Confirm participant view, released activities, announcements, scores publication setting and desired language.
+- Validate actual printed QR codes and public entry routes on a phone; open the projection tools and check readability from the room.
+- Rehearse FastPass, D.Signal and both Knowledge Clash modes; verify correct question bank, timers and answer/score behavior with approved test data.
+- Rehearse Sunrise in the Sandbox first. Confirm official session/start time, role allocation, node materials, guide, live board, validation configuration and Commander replacement procedure. Do not use live answer values in shared docs.
+- Verify recovery plan, known-good code revision and event owner authorization before any reset or destructive action. Confirm the retention commitment and responsible operator.
+
+## During the event
+
+- Use the participant hub for announcements, released activities and pushed links. Staff enter station scores; publish rankings only when appropriate.
+- For Knowledge Clash Live, configure the round/team settings, enable the activity when needed, verify join/clock behavior, present and start questions, reveal results, and close the activity when finished. Keep it disabled when unused as intended by existing controls.
+- For Sunrise, set the real official start in Admin (Scale & Reset / Start new session), open the live board, brief one Commander per team and role-specific scanning. At approximately 45 minutes remind participants that hints are free. If a Commander device fails, use Admin Sunrise Release; verify another device can claim. For a stalled phone, try a normal reload before escalation; local progress recovery is not guaranteed across cleared storage or different devices.
+- If network or score synchronization fails, pause affected activities with the facilitator, avoid repeated destructive retries, record the problem and use a programme-approved manual contingency. Do not silently fabricate scores or bypass validation.
+
+## After the event
+
+- Confirm final scores, reconcile discrepancies and run the Sunrise debrief.
+- Turn off temporary live activities. Review links and participant visibility for the next event.
+- Follow the approved data retention procedure. The guide promises participant data deletion one week after the event; verify scope, ownership, execution and any authorized exception. Do not assume a reset satisfies retention.
+- Keep only approved aggregate learning/operational evidence; avoid publishing raw records. Record incidents and follow-up decisions in the appropriate restricted location.
+
+## Development release gate
+
+Record revision, scope, operator and evidence; mark checks pass/fail/not run.
+
+- [ ] All changed route/module references resolve; existing QR and legacy redirects still work.
+- [ ] Fresh and previously cached browser reach intended version.
+- [ ] Phone portrait, staff desktop/mobile and projected-screen layouts tested.
+- [ ] English, Simplified Chinese, Hong Kong Traditional Chinese tested on affected interfaces.
+- [ ] Consent, staff sign-in, host/super roles and participant permissions tested.
+- [ ] Event start/session, clocks, visibility, published rankings and applicable activity flow verified.
+- [ ] Reconnect, refresh, duplicate submissions and Commander recovery tested where affected.
+- [ ] Sandbox and test session do not affect production data.
+- [ ] Database changes, if any, reviewed, migrated and verified separately with a recovery plan.
+- [ ] Public domain checked after deployment; rollback revision recorded.
+- [ ] Documentation updated; unresolved failures disclosed before event use.
+
+For documentation-only releases, verify Markdown links, scope and commit diff; do not claim runtime tests or production readiness.
