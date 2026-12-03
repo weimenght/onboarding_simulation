@@ -45,3 +45,5 @@ The facilitator guide states participant data is deleted one week after an event
 ## Change control
 
 Record any schema changes as reproducible versioned migrations with rollback/forward compatibility. The 13 live migrations are recorded in Supabase but no local migration directory was visible. Recover and review migration history separately before modifying schema. Never reset real event data for testing. Validate participant/host/super authorization positively and negatively, with isolated approved fixtures. This document is an inventory, not a full access/security audit.
+
+The virtual opening uses a private singleton ceremony row and the opening_action RPC defined in db/virtual-opening.sql. Apply the SQL before releasing the portal routes. Phones can read the current state and contribute one tap to the matching round. Only hosts and super administrators can start or finish a round. Reads are polled while the ceremony is visible. The database serializes taps and calculates decay with its own clock. This feature stores no participant identifiers.

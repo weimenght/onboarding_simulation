@@ -462,7 +462,7 @@ body { font-family: Aptos, "Segoe UI Variable Text", "Segoe UI", -apple-system, 
 <div id="frames"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>window.DL_SPLIT = {"base":"../m/","files":{"hub":"hub.285642f4aa.html","game":"game.5ba5d443d3.html","sunrise":"sunrise.78efea1a2b.html","clue1":"clue1.7065f55350.html","clue2":"clue2.472b76012c.html","clue3":"clue3.60c8573343.html"}};</script>
+<script>window.DL_SPLIT = {"base":"../m/","files":{"opening":"opening.v7.html?view=participant","hub":"hub.285642f4aa.html?v=ec5fa77901","game":"game.5ba5d443d3.html","sunrise":"sunrise.78efea1a2b.html","clue1":"clue1.7065f55350.html","clue2":"clue2.472b76012c.html","clue3":"clue3.60c8573343.html"}};</script>
 
 <script>
 (function () {
@@ -499,8 +499,8 @@ body { font-family: Aptos, "Segoe UI Variable Text", "Segoe UI", -apple-system, 
   }
 
   // Pages the hub can open, each behind the super admin's switch.
-  var PAGES = { hub: null, game: 'drush', sunrise: 'sunrise', clue1: 'node1', clue2: 'node2', clue3: 'node3' };
-  var PATHS = { '': 'hub', 'a1': 'hub', 'hub': 'hub', 'game': 'game', 'sunrise': 'sunrise', 'diyiguan': 'clue1', 'niveldos': 'clue2', 'sankyu': 'clue3', 'clue1': 'clue1', 'clue2': 'clue2', 'clue3': 'clue3' };
+  var PAGES = { opening: null, hub: null, game: 'drush', sunrise: 'sunrise', clue1: 'node1', clue2: 'node2', clue3: 'node3' };
+  var PATHS = { opening: 'opening', '': 'hub', 'a1': 'hub', 'hub': 'hub', 'game': 'game', 'sunrise': 'sunrise', 'diyiguan': 'clue1', 'niveldos': 'clue2', 'sankyu': 'clue3', 'clue1': 'clue1', 'clue2': 'clue2', 'clue3': 'clue3' };
   var VIS_DEFAULT = { fastpass: true, bc: true, drush: true, sunrise: true, node1: false, node2: false, node3: false, top10: true, wall: true, links: true, kc: false };
   // Switches: the three node clue cards and Knowledge Clash (off = phones make no KC requests). Everything else is always shown.
   var VIS_SWITCHES = ['node1', 'node2', 'node3', 'kc'];
@@ -621,6 +621,10 @@ body { font-family: Aptos, "Segoe UI Variable Text", "Segoe UI", -apple-system, 
 
   window.DL = {
     __dl: 1,
+    openingAction: function (action, round, settings) {
+      if (!sb) return Promise.reject(new Error('Offline'));
+      return sb.rpc('opening_action', { action: action, expected_round: round, settings: settings || {} });
+    },
     url: function (r) { r = resolveRoute(r) || 'hub'; return SRCDOC ? baseHref() + '#/' + r + '?embed=1' : moduleUrl(r); },
     link: function (r) { return baseHref() + '#/' + r; },
     asset: function (p) { try { return new URL(p, baseHref()).href; } catch (e) { return p; } },
