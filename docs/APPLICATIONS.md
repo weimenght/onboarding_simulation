@@ -37,3 +37,5 @@ Verify active module resolution, deep links, back navigation, staff access, rele
 ## Virtual opening
 
 Staff open **Opening controls** or **Opening big screen** under Stations. The participant hub links to **Virtual opening** at /A1/#/opening. Start a round to enable phone taps. Effort decays until the target is reached. The curtain then opens fully and stays open until staff restart. The projector operator can enable the adaptive soundtrack and enter fullscreen.
+
+The curtain reveals the FY27 A1 program map. Staff choose the projected map language and toggle seven participant map areas in Opening controls. After the reveal, phones show the grayscale map with their own EN/中文 selector. Restarting a round clears its lighting.
