@@ -89,7 +89,7 @@ body[data-view=stage] main{max-width:min(100%,calc(77vh * 16 / 9 + 64px))}
 .stage:fullscreen .piece::before{box-shadow:none}
 .stage:fullscreen .glint::before{background:radial-gradient(white 20%,#fff2a5 72%,transparent 97%)}
 .stage #reveal{padding:0;display:block;background:radial-gradient(ellipse at center,#344d3e,#101e22 72%)}.stage #reveal{display:flex;justify-content:center;isolation:isolate;overflow:hidden}.stage #reveal:before{content:"";position:absolute;inset:-4%;z-index:-1;background:linear-gradient(#07171399,#071713aa),url(program-map.svg) center/cover;filter:blur(12px)}
-#stageMap{display:block;height:100%;width:auto;aspect-ratio:1090/2473;max-width:100%;pointer-events:none}
+#stageMap{display:block;width:100%;height:100%;pointer-events:auto}
 #phoneMap{display:block;width:100%;aspect-ratio:1090/2473}#participant.map-open{padding:10px}#participant.map-open>h1,#participant.map-open>#tap,#participant.map-open>.progress,#participant.map-open>#count{display:none}
 .map-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}.map-tools select{padding:8px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:8px}.area-list{display:flex;flex-wrap:wrap;gap:6px}.area-list button{font-size:12px}.area-list button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
 </style></head><body>
@@ -320,6 +320,124 @@ for(const [id,en,zh] of places){
   button.onclick=()=>request('light',{area:id,on:!state.lit?.includes(id)});
   $('#areas').append(button);
 }
+// Compose the wall map from the same illustrated terrain and bilingual sprites as the phone.
+function prepareWallMap(svg){
+  if(svg.hasAttribute('data-wide'))return;
+  svg.setAttribute('data-wide','');
+  svg.setAttribute('viewBox','0 0 1920 1080');
+  const doc=svg.ownerDocument;
+  function node(tag,attrs,parent){
+    const el=doc.createElementNS(svg.namespaceURI,tag);
+    for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+    parent.append(el);
+    return el;
+  }
+  const defs=svg.querySelector('defs');
+  const ground=svg.querySelector('.ground');
+  ground.replaceChildren();
+  const fade=node('linearGradient',{id:'terrainBlend'},defs);
+  node('stop',{offset:0,'stop-color':'white','stop-opacity':0},fade);
+  node('stop',{offset:'.13','stop-color':'white'},fade);
+
+  // Overlap three windows onto the northern park, lake and southern entrance.
+  for(const [x,offset,width] of [[0,0,712],[615,435,725],[1245,855,675]]){
+    const tile=node('g',{},ground);
+    if(x){
+      const id='join'+x;
+      const mask=node('mask',{id,maskUnits:'userSpaceOnUse',x,y:0,width,height:1080},defs);
+      node('rect',{x,y:0,width,height:1080,fill:'url(#terrainBlend)'},mask);
+      tile.setAttribute('mask','url(#'+id+')');
+    }
+    const panel=node('svg',{x,y:0,width,height:1080,viewBox:'0 '+offset+' 750 770',preserveAspectRatio:'xMidYMid slice'},tile);
+
+    node('use',{href:'#a0'},panel);
+  }
+  // Coordinates are in half-resolution wall pixels. Paired language sprites share a position.
+  const positions={
+    time:[[112,179,174]],castle:[[350,115,295]],future:[[66,576,300],[356,551,108],[500,467,110],[102,427,119],[210,890,110],[458,799,130]],
+    evp:[[882,392,330],[1092,718,112],[1080,229,115],[757,305,123],[819,799,108]],
+    forest:[[1330,48,280],[1660,170,148]],street:[[1358,441,348]],entry:[[1590,838,114]],
+    title:[[656,38,424]]
+  };
+  for(const [area,positionsForArea] of Object.entries(positions)){
+    const group=svg.querySelector('.'+area);
+    let index=-1;
+    for(const use of group.children){
+      if(!use.classList.contains('zh'))index++;
+      const [x,y,width]=positionsForArea[index];
+      const original=doc.getElementById(use.getAttribute('href').slice(1));
+      use.setAttribute('transform','translate('+x+' '+y+') scale('+width/Number(original.getAttribute('width'))+')');
+    }
+  }
+}
+// The supplied landmark names are baked into the artwork. Frame clean details
+// from each illustration, and put the name in an accessible interactive label.
+function prepareLandmarks(svg){
+  if(svg.dataset.interactive)return;
+  svg.dataset.interactive='true';
+  const doc=svg.ownerDocument;
+  const el=(tag,attrs,parent)=>{
+    const item=doc.createElementNS(svg.namespaceURI,tag);
+    for(const [k,v] of Object.entries(attrs))item.setAttribute(k,v);
+    parent.append(item);return item;
+  };
+  const crops={
+    time:['a1',65,0,59,59],castle:['a2',91,14,194,194],
+    future:['a4',31,4,220,220],evp:['a11',60,5,220,220],
+    forest:['a17',166,7,151,151],street:['a20',239,70,103,103],
+    entry:['a0',500,1250,166,166]
+  };
+  const wide=svg.hasAttribute('data-wide');
+  const bubble=el('g',{'pointer-events':'none',display:'none'},svg);
+  const box=el('rect',{fill:'#111b23',stroke:'#a3c964','stroke-width':2,rx:12},bubble);
+  const label=el('text',{'text-anchor':'middle',fill:'white','font-family':'system-ui,sans-serif','font-weight':700,'font-size':wide?28:36},bubble);
+  let active=null;
+  const close=()=>{active=null;bubble.setAttribute('display','none')};
+  const names=(en,zh)=>svg.dataset.lang==='zh'?zh:en;
+  const update=()=>{
+    if(!active)return;
+    const {en,zh,group}=active;
+    label.textContent=names(en,zh);
+    const width=label.getComputedTextLength()+36;
+    const maxX=wide?1920:1090;
+    const x=Math.min(maxX-width/2-10,Math.max(10+width/2,active.x));
+    const y=Math.max(60,active.y-10);
+    bubble.setAttribute('transform','translate('+x+' '+y+')');
+    box.setAttribute('x',-width/2);box.setAttribute('y',-46);box.setAttribute('width',width);box.setAttribute('height',54);
+  };
+  for(const [id,en,zh] of places){
+    const group=svg.querySelector('.'+id), source=group.querySelector('use');
+    const transform=source.transform.baseVal.consolidate().matrix;
+    const asset=doc.getElementById(source.getAttribute('href').slice(1));
+    const width=Number(asset.getAttribute('width'))*transform.a;
+    const height=Number(asset.getAttribute('height'))*transform.d;
+    const size=Math.max(72,Math.min(width*.77,wide?175:238));
+    const x=transform.e+width/2,y=transform.f+height*.45;
+    for(const use of group.querySelectorAll('use.en,use.zh'))use.remove();
+    if(id==='time')source.remove();
+    const [ref,cx,cy,cw,ch]=crops[id];
+    const clip=el('clipPath',{id:'circle-'+id},svg.querySelector('defs'));
+    el('circle',{cx:x,cy:y,r:size/2},clip);
+    el('circle',{cx:x,cy:y,r:size/2+4,fill:'#e5efcd',stroke:'#425d43','stroke-width':3},group);
+    const windowGroup=el('g',{'clip-path':'url(#circle-'+id+')'},group);
+    const icon=el('svg',{x:x-size/2,y:y-size/2,width:size,height:size,viewBox:[cx,cy,cw,ch].join(' ')},windowGroup);
+    el('use',{href:'#'+ref},icon);
+    group.setAttribute('tabindex','0');group.setAttribute('role','button');
+    group.style.cursor='pointer';
+    const toggle=(event)=>{
+      event.stopPropagation();
+      if(active?.group===group){close();return}
+      active={group,en,zh,x,y:y-size/2};bubble.removeAttribute('display');update();
+    };
+    group.addEventListener('click',toggle);
+    group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e)}});
+    const sync=()=>group.setAttribute('aria-label',names(en,zh));
+    new MutationObserver(sync).observe(svg,{attributes:true,attributeFilter:['data-lang']});sync();
+  }
+  svg.addEventListener('click',close);
+  svg.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  new MutationObserver(update).observe(svg,{attributes:true,attributeFilter:['data-lang']});
+}
 function renderMap(open){
   const phone=mode==='participant';
   $('#phoneAtlas').hidden=!open;
@@ -329,8 +447,11 @@ function renderMap(open){
   const lit=state.lit || [];
   const svg=mapObject.contentDocument?.documentElement;
   if(svg && svg.localName==='svg'){
+    if(!phone)prepareWallMap(svg);
     svg.classList.toggle('phone',phone);
-    svg.dataset.lang=phone?$('#phoneLang').value:$('#stageLang').value;
+    const nextLang=phone?$('#phoneLang').value:$('#stageLang').value;
+    if(svg.dataset.lang!==nextLang)svg.dataset.lang=nextLang;
+    prepareLandmarks(svg);
     svg.dataset.lit=lit.join(' ');
   }
   for(const button of $('#areas').children){
