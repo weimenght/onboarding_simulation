@@ -45,7 +45,7 @@ begin
   elsif action='language' and settings->>'lang' in ('en','zh') and expected_round=s.round then
     update opening_private.ceremony set map_lang=settings->>'lang' where singleton = true returning * into s;
   elsif action='light' and expected_round=s.round and s.round>0 and s.total=s.goal then
-    if settings->>'area' not in ('time','castle','future','evp','forest','street','entry')
+    if settings->>'area' not in ('time','castle','future','evp','forest','street','entry','future01','future02','future03','future04','future05','evp01','evp02','evp03','evp04','forest01')
        or jsonb_typeof(settings->'on') is distinct from 'boolean' or settings->>'area' is null then
       raise exception 'Invalid map area';
     end if;

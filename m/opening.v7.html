@@ -304,11 +304,25 @@ function render(){
   renderMap(complete && revealReady(state));
 }
 const places=[
- ['time','Timesheet','Timesheet'],['castle','Magic Castle','魔法城堡'],
- ['future','Future World','未来勤世界'],['evp','EVP Treasure Hunt','EVP 寻宝之旅'],
- ['forest','Ethics Forest','职业道德森林'],['street','Deloitte China Street','德勤中国大街'],
+ ['time','Timesheet','Timesheet'],['castle','Magic Next','魔法城堡'],
+ ['future','Future Fantasy','未来勤世界'],['evp','EVP Treasure Island','EVP 寻宝之旅'],
+ ['forest','Ethics Woodland','职业道德森林'],['street','Deloitte Main Street','德勤中国大街'],
  ['entry','Entrance','入口']
 ];
+// Sprite references correspond to the individual FY27 A1 secondary-menu illustrations.
+const activities=[
+ ['future01','People on the podium','人物领奖台','future','a6'],
+ ['future02','Flag platform','旗帜平台','future','a7'],
+ ['future03','Digital globe','数字地球','future','a8'],
+ ['future04','Learning center','学习中心','future','a9'],
+ ['future05','Robot','机器人','future','a10'],
+ ['evp01','Impact Every Day','每天创造影响','evp','a13'],
+ ['evp02','Teamwork','团队协作','evp','a14'],
+ ['evp03','Digital explorer','数字探索者','evp','a15'],
+ ['evp04','VR explorer','虚拟现实探索者','evp','a16'],
+ ['forest01','Woodland clearing','林间空地','forest','a19']
+];
+const mapPieces=places.flatMap(place=>[place,...activities.filter(activity=>activity[3]===place[0])]);
 const mapObject=$(mode==='participant'?'#phoneMap':'#stageMap');
 let readyMap=null;
 mapObject.style.visibility='hidden';
@@ -325,7 +339,7 @@ mapObject.data='program-map.svg';
 $('#phoneLang').value=language.startsWith('zh')?'zh':'en';
 $('#phoneLang').onchange=()=>renderMap(revealReady(state));
 $('#stageLang').onchange=()=>request('language',{lang:$('#stageLang').value});
-for(const [id,en,zh] of places){
+for(const [id,en,zh] of mapPieces){
   const button=document.createElement('button');
   button.textContent=language.startsWith('zh')?tr(zh):en;
   button.dataset.area=id;
@@ -444,6 +458,16 @@ function prepareLandmarks(svg){
     parent.append(item);return item;
   };
   svg.querySelector('.title')?.remove();
+  const rules=[];
+  for(const [id,,,parent,ref] of activities){
+    const region=svg.querySelector('.'+parent);
+    const sprite=region.querySelector('use[href="#'+ref+'"]');
+    const group=el('g',{class:'area '+id},svg);
+    region.after(group);
+    group.append(sprite);
+    rules.push('svg.phone[data-lit~="'+id+'"] .'+id+'{filter:none}');
+  }
+  el('style',{},svg).textContent=rules.join('');
   const wide=svg.hasAttribute('data-wide');
   const bubble=el('g',{'pointer-events':'none',display:'none'},svg);
   const box=el('rect',{fill:'#111b23',stroke:'#a3c964','stroke-width':2,rx:12},bubble);
@@ -462,7 +486,7 @@ function prepareLandmarks(svg){
     bubble.setAttribute('transform','translate('+x+' '+y+')');
     box.setAttribute('x',-width/2);box.setAttribute('y',-46);box.setAttribute('width',width);box.setAttribute('height',54);
   };
-  for(const [id,en,zh] of places){
+  for(const [id,en,zh] of mapPieces){
     const group=svg.querySelector('.'+id), source=group.querySelector('use');
     const transform=source.transform.baseVal.consolidate().matrix;
     const asset=doc.getElementById(source.getAttribute('href').slice(1));
@@ -470,9 +494,11 @@ function prepareLandmarks(svg){
     const height=Number(asset.getAttribute('height'))*transform.d;
     const size=Math.max(72,Math.min(width*.77,wide?175:238));
     const x=transform.e+width/2,y=transform.f+height*.45;
-    for(const use of group.querySelectorAll('use.en,use.zh'))use.remove();
-    if(id==='time')source.remove();
-    installBuilding(group,id,x,y+size*.35,size*1.4);
+    if(!activities.some(activity=>activity[0]===id)){
+      for(const use of group.querySelectorAll('use.en,use.zh'))use.remove();
+      if(id==='time')source.remove();
+      installBuilding(group,id,x,y+size*.35,size*1.4);
+    }
     group.setAttribute('tabindex','0');group.setAttribute('role','button');
     group.style.cursor='pointer';
     const toggle=(event)=>{
@@ -498,7 +524,7 @@ function renderMap(open){
   const lit=state.lit || [];
   const svg=readyMap;
   if(svg){
-    const allLit=places.every(([id])=>lit.includes(id));
+    const allLit=mapPieces.every(([id])=>lit.includes(id));
     svg.classList.toggle('phone',(phone || mode==='mapadmin') && !allLit);
     const nextLang=phone?$('#phoneLang').value:$('#stageLang').value;
     if(svg.dataset.lang!==nextLang)svg.dataset.lang=nextLang;
