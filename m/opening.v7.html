@@ -358,6 +358,13 @@ function prepareLandmarks(svg){
     for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
     parent.append(node);return node;
   }
+  const lighting=add('style',{},svg);
+  lighting.textContent=`
+    .ground { transition: filter 1.6s ease; }
+    .region .color, .phone .region.lit .color { display:inline; opacity:0; transition:opacity .8s ease; }
+    .region.lit .color, .phone .region.lit .color { opacity:1; }
+    @media (prefers-reduced-motion:reduce) { .region .color, .ground { transition:none; } }
+  `;
   const bubble=add('g',{'pointer-events':'none',display:'none'},svg);
   const box=add('rect',{fill:'#101820',stroke:'#86bc25','stroke-width':1,rx:5},bubble);
   const label=add('text',{'text-anchor':'middle',fill:'white','font-family':'system-ui,sans-serif','font-weight':650,'font-size':fontSize},bubble);
@@ -407,9 +414,9 @@ function renderMap(open){
     const counter=confirmed+' / '+mapPieces.length+(language.startsWith('zh')?' 已点亮':' lit');
     if($('#litCount').textContent!==counter)$('#litCount').textContent=counter;
     const ground=svg.querySelector('.ground');
-    const filter=(phone || mode==='mapadmin') && !allLit?'grayscale(1)':'none';
+    const filter=!allLit?'grayscale(1)':'none';
     if(ground.style.filter!==filter)ground.style.filter=filter;
-    svg.classList.toggle('phone',(phone || mode==='mapadmin') && !allLit);
+    svg.classList.toggle('phone',!allLit);
     const nextLang=phone?$('#phoneLang').value:$('#stageLang').value;
     if(svg.dataset.lang!==nextLang)svg.dataset.lang=nextLang;
     if(svg.dataset.lit!==lit.join(' ')){
