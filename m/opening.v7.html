@@ -26,7 +26,10 @@ body[data-view=participant] main{max-width:420px;padding-top:clamp(24px,8vh,72px
 .pleat::after{content:"";position:absolute;inset:0;opacity:var(--depth,0);
   background:linear-gradient(92deg,#091506a8 0%,#14230eb0 12%,transparent 32%,#cde0a73d 46%,transparent 62%,#101c0f78 81%,#091306bc 100%)}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size}
-.piece{position:absolute;bottom:0;width:var(--width);height:var(--height);border-radius:35%;background:linear-gradient(130deg,#fff9,var(--tint) 40%,var(--tint) 72%,#fff7);animation:confetti-arc var(--duration) linear var(--delay) both}
+.piece{position:absolute;bottom:0;width:var(--width);height:var(--height);border-radius:35%;animation:confetti-arc var(--duration) linear var(--delay) both}
+.piece::before{content:"";display:block;width:100%;height:100%;border-radius:20%;background:linear-gradient(125deg,var(--tint) 20%,white 43%,var(--tint) 62%,#fff 95%);box-shadow:0 0 3px var(--tint);animation:foil-turn var(--flutter) ease-in-out infinite alternate}
+.glint::before{width:160%;height:160%;background:#fff6cb;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 60%,50% 100%,40% 61%,0 50%,40% 40%)}
+@keyframes foil-turn{from{transform:rotateY(68deg) rotateZ(-15deg);opacity:.65}to{transform:rotateY(-18deg) rotateZ(22deg);opacity:1}}
 @keyframes confetti-arc{
   0%{opacity:0;transform:translate(0,0) rotate(0deg)}
   7%{opacity:.95}
@@ -280,24 +283,25 @@ function render(){
   $('#headline').textContent=state.title;$('#subtitle').textContent=state.message;let valid='';try{const u=new URL(state.photo);if(['https:','http:'].includes(u.protocol))valid=u.href}catch{}$('#reveal').style.backgroundImage=valid?`url(${JSON.stringify(valid)})`:'';$('#reveal').style.color=valid?'transparent':''}
 function celebrate(){
   if(reduceMotion.matches || mode==='participant') return;
-  const layer=$('.confetti'), palette=['#aaca67','#7ddac9','#f1d9a0','#dfebf0'];
+  const layer=$('.confetti'), palette=['#a8e04b','#56dbbc','#ffd778','#e9f5ff'];
   const pieces=document.createDocumentFragment();
-  for(let i=0;i<64;i++){
+  for(let i=0;i<180;i++){
     const side=i%2===0?1:-1, reach=12+Math.random()*37;
     const piece=document.createElement('i');
-    piece.className='piece';
+    piece.className=i%8===0?'piece glint':'piece';
     piece.style.left=(side===1?3+Math.random()*10:87+Math.random()*10)+'%';
-    const width=2+Math.random()*2.4;
+    const width=3+Math.random()*3.5;
+    const wave=Math.floor(i/60);
     const style={'--width':width+'px','--height':width*(1+Math.random()*2)+'px',
-      '--tint':palette[i%4],'--peak-x':side*reach*.65+'cqw','--end-x':side*reach+'cqw',
+      '--tint':palette[Math.floor(Math.random()*palette.length)],'--peak-x':side*reach*.65+'cqw','--end-x':side*reach+'cqw',
       '--peak-y':-(34+Math.random()*59)+'cqh','--spin':side*(60+Math.random()*230)+'deg',
-      '--duration':(2.4+Math.random()*1.7)+'s','--delay':Math.random()*.36+'s'};
+      '--duration':(2.4+Math.random()*1.7)+'s','--delay':(wave*.52+Math.random()*.32)+'s','--flutter':(.7+Math.random()*.7)+'s'};
     for(const [key,value] of Object.entries(style)) piece.style.setProperty(key,value);
     pieces.appendChild(piece);
   }
   const batch=[...pieces.children];
   layer.replaceChildren(pieces);
-  setTimeout(()=>batch.forEach(piece=>piece.remove()),4600);
+  setTimeout(()=>batch.forEach(piece=>piece.remove()),5600);
 }
 function view(v){
   document.body.dataset.view=v;
