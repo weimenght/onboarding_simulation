@@ -41,21 +41,21 @@ begin
       goal=(settings->>'goal')::integer, decay=(settings->>'decay')::numeric,
       title=left(settings->>'title',200), message=left(settings->>'message',500),
       photo=left(settings->>'photo',2048), updated=now_ms, "lastTap"=0, "completedAt"=0
-      returning * into s;
+      where singleton = true returning * into s;
   elsif action='language' and settings->>'lang' in ('en','zh') and expected_round=s.round then
-    update opening_private.ceremony set map_lang=settings->>'lang' returning * into s;
+    update opening_private.ceremony set map_lang=settings->>'lang' where singleton = true returning * into s;
   elsif action='light' and expected_round=s.round and s.round>0 and s.total=s.goal then
     if settings->>'area' not in ('time','castle','future','evp','forest','street','entry')
        or jsonb_typeof(settings->'on') is distinct from 'boolean' or settings->>'area' is null then
       raise exception 'Invalid map area';
     end if;
     update opening_private.ceremony set lit=array_remove(s.lit,settings->>'area') ||
-      case when (settings->>'on')::boolean then array[settings->>'area'] else '{}'::text[] end returning * into s;
+      case when (settings->>'on')::boolean then array[settings->>'area'] else '{}'::text[] end where singleton = true returning * into s;
   elsif action in ('finish','tap') and s.round > 0 and expected_round=s.round and s.total<s.goal then
     s.total := case when action='finish' then s.goal else least(s.goal,
       greatest(0,s.total-greatest(0,now_ms-s.updated)*s.decay/1000)+1) end;
     update opening_private.ceremony set total=s.total, updated=now_ms, "lastTap"=now_ms,
-      "completedAt"=case when s.total=s.goal then now_ms else 0 end returning * into s;
+      "completedAt"=case when s.total=s.goal then now_ms else 0 end where singleton = true returning * into s;
   end if;
   return (to_jsonb(s)-'singleton') || jsonb_build_object('running',s.round>0,'serverTime',now_ms);
 end;

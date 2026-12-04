@@ -3570,7 +3570,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function sb() { try { return supabaseClient; } catch (e) { return null; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var TX = {
-    zh: { openingHost: '开幕式控制台', openingStage: '开幕式大屏', scores: '计分', portal: '学员端', results: '成绩', settings: '设置',
+    zh: { programMap: '活动地图', openingHost: '开幕式控制台', openingStage: '开幕式大屏', scores: '计分', portal: '学员端', results: '成绩', settings: '设置',
       secStation: '站点计分', secSunrise: 'Sunrise', secSession: '场次', secScale: '队伍数量', secFp: 'FastPass 场地与时间', secDanger: '危险操作',
       dangerP: '清空得分、留言墙或全部数据。每项都需二次确认。',
       editElsewhere: '勤业智库题目与信号解密词库，请在各自的站点页面内编辑。',
@@ -3578,7 +3578,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       sw: { node1: ['节点一 线索卡', '在 Sunrise 页面内显示为标签'], node2: ['节点二 线索卡', '在 Sunrise 页面内显示为标签'], node3: ['节点三 线索卡', '在 Sunrise 页面内显示为标签'], kc: ['勤业智库抢答', '开启后学员手机才会连接抢答'] },
       lkH: '推送链接', lkP: '链接会出现在学员门户，点击在新标签页打开。', lkTitle: '标题（中文）', lkTitleEn: '标题（英文，可选）', lkUrl: '链接', lkPush: '推送', lkPushing: '推送中…',
       lkShown: '显示中', lkHidden: '已隐藏', lkRepush: '重新推送', lkDel: '删除', lkConfirm: '再点一次删除', lkEmpty: '还没有推送过链接', lkErrTitle: '请填写标题', lkErrUrl: '请填写有效链接（http/https）', lkErr: '操作失败，请重试' },
-    en: { openingHost: 'Opening controls', openingStage: 'Opening big screen', scores: 'Scores', portal: 'Portal', results: 'Results', settings: 'Settings',
+    en: { programMap: 'Program Map', openingHost: 'Opening controls', openingStage: 'Opening big screen', scores: 'Scores', portal: 'Portal', results: 'Results', settings: 'Settings',
       secStation: 'Station scores', secSunrise: 'Sunrise', secSession: 'Session', secScale: 'Team count', secFp: 'FastPass rooms and times', secDanger: 'Danger zone',
       dangerP: 'Clear scores, the message wall or everything. Each asks you to confirm.',
       editElsewhere: 'Knowledge Clash questions and D.Signal words are edited on their own station screens.',
@@ -3610,7 +3610,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   var scale = $('activeScaleIndicatorBadge') ? $('activeScaleIndicatorBadge').closest('.rounded-xl') : null;
 
   var openingLinks = el('<div class="' + card + ' flex flex-wrap gap-4"></div>');
-  [['openinghost','openingHost'],['openingstage','openingStage']].forEach(function (item) {
+  [['openinghost','openingHost'],['programmap','programMap'],['openingstage','openingStage']].forEach(function (item) {
     var link = document.createElement('a');
     link.href = '../#/' + item[0];
     link.target = item[0] === 'openingstage' ? '_blank' : '_top';

@@ -92,6 +92,8 @@ body[data-view=stage] main{max-width:min(100%,calc(77vh * 16 / 9 + 64px))}
 #stageMap{display:block;width:100%;height:100%;pointer-events:auto}
 #phoneMap{display:block;width:100%;aspect-ratio:1090/2473}#participant.map-open{padding:10px}#participant.map-open>h1,#participant.map-open>#tap,#participant.map-open>.progress,#participant.map-open>#count{display:none}
 .map-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}.map-tools select{padding:8px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:8px}.area-list{display:flex;flex-wrap:wrap;gap:6px}.area-list button{font-size:12px}.area-list button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+body[data-view=mapadmin] .audio-controls,body[data-view=mapadmin] #stage .actions,body[data-view=mapadmin] .curtain,body[data-view=mapadmin] .progress{display:none}
+@media(min-width:781px){body[data-view=mapadmin] main{grid-template-columns:minmax(0,1fr) minmax(290px,345px)}}
 </style></head><body>
 <header><span class="brand"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 5c3-2 6-2 8-2 0 3-1 7-4 10l-4 3-6-6 6-5zm2 2a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM7 10l-4 1 3-5 6-1-5 5zm7 7 5-5-1 6-5 3 1-4zM6 14l4 4-6 3 2-7z"/></svg></span>Deloitte<b>Land</b></span><button id="back">Back to hub</button>
 <div class="audio-controls"><button id="music">Enable music</button><label>Volume <input id="volume" type="range" min="0" max="100" value="65" aria-label="Music volume"></label></div></header>
@@ -111,7 +113,7 @@ body[data-view=stage] main{max-width:min(100%,calc(77vh * 16 / 9 + 64px))}
 <label hidden>Reveal headline<input id="title" value="A New Beginning"></label>
 <label hidden>Reveal subtitle<input id="message" value="Welcome to our grand opening."></label>
 <label hidden>Image URL (optional)<input id="photo" type="url"></label></details>
-<div class="actions"><button class="primary" id="start">Start opening</button><button id="finish">Open completely</button><button id="simulate">Simulate crowd</button></div><div class="map-tools"><b>Program map</b><select id="stageLang" aria-label="Map language"><option value="en">EN</option><option value="zh">中文</option></select></div><div id="areas" class="area-list"></div></section></main><script>
+<div class="actions"><button class="primary" id="start">Start opening</button><button id="finish">Open completely</button><button id="simulate">Simulate crowd</button></div></section><section id="mapControls" class="host hidden"><div class="map-tools"><b>Program map</b><select id="stageLang" aria-label="Map language"><option value="en">EN</option><option value="zh">中文</option></select></div><div id="areas" class="area-list"></div></section></main><script>
 const $ = s => document.querySelector(s);
 const portal = window.parent.DL;
 const mode = new URLSearchParams(location.search).get('view') || 'participant';
@@ -487,7 +489,7 @@ function renderMap(open){
   const svg=mapObject.contentDocument?.documentElement;
   if(svg && svg.localName==='svg'){
     if(!phone)prepareWallMap(svg);
-    svg.classList.toggle('phone',phone);
+    svg.classList.toggle('phone',phone || mode==='mapadmin');
     const nextLang=phone?$('#phoneLang').value:$('#stageLang').value;
     if(svg.dataset.lang!==nextLang)svg.dataset.lang=nextLang;
     prepareLandmarks(svg);
@@ -500,7 +502,7 @@ function renderMap(open){
 }
 
 function celebrate(){
-  if(reduceMotion.matches || mode==='participant') return;
+  if(reduceMotion.matches || mode==='participant' || mode==='mapadmin') return;
   const layer=$('.confetti'), palette=['#a8e04b','#56dbbc','#ffd778','#e9f5ff'];
   const pieces=document.createDocumentFragment();
   for(let i=0;i<180;i++){
@@ -525,6 +527,7 @@ function celebrate(){
 }
 function view(v){
   document.body.dataset.view=v;
+  $('#mapControls').classList.toggle('hidden',v!=='mapadmin');
   if(v==='participant') $('#participant').insertBefore($('.progress'),$('#count'));
   $('#openStage').hidden=v!=='host';
   $('#stage').classList.toggle('hidden',v==='participant');
@@ -533,7 +536,7 @@ function view(v){
 }
 $('#tap').onclick=()=>{add(1,true);$('#tap').classList.add('pressed');clearTimeout(window.pressTimer);window.pressTimer=setTimeout(()=>$('#tap').classList.remove('pressed'),85);};$('#start').onclick=()=>{const goal=Number($('#goal').value);if(!Number.isInteger(goal)||goal<1||goal>1000000){$('#goal').reportValidity();return}const decay=Number($('#decay').value);if(!Number.isFinite(decay)||decay<0.1||decay>10000){$('#decay').reportValidity();return}request('start',{goal,decay,title:$('#title').value,message:$('#message').value,photo:$('#photo').value})};$('#finish').onclick=()=>request('finish');$('#simulate').onclick=()=>{if(simulation){clearInterval(simulation);simulation=null;$('#simulate').textContent=tr(tr('Simulate crowd'))}else{simulation=setInterval(()=>{add(1+Math.floor(Math.random()*4));if(state.total>=state.goal){clearInterval(simulation);simulation=null;$('#simulate').textContent=tr(tr('Simulate crowd'))}},400);$('#simulate').textContent=tr(tr('Stop simulation'))}};$('#openStage').onclick=()=>portal.go('openingstage',{newTab:true});
 $('#back').onclick=()=>portal.go('hub');
-$('#stageFull').onclick=()=>$('#theatre').requestFullscreen?.();$('#goal').value=state.goal;$('#decay').value=state.decay;$('#title').value=state.title;$('#message').value=state.message;$('#photo').value=state.photo;view(['stage','host'].includes(mode)?mode:'participant');render();poll();setInterval(render,250);requestAnimationFrame(paintCurtain);
+$('#stageFull').onclick=()=>$('#theatre').requestFullscreen?.();$('#goal').value=state.goal;$('#decay').value=state.decay;$('#title').value=state.title;$('#message').value=state.message;$('#photo').value=state.photo;view(['stage','host','mapadmin'].includes(mode)?mode:'participant');render();poll();setInterval(render,250);requestAnimationFrame(paintCurtain);
 // V6: original adaptive orchestral score. No external audio assets.
 let audio,master,ensemble,bus,wet,noiseBuffer,enabled=false,nextBeat=0,beat=0,tempo=66,energy=0,trend=0,previous=0,audioRound=null,resolveAt=null,resolved=false;
 const musicButton=$('#music'),volume=$('#volume'),voices=new Set();
