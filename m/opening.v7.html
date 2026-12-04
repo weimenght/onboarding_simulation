@@ -332,31 +332,16 @@ function prepareWallMap(svg){
     parent.append(el);
     return el;
   }
-  const defs=svg.querySelector('defs');
+  // One uninterrupted section of the original park, from the northern paths to the southern inlet.
   const ground=svg.querySelector('.ground');
   ground.replaceChildren();
-  const fade=node('linearGradient',{id:'terrainBlend'},defs);
-  node('stop',{offset:0,'stop-color':'white','stop-opacity':0},fade);
-  node('stop',{offset:'.13','stop-color':'white'},fade);
-
-  // Overlap three windows onto the northern park, lake and southern entrance.
-  for(const [x,offset,width] of [[0,0,712],[615,435,725],[1245,855,675]]){
-    const tile=node('g',{},ground);
-    if(x){
-      const id='join'+x;
-      const mask=node('mask',{id,maskUnits:'userSpaceOnUse',x,y:0,width,height:1080},defs);
-      node('rect',{x,y:0,width,height:1080,fill:'url(#terrainBlend)'},mask);
-      tile.setAttribute('mask','url(#'+id+')');
-    }
-    const panel=node('svg',{x,y:0,width,height:1080,viewBox:'0 '+offset+' 750 770',preserveAspectRatio:'xMidYMid slice'},tile);
-
-    node('use',{href:'#a0'},panel);
-  }
-  // Coordinates are in half-resolution wall pixels. Paired language sprites share a position.
+  const terrain=node('svg',{width:1920,height:1080,viewBox:'0 295 750 620',preserveAspectRatio:'none'},ground);
+  node('use',{href:'#a0'},terrain);
   const positions={
-    time:[[112,179,174]],castle:[[350,115,295]],future:[[66,576,300],[356,551,108],[500,467,110],[102,427,119],[210,890,110],[458,799,130]],
-    evp:[[882,392,330],[1092,718,112],[1080,229,115],[757,305,123],[819,799,108]],
-    forest:[[1330,48,280],[1660,170,148]],street:[[1358,441,348]],entry:[[1590,838,114]],
+    time:[[120,116,148]],castle:[[1325,60,278]],
+    future:[[50,485,280],[340,422,100],[680,220,108],[405,160,110],[420,650,115],[668,527,120]],
+    evp:[[1390,590,285],[1720,582,102],[1685,372,102],[1022,389,100],[1455,798,111]],
+    forest:[[543,849,248],[322,864,132]],street:[[167,800,264]],entry:[[795,878,109]],
     title:[[656,38,424]]
   };
   for(const [area,positionsForArea] of Object.entries(positions)){
