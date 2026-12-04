@@ -19,8 +19,12 @@ body[data-view=participant] main{max-width:420px;padding-top:clamp(24px,8vh,72px
 .stage:fullscreen{width:100%;height:100%;border:0;border-radius:0}
 .reveal{position:absolute;inset:0;display:grid;align-content:center;text-align:center;padding:6%;background:radial-gradient(ellipse at bottom,#233819,#121620 70%);background-size:cover;background-position:center}
 .reveal h1{margin:0;font-size:clamp(24px,5vw,84px);letter-spacing:-.045em;line-height:1.06}.reveal p{margin:.65em 0 0;font-size:clamp(14px,2vw,32px)}
-.curtain,.wing{position:absolute;inset-block:0;background:repeating-linear-gradient(90deg,#1b3719 0%,#35592c 3%,#608440 6%,#3c642e 9%,#23441e 12%);box-shadow:0 0 20px #0006}
-.curtain{width:50.5%;will-change:transform}.left,.wing-a{left:0}.right,.wing-b{right:0}.right{background-position:right}.wing{width:4.5%;background-size:450% 100%}
+.curtain{position:absolute;inset-block:0;width:50.5%;pointer-events:none}
+.left{left:0}.right{right:0;transform:scaleX(-1)}
+.pleat{position:absolute;inset-block:0;left:0;width:8.33334%;transform-origin:left;will-change:transform;
+  background-color:#4a6b39;background-image:var(--fabric);background-blend-mode:luminosity;background-size:1200% 100%}
+.pleat::after{content:"";position:absolute;inset:0;opacity:var(--depth,0);
+  background:linear-gradient(92deg,#091506a8 0%,#14230eb0 12%,transparent 32%,#cde0a73d 46%,transparent 62%,#101c0f78 81%,#091306bc 100%)}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size}
 .piece{position:absolute;bottom:0;width:var(--width);height:var(--height);border-radius:35%;background:linear-gradient(130deg,#fff9,var(--tint) 40%,var(--tint) 72%,#fff7);animation:confetti-arc var(--duration) linear var(--delay) both}
 @keyframes confetti-arc{
@@ -55,9 +59,6 @@ body[data-view=host] main{grid-template-columns:minmax(0,1fr) minmax(290px,345px
 #stage,.host,.participant{border:1px solid #ffffff19;background:#121620;border-radius:20px;overflow:hidden;box-shadow:0 18px 45px #0003}
 #stage{padding:12px}.stage{border-radius:12px}
 #stage .progress,#stage .actions{margin:16px 6px 6px}
-.curtain,.wing{background-color:#4a6b39;background-image:var(--fabric);background-blend-mode:luminosity;background-size:100% 100%}
-
-.wing{background-size:400% 100%}
 .host,.participant{background:radial-gradient(ellipse at 0 0,#19403c99,transparent 54%),#121620;border-color:#86bc2544}
 h2,.participant h1{letter-spacing:-.05em;font-weight:850}.host h2{padding-bottom:18px;border-bottom:1px solid #ffffff17}
 .host .actions{display:grid;grid-template-columns:1fr 1fr}.host .primary{grid-column:1/-1}.host .actions button{font-size:13px}
@@ -78,7 +79,7 @@ body[data-view=stage] main{max-width:min(100%,calc(77vh * 16 / 9 + 64px))}
 <main>
 <section id="stage">
 <div class="stage" id="theatre"><div class="reveal" id="reveal"><h1 id="headline"></h1><p id="subtitle"></p></div>
-<div class="curtain left"></div><div class="curtain right"></div><div class="wing wing-a"></div><div class="wing wing-b"></div><div class="confetti"></div></div>
+<div class="curtain left"></div><div class="curtain right"></div><div class="confetti"></div></div>
 <div class="progress"><div class="stats"><span id="status" role="status"></span><strong id="percent"></strong></div><div class="track" role="progressbar" aria-label="Collective effort" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div></div>
 <div class="actions"><button id="stageFull">Full screen</button><button id="openStage">Open big screen</button></div>
 </section>
@@ -225,12 +226,41 @@ function updateEmotion(s,clock=performance.now(),wall=Date.now()){
   }
   return unit(emotionalIntensity);
 }
+// Each strip carries the same section of velvet throughout the pull.
+const pleatCount=12;
+const panels=Array.from(document.querySelectorAll('.curtain'),panel=>
+  Array.from({length:pleatCount},(_,i)=>{
+    const strip=document.createElement('span');
+    strip.className='pleat';
+    strip.style.backgroundPosition=(100*i/(pleatCount-1))+'% center';
+    panel.appendChild(strip);
+    return strip;
+  })
+);
+let paintedAperture=-1;
+function gatherCurtain(a){
+  if(a===paintedAperture)return;
+  paintedAperture=a;
+  // The outside rings bunch first. At full travel the fabric stacks in the wings.
+  const stack=0.045/0.505;
+  const span=1-a*(1-stack);
+  const bunch=0.72*Math.sin(Math.PI*a);
+  let left=0;
+  for(let i=0;i<pleatCount;i++){
+    const u=(i+1)/pleatCount;
+    const right=span*u*(1-bunch*(1-u));
+    const width=(right-left)*pleatCount;
+    for(const strips of panels){
+      const strip=strips[i];
+      strip.style.transform='translateX('+(left*pleatCount*100)+'%) scaleX('+(width+0.002)+')';
+      strip.style.setProperty('--depth',Math.min(1,Math.max(0,1-width)*1.15));
+    }
+    left=right;
+  }
+}
 function paintCurtain(){
   const s=drained(state),e=updateEmotion(s),a=apertureFor(reduceMotion.matches?(s.total>=s.goal?(revealReady(s)?1:(finalFrom??0)):emotionTarget(s.total/s.goal)):e);
-  // Two 50.5%-wide panels overlap 1% at center; fixed wings mask 9% of stage.
-  // Map the desired aperture to the real visible opening between the wings.
-  const travel=a===0?0:(1+91*a)/1.01;
-  $('.left').style.transform=`translateX(-${travel}%)`;$('.right').style.transform=`translateX(${travel}%)`;
+  gatherCurtain(a);
   if(revealReady(s)&&celebratedRound!==s.round){celebratedRound=s.round;render();celebrate();}
   requestAnimationFrame(paintCurtain);
 }
