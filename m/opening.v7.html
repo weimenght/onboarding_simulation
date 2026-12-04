@@ -21,7 +21,15 @@ body[data-view=participant] main{max-width:420px;padding-top:clamp(24px,8vh,72px
 .reveal h1{margin:0;font-size:clamp(24px,5vw,84px);letter-spacing:-.045em;line-height:1.06}.reveal p{margin:.65em 0 0;font-size:clamp(14px,2vw,32px)}
 .curtain,.wing{position:absolute;inset-block:0;background:repeating-linear-gradient(90deg,#1b3719 0%,#35592c 3%,#608440 6%,#3c642e 9%,#23441e 12%);box-shadow:0 0 20px #0006}
 .curtain{width:50.5%;will-change:transform}.left,.wing-a{left:0}.right,.wing-b{right:0}.right{background-position:right}.wing{width:4.5%;background-size:450% 100%}
-.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.piece{position:absolute;width:6px;height:10px;top:-12px;animation:fall 3s ease-in forwards}@keyframes fall{to{transform:translate(var(--drift),95vh) rotate(260deg)}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size}
+.piece{position:absolute;bottom:0;width:var(--width);height:var(--height);border-radius:35%;background:linear-gradient(130deg,#fff9,var(--tint) 40%,var(--tint) 72%,#fff7);animation:confetti-arc var(--duration) linear var(--delay) both}
+@keyframes confetti-arc{
+  0%{opacity:0;transform:translate(0,0) rotate(0deg)}
+  7%{opacity:.95}
+  40%{transform:translate(var(--peak-x),var(--peak-y)) rotate(var(--spin)) rotateY(55deg);animation-timing-function:ease-in}
+  74%{opacity:.85}
+  100%{opacity:0;transform:translate(var(--end-x),3cqh) rotate(calc(var(--spin) * 2)) rotateY(160deg)}
+}
 .progress{margin:16px 0}.stats{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}.stats strong{color:var(--green);font-variant-numeric:tabular-nums}.track{height:6px;background:#293140;border-radius:10px;overflow:hidden;margin-top:10px}.fill{height:100%;background:var(--green)}
 .host,.participant{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
 h2{font-size:21px;letter-spacing:-.035em;margin:0 0 18px}
@@ -239,7 +247,29 @@ function render(){
   $('#tap').disabled=!online || !state.running || complete;
   $('#tap').textContent=complete?'✓':tr(mine?'Tap again':'Tap to open');
   $('#count').textContent=mine?tr('Your taps')+' · '+mine:'';
-  $('#headline').textContent=state.title;$('#subtitle').textContent=state.message;let valid='';try{const u=new URL(state.photo);if(['https:','http:'].includes(u.protocol))valid=u.href}catch{}$('#reveal').style.backgroundImage=valid?`url(${JSON.stringify(valid)})`:'';$('#reveal').style.color=valid?'transparent':''}function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<70;i++){const e=document.createElement('i');e.className='piece';e.style.left=Math.random()*100+'%';e.style.background=['#86bc25','#14b8a6','#dce0e5'][i%3];e.style.animationDelay=Math.random()+'s';e.style.setProperty('--drift',(Math.random()*200-100)+'px');$('.confetti').append(e);setTimeout(()=>e.remove(),4200)}}function view(v){
+  $('#headline').textContent=state.title;$('#subtitle').textContent=state.message;let valid='';try{const u=new URL(state.photo);if(['https:','http:'].includes(u.protocol))valid=u.href}catch{}$('#reveal').style.backgroundImage=valid?`url(${JSON.stringify(valid)})`:'';$('#reveal').style.color=valid?'transparent':''}
+function celebrate(){
+  if(reduceMotion.matches || mode==='participant') return;
+  const layer=$('.confetti'), palette=['#aaca67','#7ddac9','#f1d9a0','#dfebf0'];
+  const pieces=document.createDocumentFragment();
+  for(let i=0;i<64;i++){
+    const side=i%2===0?1:-1, reach=12+Math.random()*37;
+    const piece=document.createElement('i');
+    piece.className='piece';
+    piece.style.left=(side===1?3+Math.random()*10:87+Math.random()*10)+'%';
+    const width=2+Math.random()*2.4;
+    const style={'--width':width+'px','--height':width*(1+Math.random()*2)+'px',
+      '--tint':palette[i%4],'--peak-x':side*reach*.65+'cqw','--end-x':side*reach+'cqw',
+      '--peak-y':-(34+Math.random()*59)+'cqh','--spin':side*(60+Math.random()*230)+'deg',
+      '--duration':(2.4+Math.random()*1.7)+'s','--delay':Math.random()*.36+'s'};
+    for(const [key,value] of Object.entries(style)) piece.style.setProperty(key,value);
+    pieces.appendChild(piece);
+  }
+  const batch=[...pieces.children];
+  layer.replaceChildren(pieces);
+  setTimeout(()=>batch.forEach(piece=>piece.remove()),4600);
+}
+function view(v){
   document.body.dataset.view=v;
   if(v==='participant') $('#participant').insertBefore($('.progress'),$('#count'));
   $('#openStage').hidden=v!=='host';
@@ -251,7 +281,7 @@ $('#tap').onclick=()=>{add(1,true);$('#tap').classList.add('pressed');clearTimeo
 $('#back').onclick=()=>portal.go('hub');
 $('#stageFull').onclick=()=>$('#theatre').requestFullscreen?.();$('#goal').value=state.goal;$('#decay').value=state.decay;$('#title').value=state.title;$('#message').value=state.message;$('#photo').value=state.photo;view(['stage','host'].includes(mode)?mode:'participant');render();poll();setInterval(render,250);requestAnimationFrame(paintCurtain);
 // V6: original adaptive orchestral score. No external audio assets.
-let audio,master,bus,wet,noiseBuffer,enabled=false,nextBeat=0,beat=0,tempo=66,energy=0,trend=0,previous=0,finalRound=null,audioRound=null,finaleStart=0,finaleUntil=0;
+let audio,master,bus,wet,noiseBuffer,enabled=false,nextBeat=0,beat=0,tempo=66,energy=0,trend=0,previous=0,audioRound=null,resolveAt=null,resolved=false;
 const musicButton=$('#music'),volume=$('#volume'),voices=new Set();
 const hz=n=>440*2**((n-69)/12),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 function connectAudio(ctx){
@@ -288,30 +318,24 @@ function adaptiveBeat(t,p){const i=beat%8,bar=Math.floor(beat/8),step=30/tempo,c
   if(energy>.83){piano(motif[(i+bar)%8]+12,t,step*1.2,.045);if(i%2===1)kick(t,.09);if(i>=5)percussion(t,.12,.055,'roll');}
   if(trend<-.025&&i===0)strings(c[0],t,step*5,.045);
 }
-// A 24-second scored finale. Full ensemble stays present through the climax;
-// a brief cadential breath is followed by a held Eb6, then the room's tail.
-function fanfare(t){finaleStart=t;finaleUntil=t+26;
-  const bars=[
-    [0,[39,46,51,55,58,63,67],.064],[2.7,[36,43,48,51,55,60,63],.064],
-    [5.4,[44,51,56,60,63,68],.071],[8.1,[46,53,58,62,65,70],.078],
-    [10.8,[39,46,51,55,58,63,67,70],.084],[13.5,[44,51,56,60,63,68,72],.079],
-    [16.2,[46,53,58,62,65,70,74],.084]
-  ];
-  bars.forEach(([at,notes,a],idx)=>{let start=t+at,d=idx===6?2.4:2.85;chord(notes,start,d,a);horn(notes[3],start,d,.07);horn(notes[4],start,d,.06);for(let j=0;j<4;j++){kick(start+j*.675,j===0?.22:.12);if(j%2===1)percussion(start+j*.675,.26,.11);piano(notes[3+(j%3)]+12,start+j*.675,.75,.05);}if(idx===0||idx===4)percussion(start,2.3,.14,'cymbal');});
-  const melody=[[0,75,1.2],[1.35,79,.62],[2.025,82,.62],[2.7,79,1.2],[4.05,77,.62],[4.725,75,.62],[5.4,80,1.2],[6.75,84,.62],[7.425,82,.62],[8.1,77,1.25],[9.45,82,1.23],[10.8,79,.65],[11.475,82,.65],[12.15,84,1.28],[13.5,84,1.2],[14.85,82,.62],[15.525,80,.62],[16.2,77,.65],[16.875,82,.65],[17.55,86,1.05]];
-  melody.forEach(([at,n,d])=>{horn(n,t+at,d,.12);strings(n,t+at,d+.12,.07);if(at>=10.8)horn(n-12,t+at,d,.052)});
-  // Drum roll leads into a small breath, then a final high Eb6 over a resolved Eb chord.
-  for(let j=0;j<9;j++)percussion(t+17.25+j*.14,.18,.045+j*.009,'roll');
-  const end=t+19.05;chord([39,46,51,55,58,63,67,70,75],end,4.5,.073);horn(75,end,4.35,.105);horn(87,end,4.2,.108);strings(87,end,4.5,.077);piano(87,end,.9,.06);kick(end,.31);percussion(end,2.9,.15,'cymbal');
-}
 function musicTick(){if(!enabled||!audio||audio.state!=='running'||document.body.dataset.view==='participant')return;const s=drained(latest()),p=clamp(s.total/s.goal),now=audio.currentTime;
-  if(audioRound!==s.round){if(audioRound!==null)stopVoices(now);audioRound=s.round;beat=0;tempo=66;energy=emotionTarget(p);previous=p;trend=0;finaleStart=0;finaleUntil=0;nextBeat=now+.03;}
+  if(audioRound!==s.round){if(audioRound!==null)stopVoices(now);audioRound=s.round;beat=0;tempo=66;energy=emotionTarget(p);previous=p;trend=0;resolveAt=null;resolved=false;nextBeat=now+.03;}
   trend=trend*.97+(p-previous)*.03*25;previous=p;
-  if(revealReady(s)){if(finalRound!==s.round){finalRound=s.round;stopVoices(now,.22);fanfare(now+.12);}nextBeat=now;return;}
+  if(resolved)return;
+  if(revealReady(s) && resolveAt===null)resolveAt=(Math.ceil(beat/8)+1)*8;
   if(!s.running&&p<1){nextBeat=now;return;}
   energy=updateEmotion(s);const targetTempo=66+78*energy;tempo+=(targetTempo-tempo)*.07;
 
-  if(nextBeat<now-.15)nextBeat=now+.025;while(nextBeat<now+.12){adaptiveBeat(Math.max(now+.005,nextBeat),p);beat++;nextBeat+=30/tempo;}
+  if(nextBeat<now-.15)nextBeat=now+.025;while(nextBeat<now+.12){
+    const t=Math.max(now+.005,nextBeat);
+    if(beat===resolveAt){
+      const harmony=buildChords[Math.floor(beat/8)%4], hold=12*30/tempo;
+      chord(harmony,t,hold,.052);strings(harmony[0]-12,t,hold,.055);
+      horn(harmony[4],t,hold*.85,.048);piano(harmony[4]+12,t,hold*.6,.042);
+      percussion(t,1.1,.065,'cymbal');resolved=true;break;
+    }
+    adaptiveBeat(t,p);beat++;nextBeat+=30/tempo;
+  }
 }
 function gainUpdate(){if(master)master.gain.setTargetAtTime(enabled&&document.body.dataset.view!=='participant'?Number(volume.value)/100*.85:0,audio.currentTime,.045)}
 musicButton.onclick=async()=>{try{if(!audio)connectAudio(new (window.AudioContext||window.webkitAudioContext)());if(enabled){enabled=false;gainUpdate();}else{await audio.resume();enabled=true;nextBeat=audio.currentTime+.03;gainUpdate();}musicButton.textContent=enabled?tr('Mute music'):tr('Enable music');}catch(e){$('#network').textContent=tr('Audio unavailable in this browser');console.error(e)}};
