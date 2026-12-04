@@ -311,7 +311,7 @@ $('#tap').onclick=()=>{add(1,true);$('#tap').classList.add('pressed');clearTimeo
 $('#back').onclick=()=>portal.go('hub');
 $('#stageFull').onclick=()=>$('#theatre').requestFullscreen?.();$('#goal').value=state.goal;$('#decay').value=state.decay;$('#title').value=state.title;$('#message').value=state.message;$('#photo').value=state.photo;view(['stage','host'].includes(mode)?mode:'participant');render();poll();setInterval(render,250);requestAnimationFrame(paintCurtain);
 // V6: original adaptive orchestral score. No external audio assets.
-let audio,master,bus,wet,noiseBuffer,enabled=false,nextBeat=0,beat=0,tempo=66,energy=0,trend=0,previous=0,audioRound=null,resolveAt=null,resolved=false;
+let audio,master,ensemble,bus,wet,noiseBuffer,enabled=false,nextBeat=0,beat=0,tempo=66,energy=0,trend=0,previous=0,audioRound=null,resolveAt=null,resolved=false;
 const musicButton=$('#music'),volume=$('#volume'),voices=new Set();
 const hz=n=>440*2**((n-69)/12),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 function connectAudio(ctx){
@@ -320,7 +320,7 @@ function connectAudio(ctx){
   const reverb=audio.createConvolver(),length=Math.floor(audio.sampleRate*2.4),impulse=audio.createBuffer(2,length,audio.sampleRate);
   for(let c=0;c<2;c++){const d=impulse.getChannelData(c);for(let i=0;i<length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/length,2.8)*.36;}
   reverb.buffer=impulse;wet=audio.createGain();wet.gain.value=.24;
-  bus.connect(master);bus.connect(reverb);reverb.connect(wet);wet.connect(master);master.connect(compressor);compressor.connect(audio.destination);
+  ensemble=audio.createGain();bus.connect(ensemble);bus.connect(reverb);reverb.connect(wet);wet.connect(ensemble);ensemble.connect(master);master.connect(compressor);compressor.connect(audio.destination);
   noiseBuffer=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate);const d=noiseBuffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
 }
 function register(source,g,nodes,t,end){source.connect(nodes[0]||g);voices.add({source,g,t,end});const entry=[...voices].at(-1);source.onended=()=>{voices.delete(entry);source.disconnect();nodes.forEach(n=>n.disconnect());g.disconnect()};source.start(t);source.stop(end+.025);}
@@ -349,22 +349,32 @@ function adaptiveBeat(t,p){const i=beat%8,bar=Math.floor(beat/8),step=30/tempo,c
   if(trend<-.025&&i===0)strings(c[0],t,step*5,.045);
 }
 function musicTick(){if(!enabled||!audio||audio.state!=='running'||document.body.dataset.view==='participant')return;const s=drained(latest()),p=clamp(s.total/s.goal),now=audio.currentTime;
-  if(audioRound!==s.round){if(audioRound!==null)stopVoices(now);audioRound=s.round;beat=0;tempo=66;energy=emotionTarget(p);previous=p;trend=0;resolveAt=null;resolved=false;nextBeat=now+.03;}
+  if(audioRound!==s.round){if(audioRound!==null)stopVoices(now);ensemble.gain.cancelScheduledValues(now);ensemble.gain.setValueAtTime(1,now);audioRound=s.round;beat=0;tempo=66;energy=emotionTarget(p);previous=p;trend=0;resolveAt=null;resolved=false;nextBeat=now+.03;}
   trend=trend*.97+(p-previous)*.03*25;previous=p;
   if(resolved)return;
-  if(revealReady(s) && resolveAt===null)resolveAt=(Math.ceil(beat/8)+1)*8;
+  if(revealReady(s) && resolveAt===null)resolveAt=(Math.ceil(beat/8)+6)*8;
   if(!s.running&&p<1){nextBeat=now;return;}
-  energy=updateEmotion(s);const targetTempo=66+78*energy;tempo+=(targetTempo-tempo)*.07;
+  const lift=resolveAt===null?0:clamp(1-(resolveAt-beat)/48);
+  energy=updateEmotion(s);const targetTempo=66+78*energy+10*lift;tempo+=(targetTempo-tempo)*.07;
 
   if(nextBeat<now-.15)nextBeat=now+.025;while(nextBeat<now+.12){
     const t=Math.max(now+.005,nextBeat);
     if(beat===resolveAt){
-      const harmony=buildChords[Math.floor(beat/8)%4], hold=12*30/tempo;
+      const harmony=buildChords[Math.floor(beat/8)%4], hold=32*30/tempo;
       chord(harmony,t,hold,.052);strings(harmony[0]-12,t,hold,.055);
       horn(harmony[4],t,hold*.85,.048);piano(harmony[4]+12,t,hold*.6,.042);
-      percussion(t,1.1,.065,'cymbal');resolved=true;break;
+      percussion(t,1.6,.080,'cymbal');
+      ensemble.gain.setValueAtTime(1,t+hold*.12);
+      ensemble.gain.exponentialRampToValueAtTime(.001,t+hold);
+      resolved=true;break;
     }
-    adaptiveBeat(t,p);beat++;nextBeat+=30/tempo;
+    adaptiveBeat(t,p);
+    if(lift>0 && beat%4===0){
+      const note=motif[(Math.floor(beat/8)*2+(beat%8)/4)%8]+12;
+      strings(note,t,3.9*30/tempo,.035*lift);
+      if(lift>.5)horn(note-12,t,3.7*30/tempo,.044*lift);
+    }
+    beat++;nextBeat+=30/tempo;
   }
 }
 function gainUpdate(){if(master)master.gain.setTargetAtTime(enabled&&document.body.dataset.view!=='participant'?Number(volume.value)/100*.85:0,audio.currentTime,.045)}
