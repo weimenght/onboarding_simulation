@@ -370,8 +370,73 @@ function prepareWallMap(svg){
     }
   }
 }
-// The supplied landmark names are baked into the artwork. Frame clean details
-// from each illustration, and put the name in an accessible interactive label.
+// Draw in a common isometric coordinate system. The origin is the building's footing.
+function installBuilding(group,id,x,y,width){
+  const doc=group.ownerDocument,ns=group.namespaceURI;
+  function add(parent,tag,attrs){
+    const node=doc.createElementNS(ns,tag);
+    for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+    parent.append(node);return node;
+  }
+  const model=add(group,'g',{transform:'translate('+x+' '+y+') scale('+width/128+')'});
+  const pt=(a,b,h=0)=>[(a-b)*.88,(a+b)*.42-h];
+  const face=(vertices,fill)=>add(model,'polygon',{points:vertices.map(v=>pt(...v).join(',')).join(' '),fill});
+  function block(a,b,w,d,z,h,colors){
+    face([[a+w,b,z],[a+w,b+d,z],[a+w,b+d,z+h],[a+w,b,z+h]],colors[1]);
+    face([[a,b+d,z],[a+w,b+d,z],[a+w,b+d,z+h],[a,b+d,z+h]],colors[0]);
+    face([[a,b,z+h],[a+w,b,z+h],[a+w,b+d,z+h],[a,b+d,z+h]],colors[2]);
+  }
+  function roof(a,b,w,d,z,h,colors){
+    const p=[a+w/2,b+d/2,z+h];
+    face([[a,b,z],[a+w,b,z],p],colors[2]);face([[a,b,z],[a,b+d,z],p],colors[2]);
+    face([[a+w,b,z],[a+w,b+d,z],p],colors[1]);face([[a,b+d,z],[a+w,b+d,z],p],colors[0]);
+  }
+  function line(x1,y1,x2,y2,color,thickness){
+    add(model,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':thickness,'stroke-linecap':'round'});
+  }
+  const stone=['#d3cbb3','#a8a58e','#f5e8cd'],jade=['#34705c','#214e45','#53947b'];
+  add(model,'ellipse',{cx:4,cy:6,rx:50,ry:14,fill:'#18280d',opacity:.19});
+  if(id==='castle'){
+    block(-20,-17,40,34,0,43,stone);
+    for(const [a,b,h] of [[-25,-24,62],[11,-24,77],[-25,9,45],[12,9,50]]){
+      block(a,b,15,15,0,h,stone);roof(a-2,b-2,19,19,h,22,jade);
+      block(a+5,b+15,4,.5,h-14,8,['#53615b','#384541','#bcc2ae']);
+    }
+  }else if(id==='future'){
+    const wheel=(dx,dy,color)=>{
+      add(model,'ellipse',{cx:dx,cy:-49+dy,rx:42,ry:46,fill:'none',stroke:color,'stroke-width':2.4});
+      for(let i=0;i<16;i++){const angle=i*Math.PI/8,px=dx+42*Math.cos(angle),py=-49+dy+46*Math.sin(angle);
+        line(dx,-49+dy,px,py,color,.95);
+        if(!dx)add(model,'rect',{x:px-2.8,y:py,width:5.6,height:5,rx:1,fill:i%2?'#e8aa43':'#39a2bc'});
+      }
+    };
+    wheel(8,-3,'#839e9d');wheel(0,0,'#edf1de');
+    line(0,-49,-24,4,'#0479a6',4);line(0,-49,21,8,'#125b8b',4);
+  }else if(id==='street'||id==='entry'){
+    const red=['#c15232','#953c28','#e7ae71'],tile=['#ac3324','#80291f','#cd4930'];
+    const gate=id==='entry';
+    if(gate){block(-22,0,7,7,0,32,red);block(15,0,7,7,0,32,red);}
+    else block(-22,-18,44,36,0,28,red);
+    roof(-29,-22,58,45,gate?32:28,19,tile);
+    if(!gate){block(-13,-11,26,22,42,16,red);roof(-19,-17,38,34,58,17,tile);}
+  }else if(id==='forest'){
+    for(const [a,b,h] of [[-12,-19,54],[17,-12,42],[-20,10,32],[5,12,46]]){
+      block(a,b,3,3,0,12,['#865d39','#68452e','#b99569']);
+      roof(a-9,b-9,21,21,9,h*.62,jade);roof(a-6,b-6,15,15,19,h*.62,['#508953','#366a49','#81a854']);
+    }
+  }else if(id==='evp'){
+    roof(-28,-23,56,47,0,48,['#ba925f','#896742','#d5b582']);
+    roof(4,1,27,25,0,27,['#d3a569','#896742','#e7c598']);
+    line(-11,-62,-7,-49,'#93734b',1.5);line(3,-62,-2,-49,'#93734b',1.5);
+    add(model,'ellipse',{cx:-4,cy:-72,rx:14,ry:18,fill:'#ed9e35'});
+    add(model,'ellipse',{cx:-5,cy:-72,rx:6,ry:18,fill:'#ffd96b'});
+    block(-8,-1,7,6,46,5,['#bd8351','#86583b','#e0bd88']);
+  }else{
+    block(-7,-6,14,12,0,3,stone);block(-2,-2,4,4,3,34,stone);
+    add(model,'ellipse',{cx:2,cy:-47,rx:14,ry:18,fill:'#aa2929'});
+    add(model,'ellipse',{cx:0,cy:-49,rx:13,ry:17,fill:'#ee4336',stroke:'#ffe6b7','stroke-width':1.4});
+  }
+}
 function prepareLandmarks(svg){
   if(svg.dataset.interactive)return;
   svg.dataset.interactive='true';
@@ -381,12 +446,7 @@ function prepareLandmarks(svg){
     for(const [k,v] of Object.entries(attrs))item.setAttribute(k,v);
     parent.append(item);return item;
   };
-  const crops={
-    time:['a1',65,0,59,59],castle:['a2',91,14,194,194],
-    future:['a4',31,4,220,220],evp:['a11',60,5,220,220],
-    forest:['a17',166,7,151,151],street:['a20',239,70,103,103],
-    entry:['a0',500,1250,166,166]
-  };
+  svg.querySelector('.title')?.remove();
   const wide=svg.hasAttribute('data-wide');
   const bubble=el('g',{'pointer-events':'none',display:'none'},svg);
   const box=el('rect',{fill:'#111b23',stroke:'#a3c964','stroke-width':2,rx:12},bubble);
@@ -415,13 +475,7 @@ function prepareLandmarks(svg){
     const x=transform.e+width/2,y=transform.f+height*.45;
     for(const use of group.querySelectorAll('use.en,use.zh'))use.remove();
     if(id==='time')source.remove();
-    const [ref,cx,cy,cw,ch]=crops[id];
-    const clip=el('clipPath',{id:'circle-'+id},svg.querySelector('defs'));
-    el('circle',{cx:x,cy:y,r:size/2},clip);
-    el('circle',{cx:x,cy:y,r:size/2+4,fill:'#e5efcd',stroke:'#425d43','stroke-width':3},group);
-    const windowGroup=el('g',{'clip-path':'url(#circle-'+id+')'},group);
-    const icon=el('svg',{x:x-size/2,y:y-size/2,width:size,height:size,viewBox:[cx,cy,cw,ch].join(' ')},windowGroup);
-    el('use',{href:'#'+ref},icon);
+    installBuilding(group,id,x,y+size*.35,size*1.4);
     group.setAttribute('tabindex','0');group.setAttribute('role','button');
     group.style.cursor='pointer';
     const toggle=(event)=>{
