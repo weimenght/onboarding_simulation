@@ -498,7 +498,8 @@ function renderMap(open){
   const lit=state.lit || [];
   const svg=readyMap;
   if(svg){
-    svg.classList.toggle('phone',phone || mode==='mapadmin');
+    const allLit=places.every(([id])=>lit.includes(id));
+    svg.classList.toggle('phone',(phone || mode==='mapadmin') && !allLit);
     const nextLang=phone?$('#phoneLang').value:$('#stageLang').value;
     if(svg.dataset.lang!==nextLang)svg.dataset.lang=nextLang;
     svg.dataset.lit=lit.join(' ');
