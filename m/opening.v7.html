@@ -75,6 +75,19 @@ button{transition:background-color .15s,border-color .15s}button:active:enabled{
 #count:empty{display:none}.stats{font-weight:650}.stats strong{font:700 15px ui-monospace,monospace}
 body[data-view=stage] main{max-width:min(100%,calc(77vh * 16 / 9 + 64px))}
 @media(max-width:780px){body[data-view=host] main{grid-template-columns:1fr}}
+
+/* Size the projected artwork against the stage, including on high-density output. */
+.stage:fullscreen{container-type:size;aspect-ratio:auto;max-width:none;max-height:none;background:#080e15}
+.stage:fullscreen .reveal{padding:7cqh 12cqw;background-image:radial-gradient(ellipse at 50% 108%,#476033 0%,#213730 36%,#101e25 66%,#0b131c 100%)}
+.stage:fullscreen .reveal h1{font-size:min(6.2cqw,12cqh);line-height:1.07;text-wrap:balance;overflow-wrap:anywhere;color:inherit;text-shadow:0 .04em .18em #0006}
+.stage:fullscreen .reveal p{font-size:min(2.5cqw,5cqh);line-height:1.35;text-wrap:balance;overflow-wrap:anywhere}
+.stage:fullscreen .reveal[style*="transparent"]{text-shadow:none}
+.stage:fullscreen .reveal[style*="transparent"] h1{text-shadow:none}
+.stage:fullscreen .curtain::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#fff4c914,transparent 23%,transparent 65%,#03100442);transform-origin:left;transform:scaleX(var(--cloth-span,1))}
+.stage:fullscreen .piece{width:max(var(--width),var(--wall-width));height:max(var(--height),var(--wall-height))}
+
+.stage:fullscreen .piece::before{box-shadow:none}
+.stage:fullscreen .glint::before{background:radial-gradient(white 20%,#fff2a5 72%,transparent 97%)}
 </style></head><body>
 <header><span class="brand"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 5c3-2 6-2 8-2 0 3-1 7-4 10l-4 3-6-6 6-5zm2 2a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM7 10l-4 1 3-5 6-1-5 5zm7 7 5-5-1 6-5 3 1-4zM6 14l4 4-6 3 2-7z"/></svg></span>Deloitte<b>Land</b></span><button id="back">Back to hub</button>
 <div class="audio-controls"><button id="music">Enable music</button><label>Volume <input id="volume" type="range" min="0" max="100" value="65" aria-label="Music volume"></label></div></header>
@@ -247,6 +260,7 @@ function gatherCurtain(a){
   // The outside rings bunch first. At full travel the fabric stacks in the wings.
   const stack=0.045/0.505;
   const span=1-a*(1-stack);
+  for(const strips of panels) strips[0].parentElement.style.setProperty('--cloth-span',span);
   const bunch=0.72*Math.sin(Math.PI*a);
   let left=0;
   for(let i=0;i<pleatCount;i++){
@@ -292,7 +306,9 @@ function celebrate(){
     piece.style.left=(side===1?3+Math.random()*10:87+Math.random()*10)+'%';
     const width=3+Math.random()*3.5;
     const wave=Math.floor(i/60);
-    const style={'--width':width+'px','--height':width*(1+Math.random()*2)+'px',
+    const height=width*(1+Math.random()*2);
+    const style={'--width':width+'px','--height':height+'px',
+      '--wall-width':width/6+'cqmin','--wall-height':height/6+'cqmin',
       '--tint':palette[Math.floor(Math.random()*palette.length)],'--peak-x':side*reach*.65+'cqw','--end-x':side*reach+'cqw',
       '--peak-y':-(34+Math.random()*59)+'cqh','--spin':side*(60+Math.random()*230)+'deg',
       '--duration':(2.4+Math.random()*1.7)+'s','--delay':(wave*.52+Math.random()*.32)+'s','--flutter':(.7+Math.random()*.7)+'s'};
