@@ -310,7 +310,17 @@ const places=[
  ['entry','Entrance','入口']
 ];
 const mapObject=$(mode==='participant'?'#phoneMap':'#stageMap');
-mapObject.addEventListener('load',()=>renderMap(revealReady(state)));
+let readyMap=null;
+mapObject.style.visibility='hidden';
+mapObject.addEventListener('load',()=>{
+  const svg=mapObject.contentDocument?.documentElement;
+  if(svg?.localName!=='svg')return;
+  if(mode!=='participant')prepareWallMap(svg);
+  prepareLandmarks(svg);
+  readyMap=svg;
+  renderMap(revealReady(state));
+  mapObject.style.visibility='visible';
+});
 mapObject.data='program-map.svg';
 $('#phoneLang').value=language.startsWith('zh')?'zh':'en';
 $('#phoneLang').onchange=()=>renderMap(revealReady(state));
@@ -486,13 +496,11 @@ function renderMap(open){
   $('#stageLang').value=state.map_lang || 'en';
   $('#stageLang').disabled=!online;
   const lit=state.lit || [];
-  const svg=mapObject.contentDocument?.documentElement;
-  if(svg && svg.localName==='svg'){
-    if(!phone)prepareWallMap(svg);
+  const svg=readyMap;
+  if(svg){
     svg.classList.toggle('phone',phone || mode==='mapadmin');
     const nextLang=phone?$('#phoneLang').value:$('#stageLang').value;
     if(svg.dataset.lang!==nextLang)svg.dataset.lang=nextLang;
-    prepareLandmarks(svg);
     svg.dataset.lit=lit.join(' ');
   }
   for(const button of $('#areas').children){
