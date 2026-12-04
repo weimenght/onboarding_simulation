@@ -622,8 +622,16 @@ body { font-family: Aptos, "Segoe UI Variable Text", "Segoe UI", -apple-system, 
   window.DL = {
     __dl: 1,
     openingAction: function (action, round, settings) {
-      if (!sb) return Promise.reject(new Error('Offline'));
-      return sb.rpc('opening_action', { action: action, expected_round: round, settings: settings || {} });
+      // Public opening reads and taps need only the project's REST endpoint.
+      return fetch(SB_URL + '/rest/v1/rpc/opening_action', {
+        method: 'POST',
+        headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: action, expected_round: round, settings: settings || {} })
+      }).then(async function (response) {
+        var result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'Opening request failed');
+        return { data: result, error: null };
+      });
     },
     url: function (r) { r = resolveRoute(r) || 'hub'; return SRCDOC ? baseHref() + '#/' + r + '?embed=1' : moduleUrl(r); },
     link: function (r) { return baseHref() + '#/' + r; },
