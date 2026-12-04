@@ -113,7 +113,7 @@ body[data-view=mapadmin] .audio-controls,body[data-view=mapadmin] #stage .action
 <label hidden>Reveal headline<input id="title" value="A New Beginning"></label>
 <label hidden>Reveal subtitle<input id="message" value="Welcome to our grand opening."></label>
 <label hidden>Image URL (optional)<input id="photo" type="url"></label></details>
-<div class="actions"><button class="primary" id="start">Start opening</button><button id="finish">Open completely</button><button id="simulate">Simulate crowd</button></div></section><section id="mapControls" class="host hidden"><div class="map-tools"><b>Program map</b><select id="stageLang" aria-label="Map language"><option value="en">EN</option><option value="zh">中文</option></select></div><div id="areas" class="area-list"></div></section></main><script>
+<div class="actions"><button class="primary" id="start">Start opening</button><button id="finish">Open completely</button><button id="simulate">Simulate crowd</button></div></section><section id="mapControls" class="host hidden"><div class="map-tools"><b>Program map</b><select id="stageLang" aria-label="Map language"><option value="en">EN</option><option value="zh">中文</option></select></div><output id="litCount" aria-live="polite"></output><div id="areas" class="area-list"></div></section></main><script>
 const $ = s => document.querySelector(s);
 const portal = window.parent.DL;
 const mode = new URLSearchParams(location.search).get('view') || 'participant';
@@ -223,6 +223,9 @@ async function poll(){
   if(!document.hidden && (!window.frameElement || window.frameElement.classList.contains('on'))) await request('read');
   setTimeout(poll,1200);
 }
+function refreshVisibleMap(){if(!document.hidden)request('read')}
+document.addEventListener('visibilitychange',refreshVisibleMap);
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshVisibleMap()});
 // Emotional intensity grows gradually, then opens into a broad crescendo.
 const unit=x=>Math.max(0,Math.min(1,x));
 const emotionTarget=p=>unit(p)**1.35;
@@ -524,11 +527,17 @@ function renderMap(open){
   const lit=state.lit || [];
   const svg=readyMap;
   if(svg){
-    const allLit=mapPieces.every(([id])=>lit.includes(id));
+    const confirmed=mapPieces.filter(([id])=>lit.includes(id)).length;
+    const allLit=confirmed===mapPieces.length;
+    const counter=confirmed+' / '+mapPieces.length+(language.startsWith('zh')?' 已点亮':' lit');
+    if($('#litCount').textContent!==counter)$('#litCount').textContent=counter;
+    const ground=svg.querySelector('.ground');
+    const filter=(phone || mode==='mapadmin') && !allLit?'grayscale(1)':'none';
+    if(ground.style.filter!==filter)ground.style.filter=filter;
     svg.classList.toggle('phone',(phone || mode==='mapadmin') && !allLit);
     const nextLang=phone?$('#phoneLang').value:$('#stageLang').value;
     if(svg.dataset.lang!==nextLang)svg.dataset.lang=nextLang;
-    svg.dataset.lit=lit.join(' ');
+    if(svg.dataset.lit!==lit.join(' '))svg.dataset.lit=lit.join(' ');
   }
   for(const button of $('#areas').children){
     button.disabled=!online || !open;
