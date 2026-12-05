@@ -113,7 +113,7 @@ body[data-view=mapadmin] .audio-controls,body[data-view=mapadmin] #stage .action
 <label hidden>Reveal headline<input id="title" value="A New Beginning"></label>
 <label hidden>Reveal subtitle<input id="message" value="Welcome to our grand opening."></label>
 <label hidden>Image URL (optional)<input id="photo" type="url"></label></details>
-<div class="actions"><button class="primary" id="start">Start opening</button><button id="finish">Open completely</button><button id="simulate">Simulate crowd</button></div></section><section id="mapControls" class="host hidden"><div class="map-tools"><b>Program map</b><label class="art-picker"><span>Map style</span><select id="mapStyle"><option value="modern">Modern campus</option><option value="ancient">Heritage atlas</option><option value="techno">Tech blueprint</option><option value="future">Future campus</option></select></label><select id="stageLang" aria-label="Map language"><option value="en">EN</option><option value="zh">中文</option></select></div><output id="litCount" aria-live="polite"></output><div id="areas" class="area-list"></div></section></main><script src="map-art.js?v=1"></script><script>
+<div class="actions"><button class="primary" id="start">Start opening</button><button id="finish">Open completely</button><button id="simulate">Simulate crowd</button></div></section><section id="mapControls" class="host hidden"><div class="map-tools"><b>Program map</b><label class="art-picker"><span>Map style</span><select id="mapStyle"><option value="modern">Modern campus</option><option value="ancient">Heritage atlas</option><option value="techno">Tech blueprint</option><option value="future">Future campus</option></select></label><select id="stageLang" aria-label="Map language"><option value="en">EN</option><option value="zh">中文</option></select></div><output id="litCount" aria-live="polite"></output><div id="areas" class="area-list"></div></section></main><script src="map-art.js?v=2"></script><script>
 const $ = s => document.querySelector(s);
 const portal = window.parent.DL;
 const mode = new URLSearchParams(location.search).get('view') || 'participant';
@@ -341,7 +341,13 @@ mapObject.addEventListener('load',()=>{
 mapObject.data=mode==='participant'?'campus-phone.svg':'campus-wall.svg';
 $('#phoneLang').value=language.startsWith('zh')?'zh':'en';
 $('#phoneLang').onchange=()=>renderMap(revealReady(state));
-$('#mapStyle').onchange=()=>request('style',{style:$('#mapStyle').value});
+let pendingStyle=null;
+$('#mapStyle').onchange=async event=>{
+  pendingStyle=event.target.value;
+  render();
+  try { await request('style',{style:pendingStyle}); }
+  finally { pendingStyle=null; render(); }
+};
 $('#stageLang').onchange=()=>request('language',{lang:$('#stageLang').value});
 for(const [id,en,zh] of mapPieces){
   const button=document.createElement('button');
@@ -407,16 +413,13 @@ function renderMap(open){
   $('#participant').classList.toggle('map-open',open && phone);
   $('#stageLang').value=state.map_lang || 'en';
   $('#stageLang').disabled=!online;
-  const style=state.map_style || 'modern';
-  $('#mapStyle').value=style;
-  $('#mapStyle').disabled=!online;
+  const style=pendingStyle || state.map_style || 'modern';
+  if($('#mapStyle').value!==style)$('#mapStyle').value=style;
+  $('#mapStyle').disabled=!online || pendingStyle!==null;
   const lit=state.lit || [];
   const svg=readyMap;
   if(svg){
-    if(svg.dataset.artStyle!==style){
-      installMapArt(svg,style);
-      svg.dataset.artStyle=style;
-    }
+    installMapArt(svg,style);
     const confirmed=mapPieces.filter(([id])=>lit.includes(id)).length;
     const allLit=confirmed===mapPieces.length;
     const counter=confirmed+' / '+mapPieces.length+(language.startsWith('zh')?' 已点亮':' lit');
