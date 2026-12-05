@@ -91,7 +91,7 @@ body[data-view=stage] main{max-width:min(100%,calc(77vh * 16 / 9 + 64px))}
 .stage #reveal{padding:0;display:block;background:radial-gradient(ellipse at center,#344d3e,#101e22 72%)}.stage #reveal{display:flex;justify-content:center;isolation:isolate;overflow:hidden}
 #stageMap{display:block;width:100%;height:100%;pointer-events:auto}
 #phoneMap{display:block;width:100%;aspect-ratio:416/740}#participant.map-open{padding:10px}#participant.map-open>h1,#participant.map-open>#tap,#participant.map-open>.progress,#participant.map-open>#count{display:none}
-.map-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}.map-tools select{padding:8px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:8px}.area-list{display:flex;flex-wrap:wrap;gap:6px}.area-list button{font-size:12px}.area-list button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.art-picker{margin:0 0 0 auto;display:flex;align-items:center;gap:6px}.map-tools{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}.map-tools select{padding:8px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:8px}.area-list{display:flex;flex-wrap:wrap;gap:6px}.area-list button{font-size:12px}.area-list button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
 body[data-view=mapadmin] .audio-controls,body[data-view=mapadmin] #stage .actions,body[data-view=mapadmin] .curtain,body[data-view=mapadmin] .progress{display:none}
 @media(min-width:781px){body[data-view=mapadmin] main{grid-template-columns:minmax(0,1fr) minmax(290px,345px)}}
 </style></head><body>
@@ -113,14 +113,14 @@ body[data-view=mapadmin] .audio-controls,body[data-view=mapadmin] #stage .action
 <label hidden>Reveal headline<input id="title" value="A New Beginning"></label>
 <label hidden>Reveal subtitle<input id="message" value="Welcome to our grand opening."></label>
 <label hidden>Image URL (optional)<input id="photo" type="url"></label></details>
-<div class="actions"><button class="primary" id="start">Start opening</button><button id="finish">Open completely</button><button id="simulate">Simulate crowd</button></div></section><section id="mapControls" class="host hidden"><div class="map-tools"><b>Program map</b><select id="stageLang" aria-label="Map language"><option value="en">EN</option><option value="zh">中文</option></select></div><output id="litCount" aria-live="polite"></output><div id="areas" class="area-list"></div></section></main><script>
+<div class="actions"><button class="primary" id="start">Start opening</button><button id="finish">Open completely</button><button id="simulate">Simulate crowd</button></div></section><section id="mapControls" class="host hidden"><div class="map-tools"><b>Program map</b><label class="art-picker"><span>Map style</span><select id="mapStyle"><option value="modern">Modern campus</option><option value="ancient">Heritage atlas</option><option value="techno">Tech blueprint</option><option value="future">Future campus</option></select></label><select id="stageLang" aria-label="Map language"><option value="en">EN</option><option value="zh">中文</option></select></div><output id="litCount" aria-live="polite"></output><div id="areas" class="area-list"></div></section></main><script src="map-art.js?v=1"></script><script>
 const $ = s => document.querySelector(s);
 const portal = window.parent.DL;
 const mode = new URLSearchParams(location.search).get('view') || 'participant';
 const language=portal?.lang() || 'en';
 document.documentElement.lang=language;
 const chinese={
-  "Program map":"活动地图","Map language":"地图语言",
+  "Map style":"地图风格","Modern campus":"现代园区","Heritage atlas":"古典舆图","Tech blueprint":"科技蓝图","Future campus":"未来园区","Program map":"活动地图","Map language":"地图语言",
   "Open big screen":"打开大屏","Virtual opening":"互动开幕式","Tap to open":"点击开幕","Opening controls":"开幕式控制台","Tap target":"目标点击数","Settings":"设置","Decay (taps per second)":"每秒减少的点击数","Image URL (optional)":"图片网址（可选）","Start opening":"开始开幕","Restart opening":"重新开始","Tap again":"继续点击",
   "Back to hub": "返回学员门户",
   "TOGETHER / THE OPENING": "携手开幕",
@@ -341,6 +341,7 @@ mapObject.addEventListener('load',()=>{
 mapObject.data=mode==='participant'?'campus-phone.svg':'campus-wall.svg';
 $('#phoneLang').value=language.startsWith('zh')?'zh':'en';
 $('#phoneLang').onchange=()=>renderMap(revealReady(state));
+$('#mapStyle').onchange=()=>request('style',{style:$('#mapStyle').value});
 $('#stageLang').onchange=()=>request('language',{lang:$('#stageLang').value});
 for(const [id,en,zh] of mapPieces){
   const button=document.createElement('button');
@@ -406,9 +407,16 @@ function renderMap(open){
   $('#participant').classList.toggle('map-open',open && phone);
   $('#stageLang').value=state.map_lang || 'en';
   $('#stageLang').disabled=!online;
+  const style=state.map_style || 'modern';
+  $('#mapStyle').value=style;
+  $('#mapStyle').disabled=!online;
   const lit=state.lit || [];
   const svg=readyMap;
   if(svg){
+    if(svg.dataset.artStyle!==style){
+      installMapArt(svg,style);
+      svg.dataset.artStyle=style;
+    }
     const confirmed=mapPieces.filter(([id])=>lit.includes(id)).length;
     const allLit=confirmed===mapPieces.length;
     const counter=confirmed+' / '+mapPieces.length+(language.startsWith('zh')?' 已点亮':' lit');

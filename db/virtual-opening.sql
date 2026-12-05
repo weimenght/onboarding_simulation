@@ -17,6 +17,8 @@ create table if not exists opening_private.ceremony (
 );
 alter table opening_private.ceremony add column if not exists lit text[] not null default '{}';
 alter table opening_private.ceremony add column if not exists map_lang text not null default 'en';
+alter table opening_private.ceremony add column if not exists map_style text not null default 'modern'
+  check (map_style in ('modern','ancient','techno','future'));
 insert into opening_private.ceremony default values on conflict do nothing;
 create or replace function public.opening_action(
   action text default 'read', expected_round bigint default 0, settings jsonb default '{}'
@@ -25,12 +27,12 @@ declare
   s opening_private.ceremony;
   now_ms bigint;
 begin
-  if action in ('start','finish','light','language') and coalesce(public.dl_my_role(), '') not in ('host','super') then
+  if action in ('start','finish','light','language','style') and coalesce(public.dl_my_role(), '') not in ('host','super') then
     raise exception 'Staff access required' using errcode = '42501';
   end if;
   if action = 'read' then
     select * into strict s from opening_private.ceremony;
-  elsif action in ('start','finish','tap','light','language') then
+  elsif action in ('start','finish','tap','light','language','style') then
     select * into strict s from opening_private.ceremony for update;
   else
     raise exception 'Unknown ceremony action';
@@ -42,6 +44,11 @@ begin
       title=left(settings->>'title',200), message=left(settings->>'message',500),
       photo=left(settings->>'photo',2048), updated=now_ms, "lastTap"=0, "completedAt"=0
       where singleton = true returning * into s;
+  elsif action='style' and expected_round=s.round then
+    if coalesce(settings->>'style','') not in ('modern','ancient','techno','future') then
+      raise exception 'Invalid map style' using errcode='22023';
+    end if;
+    update opening_private.ceremony set map_style=settings->>'style' where singleton = true returning * into s;
   elsif action='language' and settings->>'lang' in ('en','zh') and expected_round=s.round then
     update opening_private.ceremony set map_lang=settings->>'lang' where singleton = true returning * into s;
   elsif action='light' and expected_round=s.round and s.round>0 and s.total=s.goal then
