@@ -77,3 +77,27 @@ body.projection .stage-counter{font-size:clamp(26px,4vw,156px)}
 body.projection .stage-track{height:clamp(5px,.4vw,16px);background:#29413b}
 body.projection .stage-track b{background:var(--dl-accent)}
 @media(max-width:650px){body.dl-admin37 .admin-primary37{grid-template-columns:repeat(2,minmax(0,1fr))}body.dl-admin37 .admin-primary37 button:last-child{grid-column:1/-1}body.dl-admin37 .panel .row{gap:8px}body.dl-admin37 .panel .row button{white-space:normal}}
+
+/* V3.8: a distinct landscape identity and quieter hierarchy. */
+.brand{display:inline-flex;align-items:center;gap:.38em;letter-spacing:-.035em}
+.brand:before{content:"";display:block;width:1.45em;height:1.15em;flex:0 0 1.45em;background:url("deloitte-land-mark.svg") center/contain no-repeat}
+.brand .dl-word38{font-weight:550;white-space:nowrap}
+body.dl-participant37 .nav{grid-template-columns:1fr}
+body.dl-participant37 .nav button{min-height:44px}
+body.dl-participant37 .homeContext38{padding-top:16px;border-top:1px solid var(--dl-border);margin-top:10px}
+body.dl-participant37 .homeContext38 .feature{box-shadow:none}
+body.dl-participant37 .reveal38{padding:12px;border:1px solid var(--dl-border);border-radius:16px}
+body.dl-admin37 main{max-width:1200px}
+body.dl-admin37 #controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+body.dl-admin37 #controls>.panel{margin:0;min-width:0}
+body.dl-admin37 #programme37,body.dl-admin37 #display37{min-height:0}
+body.dl-admin37 .eyebrow38{font-size:12px;letter-spacing:.13em;color:var(--dl-muted);margin:0 0 10px}
+body.dl-admin37 .studioStatus38{font-size:14px;border-top:1px solid var(--dl-border);padding:12px 0;color:var(--dl-text)}
+body.dl-admin37 .studioDetail38 summary{cursor:pointer;font-weight:650;min-height:44px;line-height:44px;list-style-position:inside}
+body.dl-admin37 .studioDetail38[open] summary{border-bottom:1px solid var(--dl-border);margin-bottom:12px}
+body.projection .stage-main{gap:4vw}
+body.projection .stage-main h1{max-width:19ch;line-height:1.05}
+body.projection .stage-main p{max-width:36ch}
+body.projection .stage-counter:empty{display:none}
+body.projection .stage-bottom{border-top:1px solid var(--dl-border);padding-top:1vh}
+@media(max-width:760px){body.dl-admin37 #controls{grid-template-columns:1fr}}
