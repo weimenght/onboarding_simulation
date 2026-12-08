@@ -43,3 +43,5 @@ No automatic integration with other owner projects; no real financial transactio
 ## Evidence
 
 Root index, A1 participant entry and configuration, current module catalogue and Sunrise facilitator guide. See [BASELINE](BASELINE.md) for revision and open questions.
+
+- **Projection visual hierarchy:** a quiet two-day progress indicator, bilingual section title/body, centred rounded visual frame, aligned footer. Show only the relevant atlas landmark on section slides; shared map and ceremonial scenes are exceptions. During social breaks, small illustrated people may move and interact gently; respect reduced-motion preferences.

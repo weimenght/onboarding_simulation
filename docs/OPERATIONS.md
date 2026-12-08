@@ -42,3 +42,7 @@ Record revision, scope, operator and evidence; mark checks pass/fail/not run.
 - [ ] Documentation updated; unresolved failures disclosed before event use.
 
 For documentation-only releases, verify Markdown links, scope and commit diff; do not claim runtime tests or production readiness.
+
+### A1 Demo projection setup
+
+Select Full Screen on the projection computer once before the event to permit browser audio; verify audible room music and finale during an isolated rehearsal. All programme actions are operated through authenticated Admin on a phone, including shared map, blackout, timer, navigation, opening and closing. If browser audio remains blocked, exit/re-enter Full Screen to retry; never add an audience-facing local sound toggle. Use the documented manual contingency if the connection or browser fails.

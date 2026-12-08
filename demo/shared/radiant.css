@@ -301,11 +301,6 @@ body.projection .stage-preview.stage-finale388{position:relative;display:block;p
 @media(prefers-reduced-motion:reduce){.finale-map388,.finale-curtain388,.finale-light388{display:none!important}.finale-message388{animation:none!important;opacity:1!important;transform:none!important}}
 
 /* V3.8.3 a2 — projection-local sound permission, deliberately quiet during full-screen presentation. */
-body.projection #finaleSound389{position:fixed;right:12px;top:12px;z-index:12;padding:8px 12px;min-height:40px;border:1px solid #759487;border-radius:8px;background:#20352f;color:#e2ebe7;font-size:clamp(11px,.85vw,20px);opacity:.85}
-body.projection #finaleSound389[aria-pressed=true]{color:#f2dfb2}
-html:fullscreen body.projection #finaleSound389:not(:hover):not(:focus-visible){opacity:0}
-body.projection #finaleSound389:focus-visible{outline:3px solid #f2dfb2;outline-offset:2px}
-body.projection:has(.stage-blank) #finaleSound389{display:none}
 
 /* V3.8.4 — shared atlas/identity materials. */
 .avatar-group384{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,30px);height:100%;min-height:0;width:100%}
