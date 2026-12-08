@@ -8,3 +8,5 @@ Owner decisions: simple /demo launcher; full-screen eased curtain; landscape Del
 - Verification: script parsing; stage/locale render tests with DOM stub; map crop bounds and landmark mapping; full-open mapping. Browser layout, artwork loading at deployed domain, physical projection, actual synchronization, positive admin login, concurrent capacity and retention still require rehearsal. No production deployment or infrastructure changes.
 
 Executed: 75 stage/locale renders with DOM stub, 18 station spotlight/locale renders, 13 crop bounds, four curtain mappings and inline script parsing passed. No browser visual test or network verification.
+
+Follow-up: opening reveals the same progressive shared campus state (entrance illuminated, existing discoveries retained) rather than prematurely completing the map. All 13 crop rectangles were also checked to contain their entire original landmark polygons. Repeated stage/locale rendering passed after this refinement.
