@@ -248,3 +248,8 @@ body.dl-participant37 .journey-link384:focus-visible{outline:2px solid var(--dl-
 body.dl-participant37 .demo35-status.connection-chip384{display:flex;width:100%;min-height:26px;padding:4px 8px;line-height:1.35;font-size:11px}
 body.dl-admin37 .admin-status382 .connection-chip384{flex:0 0 auto;padding:5px 9px;border:1px solid var(--dl-border);border-radius:999px;background:#142622}
 @media(max-width:650px){body.dl-admin37 .admin-status382{align-items:center;flex-wrap:wrap}body.dl-admin37 .admin-status382 #message{flex-basis:100%;order:3}}
+
+/* Detailed, self-contained avatar art; preserve generous picker touch targets. */
+body.dl-participant37 .avatar .avatar-art{max-width:90px;max-height:90px}
+body.dl-participant37 .avatar{padding:5px;min-height:82px!important}
+body.dl-participant37 .avatar.selected{outline:2px solid var(--dl-accent);outline-offset:1px}

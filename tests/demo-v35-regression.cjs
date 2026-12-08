@@ -85,3 +85,8 @@ for(const [i,st] of renderer.ST.entries()){const x=policy384(st,null,null,[],fal
 assert(p.includes('journey-tools384')&&p.includes("status35.dataset.connection=ok?'connected':'offline'"));
 assert(a.includes('id="adminConnection384"')&&j.includes('paintAdminConnection384(ok)'));
 console.log('PASS: context-first participant action policy and persistent connection indicators');
+
+// Avatar identity mapping is unchanged; detailed art is deterministic, unique and embeddable.
+const artSource384=p.slice(p.indexOf('const avatarPaths='),p.indexOf('\nconst AV='));
+const art384=new Function(artSource384+';return {avatarArt,count:avatarPaths.length*6*4*3};')();
+assert.equal(art384.count,4320);const avatars384=new Set();for(let i=0;i<art384.count;i++){const svg=art384.avatarArt(i);assert(svg.includes('viewBox="0 0 40 40"'));assert(!/undefined|NaN/.test(svg));assert(!/\bid=|url\(#/.test(svg));avatars384.add(svg)}assert.equal(avatars384.size,art384.count);assert.equal(art384.avatarArt(17),art384.avatarArt(17));assert(read('demo/shared/avatar-gallery.svg').includes('illustrated avatar collection'));console.log('PASS: '+art384.count+' stable unique illustrated avatar variants');
