@@ -101,3 +101,9 @@ body.projection .stage-main p{max-width:36ch}
 body.projection .stage-counter:empty{display:none}
 body.projection .stage-bottom{border-top:1px solid var(--dl-border);padding-top:1vh}
 @media(max-width:760px){body.dl-admin37 #controls{grid-template-columns:1fr}}
+
+/* V3.8.1 architectural atlas: quiet, full-bleed material palette. */
+body.dl-participant37 .mapwrap.illustrated{background:#38594b;border-color:#9baf9166;box-shadow:0 12px 28px #09171230}
+body.projection .world-art36{background:#29473e}
+body.projection .landmark-scene36{border-radius:12px;overflow:hidden}
+body.dl-participant37 .illustrated svg [role=button]:focus-visible rect{stroke:#fff0c1;stroke-width:3}
