@@ -1,0 +1,10 @@
+# V3.8.1 — DeloitteLand architectural atlas (review candidate)
+
+Replaces the V3.8 geometric terrain/landmarks with two self-contained, original, scalable SVG atlas illustrations. The same architectural models are composed at the existing phone and projection semantic anchors: a civic entrance, clock tower, business boulevard, cultural pavilions, research centre, woodland clearing and heritage tree, three interlocking exhibition buildings, globe observatory, learning hall, collaborative courtyard, AI research pavilion and hilltop sunrise rotunda. Warm limestone, timber, copper roofs, glazing, planted paths, parks, water, footbridges and directional sunlight form a consistent oblique miniature language. No external artwork or fonts.
+
+- Source generator: tools/build-deloitte-land.cjs. Phone illustration is also embedded as a data URI so personal SVG keepsakes remain self-contained; projection uses the versioned local SVG. Re-run the generator and update the embedded phone art together; regression asserts equality.
+- Existing landmark IDs, interaction coordinates, station crop bounds, personal/collective state, confirmed peer overlays, and exported map logic remain intact. The two aspect ratios are art-directed recompositions, not identical geospatial camera crops.
+- Unlit artwork retains muted colour and visible terrain; released/completed regions are restored using feathered radial masks rather than sharp grayscale polygon boundaries. Focus uses a discreet warm outline. Noninteractive maps only label active locations, reducing clutter without implying uncompleted reflections were completed.
+- Scope is demo UI/assets only. No database, event rules, production routes, or deployment changes.
+
+Verification: generated artwork must contain all 13 landmarks in both formats; deterministic reproduction and embedded art equality checked; JS syntax and stubbed projection regression to be recorded in PR. Real-browser render, mobile interaction, self-contained export opened in an external SVG viewer, and actual projection review remain release gates. No live participant data used.
