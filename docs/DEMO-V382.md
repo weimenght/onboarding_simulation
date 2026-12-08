@@ -39,3 +39,7 @@ Both Admin and Participant have a small labelled status based on actual shared p
 
 ### Avatar retouch
 The same 4320 existing numeric avatar slots now render richer collectible illustrations, with layered silhouette shadows, highlights, muted natural material-inspired colours, more expressive faces and distinct miniature accessories. Original silhouette/index, palette-index, accessory-index and expression-index mapping, 40×40 viewBox, stored identity, and nested map rendering remain intact. No network fonts/images or SVG ID dependencies. A 24-sample gallery is included for visual review. Deterministic markup uniqueness is tested; recognition and rendering at small sizes require browser review.
+
+## Cache revision v382-a5 — Big Screen slide transitions
+
+Conventional slides enter with a restrained 450 ms fade, new programme colour phases use a slower 900 ms fade, and collective map/conclusion scenes use a 700 ms reveal. Effects apply to the persistent projection root, keyed by actual presentation identity (stage, relevant spotlight, display mode and phase). Polling, timer, announcement, participation and same-map progress updates do not restart effects. Entering opening and blackout is immediate; the existing curtain remains independent. Reduced motion disables entrances. Transient captions receive the full previously defined reading window plus the entrance duration. No new controls or backend changes. Real projector motion and contrast during fades remain review gates.

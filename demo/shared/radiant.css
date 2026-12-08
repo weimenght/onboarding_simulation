@@ -253,3 +253,14 @@ body.dl-admin37 .admin-status382 .connection-chip384{flex:0 0 auto;padding:5px 9
 body.dl-participant37 .avatar .avatar-art{max-width:90px;max-height:90px}
 body.dl-participant37 .avatar{padding:5px;min-height:82px!important}
 body.dl-participant37 .avatar.selected{outline:2px solid var(--dl-accent);outline-offset:1px}
+
+/* V3.8.2 a5 — projection entrances on semantic scene changes only. */
+body.projection .stage-preview.enter-slide385{animation:projection-slide385 450ms cubic-bezier(.2,.65,.3,1) both}
+body.projection .stage-preview.enter-phase385{animation:projection-phase385 900ms cubic-bezier(.2,.65,.3,1) both}
+body.projection .stage-preview.enter-world385{animation:projection-world385 700ms cubic-bezier(.2,.65,.3,1) both}
+@keyframes projection-slide385{from{opacity:.72}to{opacity:1}}
+@keyframes projection-phase385{from{opacity:.48}to{opacity:1}}
+@keyframes projection-world385{from{opacity:.55}to{opacity:1}}
+/* Operational blackout and the collective curtain remain independent of slide entrances. */
+body.projection .stage-preview.stage-blank,body.projection .stage-preview.stage-opening36{animation:none!important;opacity:1!important}
+@media(prefers-reduced-motion:reduce){body.projection .stage-preview.enter-slide385,body.projection .stage-preview.enter-phase385,body.projection .stage-preview.enter-world385{animation:none!important;opacity:1!important}}
