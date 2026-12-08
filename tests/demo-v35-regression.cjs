@@ -4,13 +4,13 @@ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'
 const paths=['demo/participant/index.html','demo/display/index.html','demo/admin/index.html','demo/shared/connection.js','demo/shared/admin.js'];
 const srcs=paths.map(read);
 for(let i=0;i<paths.length;i++){const scripts=paths[i].endsWith('.html')?[...srcs[i].matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim()):[srcs[i]];for(const script of scripts)new Function(script)}
-const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a5'));
-for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a5"/);assert.match(s,/connection\.js\?v=382a5/)}
+const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a6'));
+for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a6"/);assert.match(s,/connection\.js\?v=382a6/)}
 assert(!d.includes('window.opener.postMessage'));const landing=read('demo/index.html');for(const route of ['admin/','display/','participant/'])assert(landing.includes('href="'+route+'"'));assert(d.includes('viewBox="0 0 840 473"'));assert(!d.includes('id="stageAdmin"'));assert(p.includes('discardMismatchedCache35'));assert(j.includes('if(busy)return false'));assert(j.includes('if(!dirty35.has(id))'));
 function fake(){return {style:{},dataset:{},classList:{values:new Set(),calls:[],toggle(k,v){this.calls.push([k,v]);if(v)this.values.add(k);else this.values.delete(k)}},innerHTML:'',textContent:'',onclick:null}}
 const els=new Map();const document={documentElement:fake(),getElementById(id){if(!els.has(id))els.set(id,fake());return els.get(id)},createElement:fake,body:{append(){}},querySelectorAll(){return []}};
 const script=[...d.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.trim());
-const renderer=new Function('document','window','DL35','setInterval',script+'\nreturn {ST,makeSnapshot,project,wallKeys36,wallZones36,wallCrop36,projectionIdentity385,transitionPlan385};')(document,{}, {watch(){},rushWatch(){}},()=>0);
+const renderer=new Function('document','window','DL35','setInterval',script+'\nreturn {ST,L,makeSnapshot,project,wallKeys36,wallZones36,wallCrop36,projectionIdentity385,transitionPlan385};')(document,{}, {watch(){},rushWatch(){}},()=>0);
 assert.equal(renderer.ST.length,25);assert.equal(Object.keys(renderer.wallKeys36).length,13);for(const id of Object.keys(renderer.wallKeys36)){const [x,y,w,h]=renderer.wallCrop36(id).split(' ').map(Number);assert(x>=0&&y>=0&&x+w<=840.1&&y+h<=473.1)}
 let renders=0;for(let lg=0;lg<3;lg++)for(let i=0;i<25;i++){renderer.project(renderer.makeSnapshot(i,lg));assert.match(els.get('stageScreen').innerHTML,/<h1>[^<]+<\/h1>/);assert.equal(document.documentElement.lang,'en');assert.match(els.get('stageScreen').innerHTML,/lang="zh-Hans"/);renders++}
 for(const id of ['piece','tree','signal','knowledge','eq','ai']){let s=renderer.makeSnapshot(9);s.activity=id;renderer.project(s);assert(els.get('stageScreen').innerHTML.includes('data-landmark="'+id+'"'))}let black=renderer.makeSnapshot(1);black.mode='blank';renderer.project(black);assert.equal(els.get('stageScreen').innerHTML,'');
@@ -106,3 +106,13 @@ renderer.project(renderer.makeSnapshot(24));assert.deepEqual(active385(),['enter
 const plan385=renderer.transitionPlan385;assert.equal(plan385({key:'same'},{key:'same'}).changed,false);assert.equal(plan385({key:'a',phase:1},{key:'b',kind:'editorial',phase:2}).duration,900);
 assert(css382.includes('prefers-reduced-motion:reduce')&&css382.includes('.stage-preview.enter-phase385'));
 console.log('PASS: semantic projection transitions, no replay on timer/announcement/progress, spotlight and immediate blackout/curtain');
+
+// Owner-approved canonical station names: English, Simplified Chinese, HK Traditional Chinese.
+const stationNames386={"tree":["Ethical Tree","道德之树","道德之樹"],"ai":["The AI Era","AI纪元","AI紀元"],"knowledge":["Knowledge Clash","勤业智库","勤業智庫"],"signal":["D.Signal","信号解密","信號解密"],"eq":["EQ Matrix","情商罗盘","情商羅盤"],"piece":["Piece by Piece","共拼未来","共拼未來"]};
+for(const [id,names] of Object.entries(stationNames386)){
+ const literal=id+":{name:tr("+names.map(n=>"'"+n+"'").join(",")+")";
+ assert(p.includes(literal),'Participant station label '+id);assert(d.includes(literal),'Display station label '+id);assert.deepEqual(renderer.L[id].name,names);
+ const spot=renderer.makeSnapshot(9);spot.activity=id;renderer.project(spot);const html=els.get('stageScreen').innerHTML;assert(html.includes('<h1>'+names[0]+'</h1>'));assert(html.includes('lang="zh-Hans">'+names[1]+'</div>'));
+}
+renderer.project(renderer.makeSnapshot(9));for(const names of Object.values(stationNames386))assert(els.get('stageScreen').innerHTML.includes(names[1]));
+console.log('PASS: six canonical station names across all locales and bilingual projection spotlights/map');

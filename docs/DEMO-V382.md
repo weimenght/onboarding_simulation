@@ -43,3 +43,18 @@ The same 4320 existing numeric avatar slots now render richer collectible illust
 ## Cache revision v382-a5 — Big Screen slide transitions
 
 Conventional slides enter with a restrained 450 ms fade, new programme colour phases use a slower 900 ms fade, and collective map/conclusion scenes use a 700 ms reveal. Effects apply to the persistent projection root, keyed by actual presentation identity (stage, relevant spotlight, display mode and phase). Polling, timer, announcement, participation and same-map progress updates do not restart effects. Entering opening and blackout is immediate; the existing curtain remains independent. Reduced motion disables entrances. Transient captions receive the full previously defined reading window plus the entrance duration. No new controls or backend changes. Real projector motion and contrast during fades remain review gates.
+
+## Cache revision v382-a6 — canonical station translations
+
+Owner-approved station names; preserve English labels, semantic IDs, routes and backend rules. Both active demo name dictionaries use the following exact triplets. Admin remains English-only. Standalone architectural artwork is language-neutral; runtime map labels use the dictionary.
+
+| English | 简体中文 | 香港繁體 |
+|---|---|---|
+| Ethical Tree | 道德之树 | 道德之樹 |
+| The AI Era | AI纪元 | AI紀元 |
+| Knowledge Clash | 勤业智库 | 勤業智庫 |
+| D.Signal | 信号解密 | 信號解密 |
+| EQ Matrix | 情商罗盘 | 情商羅盤 |
+| Piece by Piece | 共拼未来 | 共拼未來 |
+
+Regression checks cover all six name triplets in both active dictionaries, actual bilingual spotlights and shared station-map labels. Production/legacy modules remain outside this demo-only revision.
