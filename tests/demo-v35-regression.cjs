@@ -4,8 +4,8 @@ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'
 const paths=['demo/participant/index.html','demo/display/index.html','demo/admin/index.html','demo/shared/connection.js','demo/shared/admin.js'];
 const srcs=paths.map(read);
 for(let i=0;i<paths.length;i++){const scripts=paths[i].endsWith('.html')?[...srcs[i].matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim()):[srcs[i]];for(const script of scripts)new Function(script)}
-const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a2'));
-for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a2"/);assert.match(s,/connection\.js\?v=382a2/)}
+const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a3'));
+for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a3"/);assert.match(s,/connection\.js\?v=382a3/)}
 assert(!d.includes('window.opener.postMessage'));const landing=read('demo/index.html');for(const route of ['admin/','display/','participant/'])assert(landing.includes('href="'+route+'"'));assert(d.includes('viewBox="0 0 840 473"'));assert(!d.includes('id="stageAdmin"'));assert(p.includes('discardMismatchedCache35'));assert(j.includes('if(busy)return false'));assert(j.includes('if(!dirty35.has(id))'));
 function fake(){return {style:{},dataset:{},classList:{toggle(){}},innerHTML:'',textContent:'',onclick:null}}
 const els=new Map();const document={documentElement:fake(),getElementById(id){if(!els.has(id))els.set(id,fake());return els.get(id)},createElement:fake,body:{append(){}},querySelectorAll(){return []}};
@@ -53,3 +53,20 @@ const move382=new Function('state','authorized','online','busy','DL35','confirm'
 move382(4,'next');assert.equal(prompts382.length,0);assert.equal(patches382.length,1);assert.equal(patches382[0].stage,4);assert.equal(patches382[0].released_through,3);move382(2);move382(5,'next');move382(4);assert.equal(prompts382.length,3);assert.equal(patches382.length,1);move382(3,'next');assert.equal(prompts382.length,3);
 assert(j.includes("move(Math.min(24,state.stage+1),'next')"));for(const phrase of ['1 · Start here','2 · Project this view','3 · Join the experience','invitation code privately'])assert(landing.includes(phrase));
 console.log('PASS: five-region editorial slides, colour contrast, direct Next Section, guarded jumps and launcher instructions');
+
+const helpers383=script.slice(script.indexOf('function subtitleWindow383('),script.indexOf('let lastProjection=null'));
+const h383=new Function(helpers383+';return {subtitleWindow383,captionState383};')();
+assert.equal(h383.subtitleWindow383({key:'meetGroup'},['Choose a leader','决定组长']),0);
+assert.equal(h383.subtitleWindow383({r:0},['Follow itinerary','按行程参与']),0);
+const duration383=h383.subtitleWindow383({l:'street'},['A moment to listen, discover and reflect.','聆听、发现与思考。']);assert(duration383>=10000&&duration383<=22000);
+const doc383={};const first383=h383.captionState383(doc383,'stage3',duration383,1000);assert.equal(h383.captionState383(doc383,'stage3',duration383,9000).end,first383.end);assert.equal(h383.captionState383(doc383,'stage4',duration383,12000).end,12000+duration383);
+const jt383=new Function(p.slice(p.indexOf('function journeyTransition383('),p.indexOf('function update35(s){'))+';return journeyTransition383;')();
+const prev383={stage:3},next383={stage:4};
+assert.equal(jt383(prev383,next383,'campus',null,false,true,true,false),'home');
+assert.equal(jt383(prev383,next383,'campus','land',false,true,true,false),'home');
+assert.equal(jt383(prev383,next383,'campus','learning',false,true,true,false),'defer');
+assert.equal(jt383(prev383,next383,'game',null,true,true,true,false),'defer');
+assert.equal(jt383(prev383,prev383,'campus',null,false,true,true,false),'none');
+assert.equal(jt383(prev383,next383,'campus',null,false,false,true,false),'none');
+for(const bg of ["#132820","#112936","#30361f","#14273d","#21392f"]){assert(css382.includes('--project-bg:'+bg));for(const fg of ['#ffffff','#f2dfb2','#e2ebe7','#c9d9d2'])assert((luminance382(fg)+.05)/(luminance382(bg)+.05)>=7);}
+console.log('PASS: stable subtitle window, passive map stage transitions, five phase contrast palettes');

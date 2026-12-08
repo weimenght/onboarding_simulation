@@ -101,12 +101,20 @@ function generate(kind){
  let out=rect(0,0,w,h,'url(#land)');
  // Broad irregular landforms, terrace faces and meadow belts.
  const form=(f,c)=>path('M0 '+n(h*f)+'C'+n(w*.16)+' '+n(h*(f-.15))+' '+n(w*.26)+' '+n(h*(f+.08))+' '+n(w*.42)+' '+n(h*(f-.025))+'S'+n(w*.7)+' '+n(h*(f-.13))+' '+w+' '+n(h*(f+.03))+'V'+h+'H0Z',c);
- out+=form(.13,'#90a578')+form(.29,'#7e9b71')+form(.49,'#688c69')+form(.70,'#547e61')+form(.87,'#406d58');
+ // Subtle shaded terrace edges and graded meadow bands.
+ out+=form(.13,'#9dab83')+form(.29,'#849d77')+form(.49,'#71936e')+form(.70,'#577e64')+form(.87,'#406d58');
+ for(const f of [.29,.49,.70,.87]){
+ const y=h*f;
+ const edge='M0 '+n(y)+'C'+n(w*.16)+' '+n(y-h*.15)+' '+n(w*.26)+' '+n(y+h*.08)+' '+n(w*.42)+' '+n(y-h*.025)+'S'+n(w*.7)+' '+n(y-h*.13)+' '+w+' '+n(y+h*.03);
+ out+=line(edge,'#264e43',4.5,{opacity:'.12'})+line(edge,'#c4d2a9',1.3,{opacity:'.28'});
+ }
  for(let i=0;i<11;i++){let y=h*(.08+i*.083),k=(i%3-1)*h*.025;out+=line('M-10 '+n(y)+'C'+n(w*.17)+' '+n(y-h*.08+k)+' '+n(w*.34)+' '+n(y+h*.04)+' '+n(w*.51)+' '+n(y-h*.015)+'S'+n(w*.8)+' '+n(y-h*.08+k)+' '+n(w+10)+' '+n(y+h*.02),'#d1d9ae',.65,{opacity:'.22'})}
  // Waterfront: shore, depth, highlights. The same river-and-park motif bends across both compositions.
  const river=phone?'M-28 319C63 283 139 316 180 354S284 368 420 304':'M-30 292C135 245 229 269 331 302S556 326 869 286';
  const rw=phone?27:36;
- out+=line(river,'#314f49',rw+9,{opacity:'.26'})+line(river,'#e0d3a4',rw+4)+line(river,'url(#water)',rw)+line(river,'#c1d9c6',1.05,{opacity:'.65'});
+ out+=line(river,'#314f49',rw+9,{opacity:'.26'})+line(river,'#d4c6a1',rw+4)+line(river,'url(#water)',rw)+line(river,'#c1d9c6',1.05,{opacity:'.45'});
+ // Fine water reflections, following the actual river path.
+ out+=line(river,'#e9edcf',.9,{'stroke-dasharray':'7 22','stroke-dashoffset':5,opacity:'.5'});
  // Deliberate, softly irregular green islands and ponds.
  out+=phone?pool(203,181,22,11)+pool(170,446,27,12):pool(349,107,33,12)+pool(535,278,40,15);
  const links=[['entry','street'],['entry','forest'],['entry','eq'],['street','eq'],['street','future'],['street','evp'],['forest','tree'],['tree','knowledge'],['knowledge','signal'],['signal','time'],['future','ai'],['ai','knowledge'],['future','signal'],['future','time'],['future','evp'],['evp','piece'],['piece','eq'],['evp','sunrise'],['future','sunrise']];
@@ -135,6 +143,8 @@ function generate(kind){
  if(phone&&id==='street')scale=Math.min(1.06,scale);
  if(id==='entry')scale=Math.min(phone?1.24:1.45,a.h/72);
  if(!phone&&id==='sunrise')scale=Math.min(1.24,scale);
+ // A restrained architectural ground shadow gives the whole site a common light direction.
+ out+=ellipse(x+5*scale,y+17*scale,Math.min(a.w*.38,37*scale),Math.min(a.h*.17,12*scale),'#294d43',{opacity:'.13'});
  out+=group(landmark(id),'translate('+n(x)+' '+n(y+7*scale)+') scale('+n(scale)+')',{'data-landmark':id});
  }
  // A warm directional wash, not a green neon overlay.

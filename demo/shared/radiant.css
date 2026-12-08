@@ -215,3 +215,16 @@ body.dl-launch37 .choices .sub{line-height:1.55}
 body.dl-launch37 .choices .sub strong{display:block;color:inherit}
 body.dl-launch37 .launcher-note382{font-size:14px;line-height:1.6;margin-top:18px}
 @media(max-width:650px){body.dl-launch37 .choices a{min-height:130px;gap:6px 15px;align-content:center}}
+
+/* V3.8.2 a3 — preserve the established five-phase colour progression. Solid tints retain projection contrast. */
+:root[data-phase="0"] body.projection{--project-bg:#132820}
+:root[data-phase="1"] body.projection{--project-bg:#112936}
+:root[data-phase="2"] body.projection{--project-bg:#30361f}
+:root[data-phase="3"] body.projection{--project-bg:#14273d}
+:root[data-phase="4"] body.projection{--project-bg:#21392f}
+body.projection .slide-header382{border-bottom-color:var(--dl-accent)}
+body.projection .slide-body382[data-caption="transient"]{transition:opacity .8s ease,visibility 0s linear .8s}
+body.projection .subtitle-expired383 .slide-body382[data-caption="transient"]{opacity:0;visibility:hidden}
+body.dl-participant37 .content[data-view="home"] .hero{background:var(--dl-tint);transition:background-color .45s ease}
+body.dl-participant37 .content[data-view="home"] .hero .eyebrow{color:var(--dl-accent)}
+@media(prefers-reduced-motion:reduce){body.projection .slide-body382[data-caption="transient"],body.dl-participant37 .content[data-view="home"] .hero{transition:none}}

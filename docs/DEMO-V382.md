@@ -23,3 +23,10 @@ Owner's four follow-up requirements: conventional projection slides use exactly 
 | Map English labels | #ffffff | #101c20 | 17.37:1 |
 
 Next Section advances one stage directly, with unchanged authorization, busy/revision, learning release and timer semantics; Previous, explicit jump and reset retain confirmation. Launcher cards explain the three roles and recommended rehearsal order. No backend changes. Real browser overflow, projector readability, and live rehearsal remain release gates; no physical contrast measurement is claimed.
+
+## Cache revision v382-a3 — journey rhythm and phase colours
+
+- Preserve the existing five phase mappings and accent colours (green, blue, lime, deep blue, green). Projection now uses contrast-tested opaque phase-specific tints; Participant Home hero follows the same existing phase tint. No changes to phase boundaries.
+- Explanatory captions on keynote, Day 2 welcome, end-of-day and Sunrise slides fade after a reading interval of 10–22 seconds based on bilingual text length. Ongoing arrival, team, break and station instructions remain visible. A stable stage/spotlight/text key prevents polling from restarting the reading period; timer, announcements and special scenes remain independent. Reduced motion respected.
+- A real programme-stage change returns passive map/community browsing and read-only map sheets to Home, showing the latest section. Active drafts, games and registration are not forcibly interrupted; map-originating active dialogs return to the journey after dismissal. Same-stage polls do not navigate.
+- Atlas retouch: graded meadow bands, terrace shading, water reflections and consistent architectural ground shadows. Existing semantic anchors, crop geometry, illumination and self-contained export retained. Visual review remains required.
