@@ -34,6 +34,7 @@ These principles guide recommendations, not unilateral changes to programme requ
 ## Owner-approved A1 Demo interface principles
 
 - **Big Screen is a presentation, not a control panel.** Full Screen is the only local control. Every other operator action must be available in the phone Admin remote: slide progression, display modes, timers, music and opening/closing cues. No local navigation, audio toggles or other operator buttons on the projection. Browser audio unlock may be piggybacked on the Full Screen gesture, with passive status if audio is blocked. Administrative authorization remains server enforced.
+- **English-first bilingual projection.** English is the primary reading language on A1 Demo Big Screen; Simplified Chinese is a complementary translation, presented after or beneath English with smaller type, lighter weight, a distinct muted-sage colour and subordinate spacing. Maintain sufficient projection contrast and complete meaning in both languages. Apply the hierarchy consistently to editorial slides, progress labels, footers, illustrated captions, live counts, announcements and opening/map/finale. Do not change Participant/Admin language selection or remove Chinese.
 - **Respect device preferences.** Admin and Participant use the browser/system light-dark preference and browser-local clock formatting. The programme schedule, shared countdowns and projection artistic direction remain independent.
 
 ## Non-goals and boundaries
