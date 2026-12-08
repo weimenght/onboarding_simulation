@@ -41,3 +41,6 @@ Verification (2026-12-08): migration applied. Rollback-only SQL fixture passed u
 
 ## Increment 7 — integration and rehearsal candidate
 See [DEMO-V35-REHEARSAL.md](DEMO-V35-REHEARSAL.md). Scope: integration hardening and evidence, not missing Increment 6. No database migration.
+
+## V3.6 — visual experience
+See [DEMO-V36.md](DEMO-V36.md). Visual/route refinement only, compatible with existing demo backend; no migration.
