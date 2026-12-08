@@ -321,3 +321,24 @@ body.dl-participant37 .die{background:#d9e6bc;color:#263d39;border-color:#56734c
 body.dl-participant37 .die:nth-child(2n){background:#cce9e9;border-color:#366f82}
 body.dl-participant37 .die i.on{background:#366b55}
 body.dl-participant37 .die:nth-child(2n) i.on{background:#366f82}
+
+/* V3.8.4: browser appearance is local to Admin and Participant; never recolor projection. */
+@media screen and (prefers-color-scheme: light){
+ html:has(body:is(.dl-admin37,.dl-participant37)){color-scheme:light;background:#f1f5ee;color:#162b24}
+ body:is(.dl-admin37,.dl-participant37){color-scheme:light;--dl-bg:#f1f5ee;--dl-surface:#fff;--dl-surface2:#e6eee4;--dl-border:#a8bcb0;--dl-text:#162b24;--dl-muted:#455d52;--dl-accent:#386b35;--dl-blue:#17698a;--dl-focus:#326c3c;--dl-shadow:0 8px 26px #263d3918;--dl-tint:#e0ecdc;background:radial-gradient(ellipse at 75% 5%,var(--dl-tint),transparent 48%),var(--dl-bg);color:var(--dl-text)}
+ :root[data-phase="1"] body.dl-participant37{--dl-tint:#dcecf2;--dl-accent:#17698a}
+ :root[data-phase="2"] body.dl-participant37{--dl-tint:#e9edcf;--dl-accent:#536b24}
+ :root[data-phase="3"] body.dl-participant37{--dl-tint:#dce7f4;--dl-accent:#245c89}
+ :root[data-phase="4"] body.dl-participant37{--dl-tint:#e2ecdc}
+ body.dl-admin37 input,body.dl-admin37 select,body.dl-admin37 textarea,body.dl-participant37 input:not([type=checkbox]),body.dl-participant37 textarea,body.dl-participant37 select{background:var(--dl-surface);color:var(--dl-text)}
+ body.dl-admin37 .admin-tabs382,body.dl-admin37 .admin-jump37,body.dl-participant37 .device header,body.dl-participant37 .nav,body.dl-participant37 .demo35-status{background:var(--dl-surface)}
+ body.dl-admin37 .admin-tabs382 [aria-selected=true],body.dl-admin37 .admin-status382 .connection-chip384,body.dl-participant37 .nav button.active,body.dl-participant37 .choice.selected,body.dl-participant37 .ratingrow button.selected,body.dl-participant37 .pill,body.dl-participant37 .rushchip{background:var(--dl-surface2);color:var(--dl-accent)}
+ body.dl-admin37 #remote384 .remote-music384{background:var(--dl-surface2);border-color:var(--dl-border)}
+ body.dl-admin37 #remote384 .remote-clock384{color:var(--dl-muted)}
+ body.dl-participant37 .hero,body.dl-participant37 .feature{background:linear-gradient(145deg,var(--dl-tint),var(--dl-surface))}
+ body.dl-participant37 .alertbar,body.dl-participant37 .toast{background:#e4efdf;color:#24492c;border-color:#9eb49d}
+ body.dl-participant37 .avatar.selected{background:#e1eed9!important}
+ body.dl-participant37 .track{background:#d6e2d7}
+ body.dl-admin37 .finale-control388{background:var(--dl-surface2);color:var(--dl-text)}
+ body.dl-admin37 .finale-control388 small{color:var(--dl-muted)}
+}

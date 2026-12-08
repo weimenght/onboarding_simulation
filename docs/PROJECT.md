@@ -31,6 +31,11 @@ Six stations: Piece by Piece, Ethical Tree, D.Signal, Knowledge Clash, EQ Matrix
 
 These principles guide recommendations, not unilateral changes to programme requirements.
 
+## Owner-approved A1 Demo interface principles
+
+- **Big Screen is a presentation, not a control panel.** Full Screen is the only local control. Every other operator action must be available in the phone Admin remote: slide progression, display modes, timers, music and opening/closing cues. No local navigation, audio toggles or other operator buttons on the projection. Browser audio unlock may be piggybacked on the Full Screen gesture, with passive status if audio is blocked. Administrative authorization remains server enforced.
+- **Respect device preferences.** Admin and Participant use the browser/system light-dark preference and browser-local clock formatting. The programme schedule, shared countdowns and projection artistic direction remain independent.
+
 ## Non-goals and boundaries
 
 No automatic integration with other owner projects; no real financial transactions; no use of simulation outcomes as employment assessment without explicit programme governance; no collection of unnecessary personal information; no expansion of activity catalogue without a clear event or learning need.
