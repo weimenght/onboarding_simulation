@@ -29,5 +29,6 @@ window.DL35=(()=>{
  async function evaluationAdmin(){return request('/rest/v1/rpc/demo35_evaluation_admin',{method:'POST',body:{},auth:true})}
  async function encounter(token,action,value=null){return request('/rest/v1/rpc/demo37_encounter',{method:'POST',body:{p_token:token,p_action:action,p_value:value}})}
  async function closeCurtain(revision){return request('/rest/v1/rpc/demo38_close_curtain',{method:'POST',body:{p_revision:revision},auth:true})}
- return {closeCurtain,read,login,logout,authActive,patch,watch,stages,guest,registrationAdmin,openingAdmin,openingTap,rush,rushRead,rushEnable,rushWatch,personal,evaluationAdmin,encounter};
+ async function recoverOpening(round){return request('/rest/v1/rpc/demo40_recover_opening',{method:'POST',body:{p_round:round},auth:true})}
+ return {recoverOpening,closeCurtain,read,login,logout,authActive,patch,watch,stages,guest,registrationAdmin,openingAdmin,openingTap,rush,rushRead,rushEnable,rushWatch,personal,evaluationAdmin,encounter};
 })();
