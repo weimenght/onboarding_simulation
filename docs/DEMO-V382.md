@@ -1,0 +1,9 @@
+# V3.8.2 — layout and navigation refinement (review candidate)
+
+Owner direction: remove the redundant Participant Home button; make Admin Live Studio, Setup and Insights three independent tabs.
+
+- Participant: no persistent bottom navigation or one-item Home bar; the main journey is the default experience. A contextual back-to-journey action appears only in map/community subviews; D-Rush retains its contextual back action and original return target. The header tools wrap on narrow screens, Home hero/spacing is more compact, Community is a subordinate section within the main journey. Existing registration, programme context, reflection reveals, map and peer encounters are unchanged.
+- Admin: mutually exclusive accessible workspace panels, default Live Studio; arrow keys, Home/End and standard button activation supported. Auth, server status and links remain visible across tabs. Live Studio prioritizes current/next section and projection controls; jump and station spotlight are subordinate disclosures. Opening, D-Rush and announcement remain live controls. Setup contains registration, group configuration and advanced reset with the existing confirmation. Insights contains aggregate evaluation. Tabs are local-only and do not mutate shared state, reset fields or interrupt polling. All controls and authorization gates remain.
+- Version coordinated across demo routes. Big Screen runtime and V3.8.1 atlas are unchanged except cache/version references. No production routes or backend changes.
+
+Validation: syntax, source invariants, stubbed projection regression, local workspace tab behavior (including keyboard wrap), unique control IDs and atlas determinism to be recorded with review. Real-browser/mobile layout, tap targets, keyboard focus and connected rehearsal remain release gates.

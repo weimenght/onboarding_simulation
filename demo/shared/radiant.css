@@ -107,3 +107,64 @@ body.dl-participant37 .mapwrap.illustrated{background:#38594b;border-color:#9baf
 body.projection .world-art36{background:#29473e}
 body.projection .landmark-scene36{border-radius:12px;overflow:hidden}
 body.dl-participant37 .illustrated svg [role=button]:focus-visible rect{stroke:#fff0c1;stroke-width:3}
+
+/* V3.8.2 — participant journey, without persistent navigation. */
+body.dl-participant37 .participant-header382{gap:8px;flex-wrap:wrap}
+body.dl-participant37 .participant-tools382{gap:6px;flex-wrap:nowrap}
+body.dl-participant37 .participant-tools382 .icon-btn{min-width:44px;min-height:44px}
+body.dl-participant37 .journey-return382{margin-bottom:12px}
+body.dl-participant37 .journey-return382 button{min-height:44px;padding-inline:10px;text-align:left}
+body.dl-participant37 .content{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+body.dl-participant37 .content[data-view="home"]>.stack{gap:14px}
+body.dl-participant37 .content[data-view="home"] .hero{padding:22px}
+body.dl-participant37 .content[data-view="home"] .hero-art{height:clamp(96px,17vw,148px)}
+body.dl-participant37 .homeContext38{padding-top:12px;margin-top:4px}
+body.dl-participant37 .homeContext38 h2{margin-block:0;font-size:1.3rem}
+@media(max-width:550px){
+ body.dl-participant37 .participant-header382 .brand{font-size:19px}
+ body.dl-participant37 .participant-tools382{margin-left:auto}
+ body.dl-participant37 .content[data-view="home"] .hero{padding:16px}
+ body.dl-participant37 .content[data-view="home"] .hero-art{height:110px}
+ body.dl-participant37 .content[data-view="home"]>.stack{gap:12px}
+}
+/* V3.8.2 — separate operator workspaces, shared access and status. */
+body.dl-admin37 main{max-width:1200px;padding-bottom:32px}
+body.dl-admin37 [hidden]{display:none!important}
+body.dl-admin37 .admin-header382{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.dl-admin37 .admin-header382 h1{font-size:clamp(22px,3vw,32px)}
+body.dl-admin37 .admin-subtitle382{margin:2px 0 0}
+body.dl-admin37 .admin-links382{gap:12px;font-size:14px}
+body.dl-admin37 .admin-access382{padding:14px 18px;margin:14px 0 10px}
+body.dl-admin37 .admin-access382:has(#login[hidden]) .access-heading382{display:none}
+body.dl-admin37 .admin-access382 #login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px 12px;align-items:end}
+body.dl-admin37 .admin-access382 #login label{margin:0;grid-row:1}
+body.dl-admin37 .admin-access382 #login input{grid-row:2}
+body.dl-admin37 .admin-access382 #login p{margin:0;grid-column:3;grid-row:2}
+body.dl-admin37 .admin-status382{justify-content:space-between;align-items:center;gap:10px}
+body.dl-admin37 .admin-status382 #message{flex:1;margin:6px 0;font-size:14px}
+body.dl-admin37 .admin-status382 #logout{min-height:44px}
+body.dl-admin37 .admin-tabs382{position:sticky;top:0;z-index:8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;background:#101c20;border:1px solid var(--dl-border);border-radius:13px;margin:0 0 14px}
+body.dl-admin37 .admin-tabs382 [role=tab]{min-width:0;min-height:46px;background:transparent;border:1px solid transparent;color:var(--dl-muted);padding:8px;font-size:15px}
+body.dl-admin37 .admin-tabs382 [aria-selected=true]{background:#263c30;color:var(--dl-text);border-color:var(--dl-accent)}
+body.dl-admin37 .admin-tabs382 button:focus-visible{outline:2px solid #f2d5a2;outline-offset:1px}
+body.dl-admin37 #controls{display:block}
+body.dl-admin37 .admin-workspace382{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;min-width:0}
+body.dl-admin37 .admin-workspace382>.panel{margin:0;min-width:0}
+body.dl-admin37 .insights-workspace382{grid-template-columns:1fr}
+body.dl-admin37 .setup-note382{grid-column:1/-1;margin:0}
+body.dl-admin37 .stage-actions382{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
+body.dl-admin37 .jump382{margin-top:12px}
+body.dl-admin37 .jump382 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--dl-text);font-size:14px}
+body.dl-admin37 .jump382 summary:before{content:'›';font-size:20px}
+body.dl-admin37 .jump382[open] summary:before{transform:rotate(90deg)}
+body.dl-admin37 .control-divider382{border-top:1px solid var(--dl-border);margin:14px 0}
+body.dl-admin37 .live-workspace382 .studioDetail38{grid-column:auto}
+@media(max-width:760px){
+ body.dl-admin37 .admin-workspace382{grid-template-columns:1fr}
+ body.dl-admin37 .admin-access382 #login{display:block}
+ body.dl-admin37 .admin-access382 #login label{margin:10px 0 4px}
+ body.dl-admin37 .admin-access382 #login p{margin:10px 0 0}
+ body.dl-admin37 .admin-tabs382 [role=tab]{font-size:14px;padding-inline:3px}
+ body.dl-admin37 .admin-access382{padding:12px}
+ body.dl-admin37 .admin-links382{gap:10px}
+}

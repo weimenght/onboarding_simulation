@@ -26,4 +26,28 @@ $('rushToggle').onclick=async()=>{if(!authorized||!rushAdminState||rushAdminBusy
 const evalNames35={street:'Deloitte Main Street',evp:'EVP Treasure Land',future:'Future Fantasy',forest:'Ethics Forest',piece:'Piece by Piece',tree:'Ethical Tree',signal:'D.Signal',knowledge:'Knowledge Clash',eq:'EQ Matrix',ai:'The AI Era',sunrise:'Project Sunrise',overall:'Overall experience',belonging:'Sense of belonging',readiness:'Readiness'};
 $('evalRefresh35').onclick=async()=>{if(!authorized)return;const button=$('evalRefresh35');button.disabled=true;try{const r=await DL35.evaluationAdmin();if(!authorized)return;const root=$('evalResults35');root.replaceChildren();for(const [heading,items,keys] of [['Activity feedback',r.activities||{},Object.keys(evalNames35).slice(0,11)],['Final evaluation',r.final||{},['overall','belonging','readiness']]]){let h=document.createElement('h3');h.textContent=heading;root.append(h);for(const id of keys){const v=items[id];let row=document.createElement('p');row.textContent=evalNames35[id]+' · '+(v?.count!=null?v.mean+' / 5 ('+v.count+' responses)':'Not enough responses');root.append(row)}}}catch(e){$('evalResults35').textContent='Unable to retrieve aggregate ratings.'}finally{button.disabled=false}};
 
-for(const link of document.querySelectorAll('.admin-jump37 a'))link.addEventListener('click',()=>{const panel=document.getElementById(link.hash.slice(1));if(panel?.tagName==='DETAILS')panel.open=true});
+// V3.8.2 — local workspace switching: never writes shared programme state.
+function initWorkspaceTabs382(doc){
+ const tabs=Array.from(doc.querySelectorAll('.admin-tabs382 [role="tab"]'));
+ function activate(index,focus=false){
+  const target=(index+tabs.length)%tabs.length;
+  tabs.forEach((tab,i)=>{
+   const active=i===target;
+   tab.setAttribute('aria-selected',String(active));
+   tab.tabIndex=active?0:-1;
+   doc.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
+  });
+  if(focus)tabs[target].focus();
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>activate(i));
+  tab.addEventListener('keydown',e=>{
+   const key=e.key;
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(key))return;
+   e.preventDefault();
+   activate(key==='Home'?0:key==='End'?tabs.length-1:key==='ArrowLeft'?i-1:i+1,true);
+  });
+ });
+ if(tabs.length)activate(0);
+}
+initWorkspaceTabs382(document);
