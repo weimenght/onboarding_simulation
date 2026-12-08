@@ -8,3 +8,9 @@ Owner direction: Break, Lunch and Dinner have distinct visuals. Conclusion has a
 - Deployment gate: apply migration only with authorization, validate with fictional rehearsal data, verify all screens, clock alignment, network recovery and physical projection. No live migration or deployment performed by this implementation. Backend SQL is source-reviewed, not executed.
 
 Cache revision: v383-a1. Prior V3.8.2 features preserved.
+
+## Cache revision v383-a2 — one world and a musical conclusion
+
+The three social locations are now original miniature models inside both atlas compositions: recreation/coffee courtyard, lunch terrace, evening dining pavilion. The Big Screen uses crops from the exact wall atlas, with gentle time-of-day tint; no unrelated artwork. They are decorative social destinations, not extra learning/assessment zones. Paths and bank details refined, existing thirteen interaction anchors unchanged. Both static atlas exports, embedded phone art and construction model data regenerate from the same generator.
+
+Opening music source: `m/opening.v7.html` uses procedural Web Audio strings, horn, piano, percussion and adaptive tempo in C minor / E-flat major. The new original conclusion composition uses the same instrumental vocabulary and tonal centre, new melody and voicings, a slower reflective arc and E-flat major add9 at 3.9 seconds as the final message emerges. It is a finite 14.5-second cue with a sustained title tail, no loop or third-party recording. The projection computer must click Enable finale sound once before the ceremony (browser user gesture); the same button mutes. Sound begins on the server-timestamped closing cue with elapsed-time offset, plays once, stops on blackout or leaving Conclusion and does not start for a completed cue after reload. No change to opening score or database. Native audio listening, volume calibration and projected visual review are outstanding.
