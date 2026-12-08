@@ -4,13 +4,13 @@ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'
 const paths=['demo/participant/index.html','demo/display/index.html','demo/admin/index.html','demo/shared/connection.js','demo/shared/admin.js'];
 const srcs=paths.map(read);
 for(let i=0;i<paths.length;i++){const scripts=paths[i].endsWith('.html')?[...srcs[i].matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim()):[srcs[i]];for(const script of scripts)new Function(script)}
-const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a2'));
-for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a2"/);assert.match(s,/connection\.js\?v=382a2/)}
+const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a6'));
+for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a6"/);assert.match(s,/connection\.js\?v=382a6/)}
 assert(!d.includes('window.opener.postMessage'));const landing=read('demo/index.html');for(const route of ['admin/','display/','participant/'])assert(landing.includes('href="'+route+'"'));assert(d.includes('viewBox="0 0 840 473"'));assert(!d.includes('id="stageAdmin"'));assert(p.includes('discardMismatchedCache35'));assert(j.includes('if(busy)return false'));assert(j.includes('if(!dirty35.has(id))'));
-function fake(){return {style:{},dataset:{},classList:{toggle(){}},innerHTML:'',textContent:'',onclick:null}}
+function fake(){return {style:{},dataset:{},classList:{values:new Set(),calls:[],toggle(k,v){this.calls.push([k,v]);if(v)this.values.add(k);else this.values.delete(k)}},innerHTML:'',textContent:'',onclick:null}}
 const els=new Map();const document={documentElement:fake(),getElementById(id){if(!els.has(id))els.set(id,fake());return els.get(id)},createElement:fake,body:{append(){}},querySelectorAll(){return []}};
 const script=[...d.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.trim());
-const renderer=new Function('document','window','DL35','setInterval',script+'\nreturn {ST,makeSnapshot,project,wallKeys36,wallZones36,wallCrop36};')(document,{}, {watch(){},rushWatch(){}},()=>0);
+const renderer=new Function('document','window','DL35','setInterval',script+'\nreturn {ST,L,makeSnapshot,project,wallKeys36,wallZones36,wallCrop36,projectionIdentity385,transitionPlan385};')(document,{}, {watch(){},rushWatch(){}},()=>0);
 assert.equal(renderer.ST.length,25);assert.equal(Object.keys(renderer.wallKeys36).length,13);for(const id of Object.keys(renderer.wallKeys36)){const [x,y,w,h]=renderer.wallCrop36(id).split(' ').map(Number);assert(x>=0&&y>=0&&x+w<=840.1&&y+h<=473.1)}
 let renders=0;for(let lg=0;lg<3;lg++)for(let i=0;i<25;i++){renderer.project(renderer.makeSnapshot(i,lg));assert.match(els.get('stageScreen').innerHTML,/<h1>[^<]+<\/h1>/);assert.equal(document.documentElement.lang,'en');assert.match(els.get('stageScreen').innerHTML,/lang="zh-Hans"/);renders++}
 for(const id of ['piece','tree','signal','knowledge','eq','ai']){let s=renderer.makeSnapshot(9);s.activity=id;renderer.project(s);assert(els.get('stageScreen').innerHTML.includes('data-landmark="'+id+'"'))}let black=renderer.makeSnapshot(1);black.mode='blank';renderer.project(black);assert.equal(els.get('stageScreen').innerHTML,'');
@@ -53,3 +53,66 @@ const move382=new Function('state','authorized','online','busy','DL35','confirm'
 move382(4,'next');assert.equal(prompts382.length,0);assert.equal(patches382.length,1);assert.equal(patches382[0].stage,4);assert.equal(patches382[0].released_through,3);move382(2);move382(5,'next');move382(4);assert.equal(prompts382.length,3);assert.equal(patches382.length,1);move382(3,'next');assert.equal(prompts382.length,3);
 assert(j.includes("move(Math.min(24,state.stage+1),'next')"));for(const phrase of ['1 · Start here','2 · Project this view','3 · Join the experience','invitation code privately'])assert(landing.includes(phrase));
 console.log('PASS: five-region editorial slides, colour contrast, direct Next Section, guarded jumps and launcher instructions');
+
+const helpers383=script.slice(script.indexOf('function subtitleWindow383('),script.indexOf('let lastProjection=null'));
+const h383=new Function(helpers383+';return {subtitleWindow383,captionState383};')();
+assert.equal(h383.subtitleWindow383({key:'meetGroup'},['Choose a leader','决定组长']),0);
+assert.equal(h383.subtitleWindow383({r:0},['Follow itinerary','按行程参与']),0);
+const duration383=h383.subtitleWindow383({l:'street'},['A moment to listen, discover and reflect.','聆听、发现与思考。']);assert(duration383>=10000&&duration383<=22000);
+const doc383={};const first383=h383.captionState383(doc383,'stage3',duration383,1000);assert.equal(h383.captionState383(doc383,'stage3',duration383,9000).end,first383.end);assert.equal(h383.captionState383(doc383,'stage4',duration383,12000).end,12000+duration383);
+const jt383=new Function(p.slice(p.indexOf('function journeyTransition383('),p.indexOf('function update35(s){'))+';return journeyTransition383;')();
+const prev383={stage:3},next383={stage:4};
+assert.equal(jt383(prev383,next383,'campus',null,false,true,true,false),'home');
+assert.equal(jt383(prev383,next383,'campus','land',false,true,true,false),'home');
+assert.equal(jt383(prev383,next383,'campus','learning',false,true,true,false),'defer');
+assert.equal(jt383(prev383,next383,'game',null,true,true,true,false),'defer');
+assert.equal(jt383(prev383,prev383,'campus',null,false,true,true,false),'none');
+assert.equal(jt383(prev383,next383,'campus',null,false,false,true,false),'none');
+for(const bg of ["#132820","#112936","#30361f","#14273d","#21392f"]){assert(css382.includes('--project-bg:'+bg));for(const fg of ['#ffffff','#f2dfb2','#e2ebe7','#c9d9d2'])assert((luminance382(fg)+.05)/(luminance382(bg)+.05)>=7);}
+console.log('PASS: stable subtitle window, passive map stage transitions, five phase contrast palettes');
+
+const policy384=new Function(p.slice(p.indexOf('function homePolicy384('),p.indexOf('function homeSupport384('))+';return homePolicy384;')();
+assert.equal(policy384({key:'arrival'},null,null,[],false,false,0).encounter,false);
+assert.equal(policy384({key:'gameTime'},'street',null,['street','evp'],false,false,4).reflect,'street');
+assert.deepEqual(policy384({l:'future'},'evp','future',['street'],false,false,6).older,['street']);
+assert.equal(policy384({l:'future'},'evp','future',['street'],false,false,6).reflect,null);
+assert.equal(policy384({key:'lunch'},'forest',null,[],false,false,8).itinerary,true);
+assert.equal(policy384({move:1},'piece',null,[],false,false,10).itineraryInHero,true);
+assert.equal(policy384({key:'conclusion'},'sunrise',null,[],false,false,24).survey,false);
+assert.equal(policy384({key:'conclusion'},'sunrise',null,[],true,false,24).survey,true);
+assert.equal(policy384({key:'conclusion'},'sunrise',null,[],true,true,24).survey,false);
+for(const [i,st] of renderer.ST.entries()){const x=policy384(st,null,null,[],false,false,i);assert.equal(x.social,['gameTime','lunch','dinner'].includes(st.key));assert.equal(x.itinerary,st.r!==undefined||st.key==='lunch');assert.equal(x.survey,false);}
+assert(p.includes('journey-tools384')&&p.includes("status35.dataset.connection=ok?'connected':'offline'"));
+assert(a.includes('id="adminConnection384"')&&j.includes('paintAdminConnection384(ok)'));
+console.log('PASS: context-first participant action policy and persistent connection indicators');
+
+// Avatar identity mapping is unchanged; detailed art is deterministic, unique and embeddable.
+const artSource384=p.slice(p.indexOf('const avatarPaths='),p.indexOf('\nconst AV='));
+const art384=new Function(artSource384+';return {avatarArt,count:avatarPaths.length*6*4*3};')();
+assert.equal(art384.count,4320);const avatars384=new Set();for(let i=0;i<art384.count;i++){const svg=art384.avatarArt(i);assert(svg.includes('viewBox="0 0 40 40"'));assert(!/undefined|NaN/.test(svg));assert(!/\bid=|url\(#/.test(svg));avatars384.add(svg)}assert.equal(avatars384.size,art384.count);assert.equal(art384.avatarArt(17),art384.avatarArt(17));assert(read('demo/shared/avatar-gallery.svg').includes('illustrated avatar collection'));console.log('PASS: '+art384.count+' stable unique illustrated avatar variants');
+
+const screen385=els.get('stageScreen'),anim385=()=>screen385.classList.calls.filter(([k])=>/^enter-/.test(k)),active385=()=>[...screen385.classList.values].filter(k=>/^enter-/.test(k));
+let s385=renderer.makeSnapshot(3);renderer.project(s385);assert.equal(active385().length,1);
+let before385=anim385().length;renderer.project({...s385,notice:'Updated announcement',timer:{duration:600,end:0,left:540},completed:['street']});assert.equal(anim385().length,before385);
+renderer.project(renderer.makeSnapshot(5));assert.deepEqual(active385(),['enter-slide385']);
+renderer.project(renderer.makeSnapshot(9));assert.deepEqual(active385(),['enter-phase385']);
+s385=renderer.makeSnapshot(9);s385.activity='tree';renderer.project(s385);assert.deepEqual(active385(),['enter-slide385']);
+before385=anim385().length;renderer.project({...s385,cohort:350});assert.equal(anim385().length,before385);
+renderer.project({...s385,mode:'map'});assert.deepEqual(active385(),['enter-world385']);
+before385=anim385().length;renderer.project({...s385,mode:'map',completed:['tree','eq']});assert.equal(anim385().length,before385);
+renderer.project({...s385,mode:'blank'});assert.equal(active385().length,0);assert.equal(screen385.innerHTML,'');
+renderer.project(renderer.makeSnapshot(1));assert.equal(active385().length,0);
+renderer.project(renderer.makeSnapshot(24));assert.deepEqual(active385(),['enter-world385']);
+const plan385=renderer.transitionPlan385;assert.equal(plan385({key:'same'},{key:'same'}).changed,false);assert.equal(plan385({key:'a',phase:1},{key:'b',kind:'editorial',phase:2}).duration,900);
+assert(css382.includes('prefers-reduced-motion:reduce')&&css382.includes('.stage-preview.enter-phase385'));
+console.log('PASS: semantic projection transitions, no replay on timer/announcement/progress, spotlight and immediate blackout/curtain');
+
+// Owner-approved canonical station names: English, Simplified Chinese, HK Traditional Chinese.
+const stationNames386={"tree":["Ethical Tree","道德之树","道德之樹"],"ai":["The AI Era","AI纪元","AI紀元"],"knowledge":["Knowledge Clash","勤业智库","勤業智庫"],"signal":["D.Signal","信号解密","信號解密"],"eq":["EQ Matrix","情商罗盘","情商羅盤"],"piece":["Piece by Piece","共拼未来","共拼未來"]};
+for(const [id,names] of Object.entries(stationNames386)){
+ const literal=id+":{name:tr("+names.map(n=>"'"+n+"'").join(",")+")";
+ assert(p.includes(literal),'Participant station label '+id);assert(d.includes(literal),'Display station label '+id);assert.deepEqual(renderer.L[id].name,names);
+ const spot=renderer.makeSnapshot(9);spot.activity=id;renderer.project(spot);const html=els.get('stageScreen').innerHTML;assert(html.includes('<h1>'+names[0]+'</h1>'));assert(html.includes('lang="zh-Hans">'+names[1]+'</div>'));
+}
+renderer.project(renderer.makeSnapshot(9));for(const names of Object.values(stationNames386))assert(els.get('stageScreen').innerHTML.includes(names[1]));
+console.log('PASS: six canonical station names across all locales and bilingual projection spotlights/map');
