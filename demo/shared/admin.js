@@ -22,7 +22,7 @@ function observeConfirmed387(stage){
  paintClocks387();
 }
 setInterval(paintClocks387,1000);paintClocks387();
-function apply(s){if(state&&s.revision<state.revision)return;const previousStage=state?.stage;state=s;observeConfirmed387(s.stage);$('stageTitle').textContent=s.stage===0&&Number.isInteger(s.arrival_page)?['Welcome to DeloitteLand','Create your identity','Find your group'][s.arrival_page]+' · '+(s.arrival_page+1)+' / 3':DL35.stages[s.stage]+' · '+(s.stage+1)+' / 25';$('nextStage38').textContent=s.stage===0&&Number.isInteger(s.arrival_page)&&s.arrival_page<2?'Up next · '+['Welcome','Create your identity','Find your group'][s.arrival_page+1]:s.stage<24?'Up next · '+DL35.stages[s.stage+1]:'Final section';$('studioStatus38').textContent='Participant programme · '+DL35.stages[s.stage]+' | Screen · '+({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||s.display_mode)+' | '+(s.registered_count||0)+' registered · revision '+s.revision;if(previousStage!==s.stage&&s.stage===1)$('opening37').open=true;field35('stage',s.stage);field35('groups',s.group_count);field35('spot',s.spotlight);field35('minutes',s.timer_duration/60);field35('notice',s.announcement);$('open').textContent=s.opening_recovery_at?'Recovery sent':Object.hasOwn(s,'opening_recovery_at')?'Force open curtain':'Reveal curtain';$('survey').textContent=s.survey_open?'Survey open':'Open survey';controlState35();$('prev').disabled=s.stage===0&&!(s.arrival_page>0);$('next').disabled=s.stage===24;$('registrationSummary').textContent=(s.registration_open?'Open':'Closed')+' · '+(s.registered_count||0)+' / 400 registered';$('groups').disabled=!!s.registered_count;$('setGroups').disabled=!!s.registered_count;updateOpeningAdmin(s);updateFinale388(s);paintAnnouncement399(s);paintRemote384(s)}
+function apply(s){if(state&&s.revision<state.revision)return;const previousStage=state?.stage;state=s;observeConfirmed387(s.stage);$('stageTitle').textContent=s.stage===0&&Number.isInteger(s.arrival_page)?['Welcome to DeloitteLand','Create your identity','Find your group'][s.arrival_page]+' · '+(s.arrival_page+1)+' / 3':DL35.stages[s.stage]+' · '+(s.stage+1)+' / 25';$('nextStage38').textContent=s.stage===0&&Number.isInteger(s.arrival_page)&&s.arrival_page<2?'Up next · '+['Welcome','Create your identity','Find your group'][s.arrival_page+1]:s.stage<24?'Up next · '+DL35.stages[s.stage+1]:'Final section';$('studioStatus38').textContent='Participant programme · '+DL35.stages[s.stage]+' | Screen · '+({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||s.display_mode)+' | '+(s.registered_count||0)+' registered · revision '+s.revision;if(previousStage!==s.stage&&s.stage===1)$('opening37').open=true;field35('stage',s.stage);field35('groups',s.group_count);field35('spot',s.spotlight);field35('minutes',s.timer_duration/60);field35('notice',s.announcement);$('open').textContent=s.opening_recovery_at?'Recovery sent':Object.hasOwn(s,'opening_recovery_at')?'Force open curtain':'Reveal curtain';$('survey').textContent=s.survey_open?'Survey open':'Open survey';controlState35();$('prev').disabled=s.stage===0&&!(s.arrival_page>0);$('next').disabled=s.stage===24;$('registrationSummary').textContent=(s.registration_open?'Open':'Closed')+' · '+(s.registered_count||0)+' / 400 registered';$('groups').disabled=!!s.registered_count;$('setGroups').disabled=!!s.registered_count;updateOpeningAdmin(s);updateFinale388(s);paintAnnouncement399(s);paintRotation403(s);paintRemote384(s)}
 function finaleReady388(s){return !!s&&s.stage===24&&Object.prototype.hasOwnProperty.call(s,'finale_started_at')&&!s.finale_started_at&&s.display_mode!=='blank'}
 function updateFinale388(s){
  $('finaleControl388').hidden=s.stage!==24;
@@ -46,10 +46,10 @@ async function keepAdmin403(restore=false){if(restoring403||busy)return;restorin
 $('login').onsubmit=async e=>{e.preventDefault();if(restoring403)return;const pw=$('password').value;$('password').value='';restoring403=true;const epoch=++sessionEpoch403;try{if(await DL35.login($('email').value,pw)&&epoch===sessionEpoch403)await activateAdmin403()}catch(e){if(epoch===sessionEpoch403){authorized=false;status(e.message)}}finally{restoring403=false;controlState35()}};
 
 $('logout').onclick=()=>{sessionEpoch403++;$('evalResults35').textContent='Sign in and refresh to view.';$('inviteResult').textContent='';DL35.logout();authorized=false;$('login').hidden=false;$('logout').hidden=true;$('controls').disabled=true;status('Signed out')};
-function move(i,source='jump'){if(!authorized||!online||busy||!DL35.authActive()||!state||!Number.isInteger(i)||i<0||i>24||i===state.stage)return;if(!(source==='next'&&i===state.stage+1)&&!confirm('Transition to '+DL35.stages[i]+'? This updates the participant programme and Big Screen.'))return;change({stage:i,released_through:Math.max(state.released_through,i-1),survey_open:state.survey_open||i===24,display_mode:'auto',spotlight:'all',timer_end:null,timer_left:state.timer_duration})}
+function move(i,source='jump'){if(!authorized||!online||busy||!DL35.authActive()||!state||!Number.isInteger(i)||i<0||i>24||i===state.stage)return;if(rotationOwnsNavigation403(state)||state.rotation_status==='armed'&&i>=9){status('Pause automatic rotation before manually changing station cues.');return}if(!(source==='next'&&i===state.stage+1)&&!confirm('Transition to '+DL35.stages[i]+'? This updates the participant programme and Big Screen.'))return;change({stage:i,released_through:Math.max(state.released_through,i-1),survey_open:state.survey_open||i===24,display_mode:'auto',spotlight:'all',timer_end:null,timer_left:state.timer_duration})}
 $('prev').onclick=()=>{if(state?.stage===0&&Number.isInteger(state.arrival_page)&&state.arrival_page>0)change({arrival_page:state.arrival_page-1});else if(state)move(Math.max(0,state.stage-1))};$('next').onclick=()=>{if(!state)return;if(state.stage===0&&Number.isInteger(state.arrival_page)&&state.arrival_page<2)change({arrival_page:state.arrival_page+1});else move(Math.min(24,state.stage+1),'next')};$('jump').onclick=()=>move(+$('stage').value);$('release').onclick=()=>change({released_through:Math.max(state.released_through,state.stage)});$('open').onclick=()=>Object.hasOwn(state||{},'opening_recovery_at')?recoverOpening400():openingControl('finish');$('survey').onclick=()=>change({survey_open:true});$('setGroups').onclick=()=>change({group_count:+$('groups').value});for(const m of ['auto','map','blank'])$(m).onclick=()=>change({display_mode:m});$('displaySettings').onclick=()=>change({display_lang:0,spotlight:$('spot').value});function duration(){return Math.max(60,Math.min(7200,Math.round(Number($('minutes').value||10)*60)))}
-$('timerStart').onclick=()=>{const d=duration(),l=state.timer_duration===d&&!state.timer_end&&state.timer_left>0?state.timer_left:d;change({timer_duration:d,timer_left:l,timer_end:new Date(Date.now()+l*1000).toISOString()})};
-$('timerPause').onclick=()=>{if(state.timer_end)change({timer_left:Math.max(0,Math.min(state.timer_duration,Math.ceil((Date.parse(state.timer_end)-Date.now())/1000))),timer_end:null})};$('timerClear').onclick=()=>{const d=duration();change({timer_duration:d,timer_left:d,timer_end:null})};function announcementModel399(s,draft){const message=String(s?.announcement||'').trim(),text=String(draft||'').trim();return {message,active:!!message,blackout:s?.display_mode==='blank',canPublish:!!text&&text!==message&&Array.from(text).length<=240}}
+$('timerStart').onclick=()=>{if(rotationOwnsTimer403(state))return;const d=duration(),l=state.timer_duration===d&&!state.timer_end&&state.timer_left>0?state.timer_left:d;change({timer_duration:d,timer_left:l,timer_end:new Date(Date.now()+l*1000).toISOString()})};
+$('timerPause').onclick=()=>{if(rotationOwnsTimer403(state))return;if(state.timer_end)change({timer_left:Math.max(0,Math.min(state.timer_duration,Math.ceil((Date.parse(state.timer_end)-Date.now())/1000))),timer_end:null})};$('timerClear').onclick=()=>{if(rotationOwnsTimer403(state))return;const d=duration();change({timer_duration:d,timer_left:d,timer_end:null})};function announcementModel399(s,draft){const message=String(s?.announcement||'').trim(),text=String(draft||'').trim();return {message,active:!!message,blackout:s?.display_mode==='blank',canPublish:!!text&&text!==message&&Array.from(text).length<=240}}
 function paintAnnouncement399(s=state){
  const m=announcementModel399(s,$('notice').value),badge=$('announcementBadge399');
  badge.textContent=m.active?(m.blackout?'Published · hidden by Blackout':'Published'):'None';badge.dataset.active=String(m.active);
@@ -124,7 +124,7 @@ function paintRemoteTimer396(s,now=Date.now()){
  if(!s)return;const t=remoteTimer396(s,now),fmt=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
  $('remoteTimerValue396').textContent=fmt(t.left)+' · '+t.label;
  const start=document.querySelector('#remote384 [data-proxy384="timerStart"]'),pause=document.querySelector('#remote384 [data-proxy384="timerPause"]');
- start.disabled=t.running;pause.disabled=!t.running;
+ start.disabled=rotationOwnsTimer403(s)||t.running;pause.disabled=rotationOwnsTimer403(s)||!t.running;
 }
 function paintRemote384(s){
  const m=remoteModel396(s);
@@ -152,5 +152,39 @@ $('remoteMinutes396').addEventListener('input',()=>{$('minutes').value=$('remote
 function tickRemote396(){$('remoteLocal384').textContent=$('localClock387').textContent;$('remoteElapsed384').textContent=$('sectionElapsed387').textContent;paintRemoteTimer396(state)}
 setInterval(tickRemote396,1000);tickRemote396();
 
+// Confirmed shared state only; the Admin phone never advances the station timetable.
+function rotationOwnsNavigation403(s){return s?.rotation_status==='armed'&&s.stage>=8&&s.stage<=19}
+function rotationOwnsTimer403(s){return s?.rotation_status==='armed'&&s.stage>=9&&s.stage<=19}
+let previewSlots403=[];
+const zone403=$('rotationZone403'),date403=$('rotationDate403');
+try{zone403.value=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
+let rotationEdited403=false;for(const el of [zone403,date403])el.addEventListener('input',()=>{rotationEdited403=true});
+function paintRotation403(s){
+ const supported=typeof s?.rotation_status==='string',armed=s?.rotation_status==='armed',owns=rotationOwnsNavigation403(s),timer=rotationOwnsTimer403(s);
+ const label=!supported?'Migration required':armed?(owns?'Automatic · following timetable':'Armed · waiting for Lunch and scheduled time'):s.rotation_status==='complete'?'Six stations complete · host continues to Dinner':s.rotation_status==='paused'?'Paused · manual control available':'Not armed';
+ $('rotationState403').textContent=label;$('remoteRotationState403').textContent=label;
+ $('remoteRotation403').hidden=!armed&&!(s?.stage>=8&&s.stage<=19);
+ const slots=s?.rotation_slots?.length===6?s.rotation_slots:previewSlots403;
+ $('rotationSlots403').textContent=slots.length===6?slots.map((v,i)=>'R'+(i+1)+' '+v.start+'–'+v.end).join(' · '):'Configured timetable unavailable';
+ if(!rotationEdited403&&s?.rotation_date){date403.value=s.rotation_date;zone403.value=s.rotation_zone||zone403.value}
+ $('rotationArm403').disabled=!supported||armed||s.stage>19||previewSlots403.length!==6;
+ $('rotationPause403').disabled=!armed;
+ $('prev').disabled=owns||s.stage===0&&!(s.arrival_page>0);$('next').disabled=owns||s.stage===24;$('jump').disabled=owns;
+ for(const id of ['timerStart','timerPause','timerClear','minutes','remoteMinutes396'])$(id).disabled=timer;
+}
+async function controlRotation403(action){
+ if(!authorized||!online||busy||!DL35.authActive()||!state)return;
+ const date=date403.value,zone=zone403.value.trim();
+ if(action==='arm'){
+  if(!date||!zone){status('Confirm the Day 1 date and venue time zone.');return}
+  if(!confirm('Arm the FastPass timetable for '+date+' in '+zone+'? The clock uses these absolute venue times.'))return
+ }
+ busy=true;controlState35();
+ try{const s=await DL35.rotationControl(action,state.revision,action==='arm'?date:null,action==='arm'?zone:null);rotationEdited403=false;apply(s);status(action==='arm'?'Automatic station rotation armed':'Automatic rotation paused')}
+ catch(e){status(e.message);try{apply(await DL35.read())}catch{}}
+ finally{busy=false;controlState35()}
+}
+$('rotationArm403').onclick=()=>controlRotation403('arm');$('rotationPause403').onclick=()=>controlRotation403('pause');
+DL35.rotationTimetable().then(slots=>{previewSlots403=slots;if(state){paintRotation403(state);paintRemote384(state)}}).catch(()=>{});
 // Session-scoped credentials: restore on reload, renew ahead of access expiry.
 keepAdmin403(true);setInterval(()=>{if(DL35.hasSession()&&online)keepAdmin403()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DL35.hasSession())keepAdmin403()});
