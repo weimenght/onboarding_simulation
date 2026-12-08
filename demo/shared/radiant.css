@@ -306,3 +306,18 @@ body.projection #finaleSound389[aria-pressed=true]{color:#f2dfb2}
 html:fullscreen body.projection #finaleSound389:not(:hover):not(:focus-visible){opacity:0}
 body.projection #finaleSound389:focus-visible{outline:3px solid #f2dfb2;outline-offset:2px}
 body.projection:has(.stage-blank) #finaleSound389{display:none}
+
+/* V3.8.4 — shared atlas/identity materials. */
+.avatar-group384{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,30px);height:100%;min-height:0;width:100%}
+.avatar-group384 .avatar-art{width:auto;height:100%;max-width:22%;max-height:100%;filter:none}
+body.projection .slide-image382 .avatar-group384{max-height:100%;max-width:76vw}
+body.projection .slide-image382 .avatar-group384 svg{width:auto;height:100%;max-height:100%;max-width:22%}
+body.dl-participant37 .hero-art:has(.atlas-portrait384){padding:0;overflow:hidden;border:1px solid var(--dl-border);border-radius:13px;height:clamp(105px,33vw,200px)!important}
+body.dl-participant37 .hero-art .atlas-portrait384{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;background:#20352f}
+body.dl-participant37 .hero-art .avatar-group384 .avatar-art{max-width:28%;max-height:100%;height:auto}
+body.dl-participant37 .avatar:not(.selected){background:var(--dl-surface2)!important;border-color:var(--dl-border)!important}
+body.dl-participant37 .avatar.selected{border-color:var(--dl-accent)!important;box-shadow:0 0 0 1px var(--dl-accent)}
+body.dl-participant37 .die{background:#d9e6bc;color:#263d39;border-color:#56734c}
+body.dl-participant37 .die:nth-child(2n){background:#cce9e9;border-color:#366f82}
+body.dl-participant37 .die i.on{background:#366b55}
+body.dl-participant37 .die:nth-child(2n) i.on{background:#366f82}
