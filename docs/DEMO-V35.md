@@ -38,3 +38,6 @@ Verification (2026-12-08): additive migration succeeded. Rollback-only SQL fixtu
 - Existing production orientation and Big Screen unchanged. Verify rollback-only fixture, permission boundaries, same-browser reload, locale, and network failure before real rehearsal.
 
 Verification (2026-12-08): migration applied. Rollback-only SQL fixture passed unknown guest and unauthenticated admin rejection, cross-identity isolation, unreleased chapters and group rotation rejection, independent optional rating upsert, private reflection and decoration-only saves, quiz validation, final survey release and optional fields, same-identity database retrieval, aggregate small-cell suppression and grant checks. Temporary fixtures rolled back. JavaScript syntax passed after the refinement keeping rating available following a saved reflection. Browser/device reload, network recovery, positive staff sign-in, live JWT-based access, actual public route deployment and 400-person load are still unverified. Real personal data and actual long-term retention remain outside the demo approval.
+
+## Increment 7 — integration and rehearsal candidate
+See [DEMO-V35-REHEARSAL.md](DEMO-V35-REHEARSAL.md). Scope: integration hardening and evidence, not missing Increment 6. No database migration.
