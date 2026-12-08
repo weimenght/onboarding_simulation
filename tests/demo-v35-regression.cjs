@@ -4,8 +4,8 @@ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'
 const paths=['demo/participant/index.html','demo/display/index.html','demo/admin/index.html','demo/shared/connection.js','demo/shared/admin.js'];
 const srcs=paths.map(read);
 for(let i=0;i<paths.length;i++){const scripts=paths[i].endsWith('.html')?[...srcs[i].matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim()):[srcs[i]];for(const script of scripts)new Function(script)}
-const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a1'));
-for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a1"/);assert.match(s,/connection\.js\?v=382a1/)}
+const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a2'));
+for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a2"/);assert.match(s,/connection\.js\?v=382a2/)}
 assert(!d.includes('window.opener.postMessage'));const landing=read('demo/index.html');for(const route of ['admin/','display/','participant/'])assert(landing.includes('href="'+route+'"'));assert(d.includes('viewBox="0 0 840 473"'));assert(!d.includes('id="stageAdmin"'));assert(p.includes('discardMismatchedCache35'));assert(j.includes('if(busy)return false'));assert(j.includes('if(!dirty35.has(id))'));
 function fake(){return {style:{},dataset:{},classList:{toggle(){}},innerHTML:'',textContent:'',onclick:null}}
 const els=new Map();const document={documentElement:fake(),getElementById(id){if(!els.has(id))els.set(id,fake());return els.get(id)},createElement:fake,body:{append(){}},querySelectorAll(){return []}};
@@ -40,3 +40,16 @@ for(const id of tabIds){assert(a.includes('aria-controls="view-'+id+'382"'));ass
 assert.match(a,/<section[^>]+id="view-setup382"[^>]+hidden>/);assert.match(a,/<section[^>]+id="view-insights382"[^>]+hidden>/);
 assert(a.indexOf('id="view-live382"')<a.indexOf('id="programme37"'));assert(a.indexOf('id="view-setup382"')<a.indexOf('id="register37"'));assert(a.indexOf('id="reset"')<a.indexOf('id="view-insights382"'));assert(a.indexOf('id="view-insights382"')<a.indexOf('id="evaluation37"'));
 console.log('PASS: independent admin tabs, keyboard navigation, unique control IDs and participant navigation removal');
+
+// Projection editorial master: every conventional stage has exactly five named regions.
+for(let i=0;i<25;i++){if(i===1||i===24)continue;renderer.project(renderer.makeSnapshot(i));const html=els.get('stageScreen').innerHTML;for(const c of ['slide-header382','slide-subheader382','slide-body382','slide-image382','slide-footer382'])assert.equal((html.match(new RegExp('class="'+c+'"','g'))||[]).length,1);assert(!html.includes('id="rushCount35"'));assert(!html.includes('stage-track'));}
+const css382=read('demo/shared/radiant.css'), palette382={"bg":"#101c20","title":"#ffffff","zh":"#f2dfb2","body":"#e2ebe7","secondary":"#c9d9d2","control":"#20352f","status":"#122321"};
+const luminance382=h=>{const v=h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+for(const [fg,bg] of [["#ffffff","#101c20"],["#f2dfb2","#101c20"],["#e2ebe7","#101c20"],["#c9d9d2","#101c20"],["#ffffff","#20352f"],["#c9d9d2","#122321"],["#ffffff","#101c20"]])assert((Math.max(luminance382(fg),luminance382(bg))+.05)/(Math.min(luminance382(fg),luminance382(bg))+.05)>=7);
+for(const color of Object.values(palette382))assert(css382.includes(color));
+const moveSource=j.slice(j.indexOf('function move('),j.indexOf("$('prev').onclick"));
+let state382={stage:3,released_through:1,survey_open:false,timer_duration:600},patches382=[],prompts382=[];
+const move382=new Function('state','authorized','online','busy','DL35','confirm','change',moveSource+';return move;')(state382,true,true,false,{authActive:()=>true,stages:Array.from({length:25},(_,i)=>'Stage '+i)},msg=>{prompts382.push(msg);return false},p=>patches382.push(p));
+move382(4,'next');assert.equal(prompts382.length,0);assert.equal(patches382.length,1);assert.equal(patches382[0].stage,4);assert.equal(patches382[0].released_through,3);move382(2);move382(5,'next');move382(4);assert.equal(prompts382.length,3);assert.equal(patches382.length,1);move382(3,'next');assert.equal(prompts382.length,3);
+assert(j.includes("move(Math.min(24,state.stage+1),'next')"));for(const phrase of ['1 · Start here','2 · Project this view','3 · Join the experience','invitation code privately'])assert(landing.includes(phrase));
+console.log('PASS: five-region editorial slides, colour contrast, direct Next Section, guarded jumps and launcher instructions');
