@@ -299,3 +299,10 @@ body.projection .stage-preview.stage-finale388{position:relative;display:block;p
 @keyframes finale-light388{0%,49%{opacity:0}58%,66%{opacity:1}76%,100%{opacity:0;visibility:hidden}}
 @keyframes finale-message388{0%,72%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.finale-map388,.finale-curtain388,.finale-light388{display:none!important}.finale-message388{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* V3.8.3 a2 — projection-local sound permission, deliberately quiet during full-screen presentation. */
+body.projection #finaleSound389{position:fixed;right:12px;top:12px;z-index:12;padding:8px 12px;min-height:40px;border:1px solid #759487;border-radius:8px;background:#20352f;color:#e2ebe7;font-size:clamp(11px,.85vw,20px);opacity:.85}
+body.projection #finaleSound389[aria-pressed=true]{color:#f2dfb2}
+html:fullscreen body.projection #finaleSound389:not(:hover):not(:focus-visible){opacity:0}
+body.projection #finaleSound389:focus-visible{outline:3px solid #f2dfb2;outline-offset:2px}
+body.projection:has(.stage-blank) #finaleSound389{display:none}

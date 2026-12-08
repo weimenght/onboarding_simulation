@@ -89,6 +89,31 @@ function landmark(id){
  }
  return o;
 }
+// Three non-assessed social destinations; separate from the thirteen learning/interaction anchors.
+const socialSites={phone:{gameTime:[211,90,66,46],lunch:[199,267,64,48],dinner:[215,430,64,48]},wall:{gameTime:[392,80,104,70],lunch:[532,226,86,65],dinner:[735,380,115,80]}};
+function socialModel(id){
+ const table=(x,y,meal=false)=>group(ellipse(2,3,6,3,shadow,{opacity:'.2'})+rect(-.6,-1,1.2,4,wood)+ellipse(0,0,5,2.8,'#e5cda3',{stroke:'#f7e9ce','stroke-width':'.45'})+(meal?ellipse(-2,0,1.5,.8,'#f7e9ce')+ellipse(2,-.5,1.5,.8,'#a1b278'):rect(-1,-1.8,1.4,2,'#fff1d1',{rx:'.3'}))+people(-7,4)+people(7,1),'translate('+x+' '+y+')');
+ const roofed=(x,y,w,d,h,night=false)=>box(x,y,w,d,h,{front:night?'#b6a58b':'#ddd4b7',side:'#73928a',top:night?'#b99069':'#e5c395',windows:night?'#f0c77b':'url(#pane)'});
+ let o=plaza(38,14);
+ if(id==='gameTime'){
+  o+=roofed(-31,3,25,15,15)+poly([[-34,-12],[-4,-12],[5,-18],[-25,-18]],'#bc9368')+
+  line('M-29 -3H-8','#f5e6c6',2)+table(-23,17)+table(-7,20)+
+  poly([[7,13],[29,13],[37,8],[15,8]],'#386e71',{stroke:'#d9e6d8','stroke-width':'.65'})+
+  line('M8 14v5M29 14v5M37 9v5M19 13l8-5m-8 5v-3l8-5v3','#f3e6c4',.75)+ellipse(24,9.5,.85,.85,'#fff0c4')+people(5,15)+people(37,12)+tree(-37,10,.7)+tree(36,-1,.65);
+ }else if(id==='lunch'){
+  o+=roofed(-28,0,41,14,12)+poly([[-33,-11],[13,-11],[23,-18],[-23,-18]],'#f3e6c2');
+  for(let i=0;i<5;i++)o+=poly([[-33+i*9,-11],[-29+i*9,-11],[-19+i*9,-18],[-23+i*9,-18]],'#c99272');
+  o+=line('M-32 -10V10M13 -10V10','#8b765c',1.2)+poly([[-23,15],[18,15],[27,9],[-14,9]],'#f4dfb4',{stroke:'#9e8c6c','stroke-width':'.6'});
+  for(let i=0;i<6;i++){o+=ellipse(-17+i*7,13,2,1.1,'#f7eed7')+ellipse(-17+i*7,13,1,.6,i%2?'#b98762':'#79935e')+people(-18+i*7,20)}
+  o+=people(-10,6)+people(4,6)+people(18,6)+tree(-35,13,.8)+tree(34,10,.65)+garden(28,21,13,6);
+ }else{
+  o+=roofed(-27,2,43,18,20,true)+poly([[-31,-18],[16,-18],[29,-25],[-18,-25]],'#d0ad83',{stroke:'#f4dbad','stroke-width':'.7'});
+  o+=line('M-33 2Q0 -12 35 5M-33 12Q0 0 35 15','#b89e75',.65);
+  for(let i=0;i<9;i++){let x=-31+i*8,y=2-7*Math.sin(i*Math.PI/8);o+=ellipse(x,y,1.5,1.5,'#f8d58d',{opacity:'.6'})+ellipse(x,y,.65,.65,'#fff3c7')}
+  o+=table(-22,17,true)+table(0,23,true)+table(24,16,true)+tree(-36,9,.7)+tree(36,7,.7);
+ }
+ return o;
+}
 const order=['time','sunrise','future','signal','evp','knowledge','ai','piece','eq','forest','tree','street','entry'];
 // Each view uses identical architectural models and a consistent oblique camera, re-composed to fit its original interaction zones.
 function bounds(points){const a=points.split(' ').map(p=>p.split(',').map(Number));return [Math.min(...a.map(p=>p[0])),Math.min(...a.map(p=>p[1])),Math.max(...a.map(p=>p[0])),Math.max(...a.map(p=>p[1]))]}
@@ -98,6 +123,7 @@ function zones(kind){
 }
 function generate(kind,parts=false){
  const phone=kind==='phone',w=phone?400:840,h=phone?600:473,z=zones(kind),random=rng(phone?3811:3812);
+ const socials=Object.fromEntries(Object.entries(socialSites[kind]).map(([id,[x,y,w,h]])=>[id,{x,y,w,h}]));
  let out=rect(0,0,w,h,'url(#land)');
  // Broad irregular landforms, terrace faces and meadow belts.
  const form=(f,c)=>path('M0 '+n(h*f)+'C'+n(w*.16)+' '+n(h*(f-.15))+' '+n(w*.26)+' '+n(h*(f+.08))+' '+n(w*.42)+' '+n(h*(f-.025))+'S'+n(w*.7)+' '+n(h*(f-.13))+' '+w+' '+n(h*(f+.03))+'V'+h+'H0Z',c);
@@ -115,6 +141,9 @@ function generate(kind,parts=false){
  out+=line(river,'#314f49',rw+9,{opacity:'.26'})+line(river,'#d4c6a1',rw+4)+line(river,'url(#water)',rw)+line(river,'#c1d9c6',1.05,{opacity:'.45'});
  // Fine water reflections, following the actual river path.
  out+=line(river,'#e9edcf',.9,{'stroke-dasharray':'7 22','stroke-dashoffset':5,opacity:'.5'});
+ // Narrow bank planting and small stone crossings give the landscape a more lived-in edge.
+ for(let i=0;i<12;i++){const x=w*(.05+i*.08),y=phone?319+36*Math.sin((x-90)/w*Math.PI):292+25*Math.sin((x-220)/w*Math.PI);if(Object.values({...z,...socials}).some(a=>Math.hypot(x-a.x,y-a.y)<36))continue;out+=ellipse(x,y+rw*.65,3,1.6,'#d6cba6',{opacity:'.68'})}
+ for(const a of Object.values(socials)){const A=z.street;const route='M'+n(A.x)+' '+n(A.y+9)+'Q'+n((A.x+a.x)/2+12)+' '+n((A.y+a.y)/2)+' '+n(a.x)+' '+n(a.y+10);out+=line(route,'#36594d',phone?4:6,{opacity:'.26'})+line(route,'#e0cfaa',phone?2.2:3.4)+line(route,'#f2e3be',.6,{opacity:'.8'})}
  // Deliberate, softly irregular green islands and ponds.
  out+=phone?pool(203,181,22,11)+pool(170,446,27,12):pool(349,107,33,12)+pool(535,278,40,15);
  const links=[['entry','street'],['entry','forest'],['entry','eq'],['street','eq'],['street','future'],['street','evp'],['forest','tree'],['tree','knowledge'],['knowledge','signal'],['signal','time'],['future','ai'],['ai','knowledge'],['future','signal'],['future','time'],['future','evp'],['evp','piece'],['piece','eq'],['evp','sunrise'],['future','sunrise']];
@@ -128,7 +157,7 @@ function generate(kind,parts=false){
  const shrubs=[];
  for(let i=0;i<(phone?175:290);i++){
  let x=8+random()*(w-16),y=10+random()*(h-20),s=.38+random()*.5;
- if(Object.values(z).some(a=>((x-a.x)/(a.w*.48+5))**2+((y-a.y)/(a.h*.48+6))**2<1))continue;
+ if(Object.values({...z,...socials}).some(a=>((x-a.x)/(a.w*.48+5))**2+((y-a.y)/(a.h*.48+6))**2<1))continue;
  let ry=phone?319+36*Math.sin((x-90)/w*Math.PI):292+25*Math.sin((x-220)/w*Math.PI);
  if(Math.abs(y-ry)<rw*.8)continue;
  shrubs.push({x,y,s,k:random()<.37?1:0});
@@ -137,8 +166,9 @@ function generate(kind,parts=false){
  // More varied park details in open spaces. The illustrative floor is never a grid.
  for(const [x,y] of (phone?[[181,95],[219,126],[174,232],[180,402],[125,479],[240,491]]:[[339,77],[395,150],[487,257],[550,342],[211,312],[727,337],[175,418]]))out+=garden(x,y,phone?18:26,phone?8:11);
  const terrain=out,models=[];
- for(const id of [...order].sort((a,b)=>z[a].y-z[b].y)){
- const a=z[id];let x=a.x,y=a.y,scale=Math.min(a.w/95,a.h/84,phone?1.07:1.4);
+ const all={...z,...socials};
+ for(const id of [...order,...Object.keys(socials)].sort((a,b)=>all[a].y-all[b].y)){
+ const a=all[id];let x=a.x,y=a.y,scale=Math.min(a.w/95,a.h/84,phone?1.07:1.4);
  if(phone&&id==='forest'){x-=9;y-=12;scale*=.83}
  if(phone&&id==='tree'){x+=8;y+=8;scale*=.86}
  if(phone&&id==='street')scale=Math.min(1.06,scale);
@@ -146,12 +176,12 @@ function generate(kind,parts=false){
  if(!phone&&id==='sunrise')scale=Math.min(1.24,scale);
  // A restrained architectural ground shadow gives the whole site a common light direction.
  const ground=ellipse(x+5*scale,y+17*scale,Math.min(a.w*.38,37*scale),Math.min(a.h*.17,12*scale),'#294d43',{opacity:'.13'});
- const art=landmark(id),transform='translate('+n(x)+' '+n(y+7*scale)+') scale('+n(scale)+')';
+ const art=socials[id]?socialModel(id):landmark(id),transform='translate('+n(x)+' '+n(y+7*scale)+') scale('+n(scale)+')';
  models.push({id,ground,art,transform});out+=ground+group(art,transform,{'data-landmark':id});
  }
  // A warm directional wash, not a green neon overlay.
  const light=rect(0,0,w,h,'url(#glow)',{'pointer-events':'none'});out+=light;
- if(parts)return {defs,terrain,models,light};
+ if(parts)return {defs,terrain,models,light,socialSites:socials};
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="DeloitteLand architectural atlas">'+defs+out+'</svg>';
 }
 if(typeof module!=='undefined')module.exports={generate,zones};
