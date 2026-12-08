@@ -34,6 +34,8 @@ These principles guide recommendations, not unilateral changes to programme requ
 ## Owner-approved A1 Demo interface principles
 
 - **Big Screen is a presentation, not a control panel.** Full Screen is the only local control. Every other operator action must be available in the phone Admin remote: slide progression, display modes, timers, music and opening/closing cues. No local navigation, audio toggles or other operator buttons on the projection. Browser audio unlock may be piggybacked on the Full Screen gesture, with passive status if audio is blocked. Administrative authorization remains server enforced.
+- **English-first bilingual projection.** English is the primary reading language on A1 Demo Big Screen; Simplified Chinese is a complementary translation, presented after or beneath English with smaller type, lighter weight, a distinct muted-sage colour and subordinate spacing. Maintain sufficient projection contrast and complete meaning in both languages. Apply the hierarchy consistently to editorial slides, progress labels, footers, illustrated captions, live counts, announcements and opening/map/finale. Do not change Participant/Admin language selection or remove Chinese.
+- **Mobile Admin is a physical-style remote.** Keep frequent live commands and confirmed state immediately visible, with large touch targets and explicit selection. Use named, independently expandable sections for less frequent operations; preserve the same server-authorized command path and clear offline/disabled feedback.
 - **Respect device preferences.** Admin and Participant use the browser/system light-dark preference and browser-local clock formatting. The programme schedule, shared countdowns and projection artistic direction remain independent.
 
 ## Non-goals and boundaries
@@ -44,4 +46,4 @@ No automatic integration with other owner projects; no real financial transactio
 
 Root index, A1 participant entry and configuration, current module catalogue and Sunrise facilitator guide. See [BASELINE](BASELINE.md) for revision and open questions.
 
-- **Projection visual hierarchy:** a quiet two-day progress indicator, bilingual section title/body, centred rounded visual frame, aligned footer. Show only the relevant atlas landmark on section slides; shared map and ceremonial scenes are exceptions. During social breaks, small illustrated people may move and interact gently; respect reduced-motion preferences.
+- **Projection visual hierarchy:** a quiet two-day progress indicator, left-aligned bilingual section title/body, large rounded visual frame spanning the progress bar's left/right edges, aligned footer; keep foreground art undistorted and use all remaining visual space. Show only the relevant atlas landmark on section slides; shared map and ceremonial scenes are exceptions. During social breaks, small illustrated people may move and interact gently; respect reduced-motion preferences.

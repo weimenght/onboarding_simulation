@@ -91,8 +91,46 @@ initWorkspaceTabs382(document);
 
 // V3.8.4: shared cues, mobile remote mirrors the same privileged actions.
 function musicName384(s){return s.stage===0&&s.arrival_page===2?'Meet & Move':({2:'Meet & Move',4:'Bright Steps',8:'Sunny Terrace',20:'Golden Hour'}[s.stage]||null)}
-function paintRemote384(s){const supported=typeof s.ambient_playing==='boolean',name=musicName384(s),ready=supported&&!!name&&s.display_mode==='auto';const label=!supported?'Room music · migration required':name?'Room music · '+name+' · '+(s.ambient_playing?'Play requested':'Paused'):'Room music · not available in this section';$('musicTrack384').textContent=label;$('remoteTrack384').textContent=label;$('musicPlay384').disabled=!ready||s.ambient_playing;$('musicPause384').disabled=!ready||!s.ambient_playing;$('remoteTitle384').textContent=$('stageTitle').textContent;$('remoteNext384').textContent=$('nextStage38').textContent;const action=$('remoteAction384');action.dataset.proxy384=s.stage===1?'open':s.stage===24?'closeCurtain388':'release';action.textContent=s.stage===1?'Reveal curtain':s.stage===24?'Close curtain':'Release learning';for(const button of document.querySelectorAll('#remote384 [data-proxy384]'))button.disabled=!!$(button.dataset.proxy384)?.disabled}
+// Remote state is confirmed by the server. No new write path.
+function remoteTimer396(s,now=Date.now()){
+ const running=!!s.timer_end&&Date.parse(s.timer_end)>now;
+ const left=s.timer_end?Math.max(0,Math.ceil((Date.parse(s.timer_end)-now)/1000)):s.timer_left;
+ const duration=s.timer_duration||600;
+ return {running,left,duration,label:running?'Running':s.timer_end&&left===0?'Finished':left!==duration?'Paused':'Ready'};
+}
+function remoteModel396(s){
+ const supported=typeof s.ambient_playing==='boolean',name=musicName384(s),ready=supported&&!!name&&s.display_mode==='auto';
+ const opening=s.stage===1,closing=s.stage===24,arrival=s.stage===0;
+ return {supported,name,ready,musicVisible:!!name,mode:({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||'Unknown'),action:opening?'open':closing?'closeCurtain388':'release',actionLabel:opening?(s.opened?'Curtain revealed':'Reveal curtain'):closing?(s.finale_started_at?'Curtain closed':'Close curtain'):s.released_through>=s.stage?'Learning released':'Release learning',actionHidden:arrival,actionDone:!opening&&!closing&&s.released_through>=s.stage};
+}
+function paintRemoteTimer396(s,now=Date.now()){
+ if(!s)return;const t=remoteTimer396(s,now),fmt=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
+ $('remoteTimerValue396').textContent=fmt(t.left)+' · '+t.label;
+ const start=document.querySelector('#remote384 [data-proxy384="timerStart"]'),pause=document.querySelector('#remote384 [data-proxy384="timerPause"]');
+ start.disabled=t.running;pause.disabled=!t.running;
+}
+function paintRemote384(s){
+ const m=remoteModel396(s);
+ const label=!m.supported?'Room music · migration required':m.name?'Room music · '+m.name+' · '+(s.ambient_playing?'Play requested':'Paused'):'Room music · not available in this section';
+ $('musicTrack384').textContent=label;
+ $('remoteTrack384').textContent=!m.supported?'Migration required':m.name+(s.display_mode!=='auto'?' · Programme mode required':s.ambient_playing?' · Play requested':' · Paused');
+ $('musicPlay384').disabled=!m.ready||s.ambient_playing;$('musicPause384').disabled=!m.ready||!s.ambient_playing;
+ $('remoteMusic396').hidden=!m.musicVisible;
+ const music=$('remoteMusicToggle396');music.dataset.proxy384=s.ambient_playing?'musicPause384':'musicPlay384';music.textContent=s.ambient_playing?'Ⅱ Pause':'▶ Play';
+ $('remoteTitle384').textContent=$('stageTitle').textContent;$('remoteNext384').textContent=$('nextStage38').textContent;$('remoteMode396').textContent=m.mode;
+ for(const mode of ['auto','map','blank'])document.querySelector('#remote384 [data-proxy384="'+mode+'"]').setAttribute('aria-pressed',String(s.display_mode===mode));
+ const action=$('remoteAction384');action.dataset.proxy384=m.action;action.textContent=m.actionLabel;action.hidden=m.actionHidden;
+ if(!dirty35.has('minutes')&&document.activeElement!==$('remoteMinutes396'))$('remoteMinutes396').value=$('minutes').value;
+ for(const button of document.querySelectorAll('#remote384 [data-proxy384]'))button.disabled=!!$(button.dataset.proxy384)?.disabled;
+ action.disabled=action.disabled||m.actionDone;
+ paintRemoteTimer396(s);
+}
 $('musicPlay384').onclick=()=>change({ambient_playing:true});$('musicPause384').onclick=()=>change({ambient_playing:false});
 for(const button of document.querySelectorAll('#remote384 [data-proxy384]'))button.onclick=()=>$(button.dataset.proxy384)?.click();
-$('remoteAdvanced384').onclick=()=>{const show=$('view-live382').classList.toggle('advanced384');$('remoteAdvanced384').setAttribute('aria-expanded',String(show));$('remoteAdvanced384').textContent=show?'Close extras':'More controls'};
-setInterval(()=>{$('remoteLocal384').textContent=$('localClock387').textContent;$('remoteElapsed384').textContent='Section '+$('sectionElapsed387').textContent},1000);
+// Native disclosure sections remain open on desktop; on mobile each can be expanded independently.
+const mobileRemote396=window.matchMedia('(max-width:650px)');
+function adaptRemote396(){for(const id of ['programme37','display37'])$(id).open=!mobileRemote396.matches;}
+adaptRemote396();mobileRemote396.addEventListener?.('change',adaptRemote396);
+$('remoteMinutes396').addEventListener('input',()=>{$('minutes').value=$('remoteMinutes396').value;dirty35.add('minutes')});
+function tickRemote396(){$('remoteLocal384').textContent=$('localClock387').textContent;$('remoteElapsed384').textContent=$('sectionElapsed387').textContent;paintRemoteTimer396(state)}
+setInterval(tickRemote396,1000);tickRemote396();
