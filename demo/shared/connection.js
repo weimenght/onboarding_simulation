@@ -1,0 +1,18 @@
+/* V3.5 phase 1. Browser-safe publishable key only. */
+window.DL35=(()=>{
+ const base='https://pwnvkrrnxbpxignynvuh.supabase.co',key="sb_publishable_I8EVbtzZXd8Ja4wvHgu3eQ_nV7kyhsH",path='/rest/v1/demo35_state?id=eq.stakeholder';
+ let access=null,expires=0;
+ async function request(url,{method='GET',body,auth=false,headers={}}={}){
+  if(auth&&(!access||Date.now()>=expires))throw Error('Admin session expired. Sign in again.');
+  const r=await fetch(base+url,{method,headers:{apikey:key,...(auth?{Authorization:'Bearer '+access}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(10000)});
+  if(!r.ok)throw Error('Request failed ('+r.status+').');
+  return await r.json();
+ }
+ async function read(){const a=await request(path+'&select=*');if(a.length!==1)throw Error('Demo session unavailable.');return a[0]}
+ async function login(email,password){access=null;try{const t=await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});access=t.access_token;expires=Date.now()+Math.max(0,t.expires_in-15)*1000;const role=await request('/rest/v1/rpc/dl_my_role',{method:'POST',body:{},auth:true});if(role!=='super')throw Error('Super-admin authorization required.');return true}catch(e){access=null;expires=0;throw e}}
+ function logout(){access=null;expires=0}
+ async function patch(revision,body){const a=await request(path+'&revision=eq.'+encodeURIComponent(revision),{method:'PATCH',body,auth:true,headers:{Prefer:'return=representation'}});if(a.length!==1)throw Error('State changed or permission denied. Reload before retrying.');return a[0]}
+ function watch(onState,onStatus){let rev=-1;async function tick(){try{const s=await read();if(s.revision!==rev){await onState(s);rev=s.revision}onStatus(true)}catch(e){onStatus(false,e.message)}finally{setTimeout(tick,document.hidden?15000:3000+Math.random()*2000)}}tick()}
+ const stages=['Arrival','Opening','Meet your team','Deloitte Main Street','Break · Game time','EVP Treasure Land','Future Fantasy','Ethics Forest','Lunch','Round 1','Rotation 1','Round 2','Rotation 2','Round 3','Rotation 3','Round 4','Rotation 4','Round 5','Rotation 5','Round 6','Dinner','End of Day 1','Day 2 welcome','Project Sunrise','Conclusion'];
+ return {read,login,logout,patch,watch,stages};
+})();
