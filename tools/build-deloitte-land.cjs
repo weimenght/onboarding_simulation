@@ -145,4 +145,7 @@ if(typeof module!=='undefined')module.exports={generate,zones};
 if(typeof require!=='undefined'&&typeof module!=='undefined'&&require.main===module){
  const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..');
  for(const kind of ['phone','wall'])fs.writeFileSync(path.join(root,'demo/shared/campus-radiant-'+kind+'.svg'),generate(kind)+'\n');
+ const file=path.join(root,'demo/participant/index.html'),html=fs.readFileSync(file,'utf8'),marker=/const MAP_ART="data:image\/svg\+xml,[^"]+"/;
+ if(!marker.test(html))throw Error('Participant map artwork marker missing');
+ fs.writeFileSync(file,html.replace(marker,()=>`const MAP_ART="data:image/svg+xml,${encodeURIComponent(generate('phone'))}"`));
 }

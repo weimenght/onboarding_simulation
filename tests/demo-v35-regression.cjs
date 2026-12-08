@@ -23,3 +23,5 @@ assert(p.includes("['home'].map"));assert(p.includes('priorHome38'));assert(p.in
 const {generate,zones}=require('../tools/build-deloitte-land.cjs');
 for(const kind of ['phone','wall']){const art=read('demo/shared/campus-radiant-'+kind+'.svg').trim();assert.equal(art,generate(kind));assert.equal(Object.keys(zones(kind)).length,13);for(const id of Object.keys(zones(kind)))assert(art.includes('data-landmark="'+id+'"'));assert(!art.includes('id="grid"'));}
 assert(p.includes(encodeURIComponent(generate('phone'))));assert(p.includes('mask="url(#'));assert(d.includes('mask="url(#'));
+
+for(const kind of ['phone','wall']){const svg=generate(kind),ids=[...svg.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);for(const [,id] of svg.matchAll(/url\(#([^)]+)\)/g))assert(ids.includes(id));assert(!/NaN|Infinity/.test(svg));assert(svg.includes('id="canopy"')&&svg.includes('id="water"')&&svg.includes('id="glow"'));}
