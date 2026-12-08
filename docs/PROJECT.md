@@ -44,4 +44,4 @@ No automatic integration with other owner projects; no real financial transactio
 
 Root index, A1 participant entry and configuration, current module catalogue and Sunrise facilitator guide. See [BASELINE](BASELINE.md) for revision and open questions.
 
-- **Projection visual hierarchy:** a quiet two-day progress indicator, bilingual section title/body, centred rounded visual frame, aligned footer. Show only the relevant atlas landmark on section slides; shared map and ceremonial scenes are exceptions. During social breaks, small illustrated people may move and interact gently; respect reduced-motion preferences.
+- **Projection visual hierarchy:** a quiet two-day progress indicator, left-aligned bilingual section title/body, large rounded visual frame spanning the progress bar's left/right edges, aligned footer; keep foreground art undistorted and use all remaining visual space. Show only the relevant atlas landmark on section slides; shared map and ceremonial scenes are exceptions. During social breaks, small illustrated people may move and interact gently; respect reduced-motion preferences.
