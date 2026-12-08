@@ -64,12 +64,12 @@ const jt383=new Function(p.slice(p.indexOf('function journeyTransition383('),p.i
 const prev383={stage:3},next383={stage:4};
 assert.equal(jt383(prev383,next383,'campus',null,false,true,true,false),'home');
 assert.equal(jt383(prev383,next383,'campus','land',false,true,true,false),'home');
-assert.equal(jt383(prev383,next383,'campus','learning',false,true,true,false),'defer');
-assert.equal(jt383(prev383,next383,'game',null,true,true,true,false),'defer');
+assert.equal(jt383(prev383,next383,'campus','learning',false,true,true,false),'home');
+assert.equal(jt383(prev383,next383,'game',null,true,true,true,false),'home');
 assert.equal(jt383(prev383,prev383,'campus',null,false,true,true,false),'none');
 assert.equal(jt383(prev383,next383,'campus',null,false,false,true,false),'none');
 for(const bg of ["#132820","#112936","#30361f","#14273d","#21392f"]){assert(css382.includes('--project-bg:'+bg));for(const fg of ['#ffffff','#f2dfb2','#e2ebe7','#c9d9d2'])assert((luminance382(fg)+.05)/(luminance382(bg)+.05)>=7);}
-console.log('PASS: stable subtitle window, passive map stage transitions, five phase contrast palettes');
+console.log('PASS: stable subtitle window, admin-driven participant stage transitions, five phase contrast palettes');
 
 const policy384=new Function(p.slice(p.indexOf('function homePolicy384('),p.indexOf('function homeSupport384('))+';return homePolicy384;')();
 assert.equal(policy384({key:'arrival'},null,null,[],false,false,0).encounter,false);
