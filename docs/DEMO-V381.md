@@ -8,3 +8,5 @@ Replaces the V3.8 geometric terrain/landmarks with two self-contained, original,
 - Scope is demo UI/assets only. No database, event rules, production routes, or deployment changes.
 
 Verification at f2e3e37: both SVGs contain all 13 landmarks, deterministic regeneration and embedded art equality passed, tag nesting and gradient-reference checks passed, and the complete regression script passed in an isolated JavaScript harness with in-memory Node adapters and DOM/network stubs (75 stage/locale renderings, six spotlights, curtain endpoints, blackout and polling revision). Follow-up regeneration CLI and extra test assertions parsed successfully. Native Node and browser execution were blocked by unavailable GitHub DNS in the local environment. Real-browser render, mobile interaction, self-contained export opened in an external SVG viewer, and actual projection review remain release gates. No live participant data used.
+
+V3.8.2 refines Participant and Admin layout; see [layout and navigation](DEMO-V382.md).
