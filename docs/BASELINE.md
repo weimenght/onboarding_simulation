@@ -42,3 +42,11 @@ The working principles and operations checklist are maintainer interpretations; 
 ## Phase 1 technical foundations (review branch)
 
 Shared shell runtime and route inventory extracted without changing individual script bodies, event logic, database or hosting. Added static regression tests; browser verification and production deployment remain separate release gates. See [FOUNDATIONS](FOUNDATIONS.md). This does not resolve the wider reliability/security items above.
+
+## Demo V3.8.4 — projection and mobile remote review
+
+Stage 0 contains three presentation cues (welcome, create identity, find group) with no map artwork. With the additive presentation-cue migration installed, Admin Previous/Next advances the shared cues before entering the existing 25-stage programme; without it the Big Screen has local arrival controls. Ordinary slides use vertical header/sub-header/main text/visual/footer zones. Opening, explicit Shared map, blackout and finale retain cinematic exceptions.
+
+Original synthesized instrumental loops: Meet & Move (team finding and introductions), Bright Steps (game break), Sunny Terrace (lunch), Golden Hour (dinner). Admin explicitly plays/pauses projected audio; music stops on stage/arrival cue change, non-programme display or connection loss. A local projection-computer gesture may be required by browser autoplay policy. Music does not replace finale audio. The phone Live Studio mirrors the authorized controls with compact navigation, screen modes, music, timer and contextual action; More controls opens existing advanced panels, Setup and Insights remain separate. The additive migration preserves existing super-admin RLS and stage indices; apply separately before deployment.
+
+Verification: inline and external JavaScript syntax checked; static arrival/loop/remote checks only. Database migration, full repository tests, device/projector rehearsal and deployed revision not verified.
