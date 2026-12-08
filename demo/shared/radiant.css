@@ -62,3 +62,18 @@ body.projection .notice37{white-space:pre-line;overflow-wrap:anywhere;font-size:
 @media(max-aspect-ratio:1/1){body.projection .stage-main{grid-template-columns:1fr;gap:2vh}body.projection .stage-main h1{font-size:clamp(26px,6vw,52px)}body.projection .stage-zh37{font-size:clamp(20px,4.5vw,42px)}body.projection .stage-visual{max-height:34vh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{body.dl-participant37,body.dl-participant37 .paper,body.dl-participant37 .bookpage{background:#fff!important;color:#111!important;color-scheme:light}body.dl-participant37 .paper p,body.dl-participant37 .bookpage p{color:#333!important}}
+
+/* Finishing details for the mobile and projection experiences. */
+body.dl-participant37 .dice{box-shadow:0 3px 14px #0005}
+body.dl-participant37 .content .avatar{color:var(--dl-text)!important}
+body.dl-participant37 .dialog header{border-bottom:1px solid var(--dl-border);margin-bottom:10px}
+body.dl-participant37 .hero .eyebrow,body.dl-participant37 .feature .eyebrow{color:var(--dl-accent)}
+body.dl-participant37 .bookpage .avatar-art{background:#172f2b;border-radius:8px}
+body.dl-participant37 .gamecanvas{image-rendering:auto}
+body.projection .stage-visual:has(.wall-map36){aspect-ratio:840/473;min-height:0}
+body.projection .ceremonyHUD36 .notice37{background:#0a151de8;border-radius:10px;padding:.5em .9em;max-width:90vw}
+body.projection .stage-top .stage-caption{text-align:right}
+body.projection .stage-counter{font-size:clamp(26px,4vw,156px)}
+body.projection .stage-track{height:clamp(5px,.4vw,16px);background:#29413b}
+body.projection .stage-track b{background:var(--dl-accent)}
+@media(max-width:650px){body.dl-admin37 .admin-primary37{grid-template-columns:repeat(2,minmax(0,1fr))}body.dl-admin37 .admin-primary37 button:last-child{grid-column:1/-1}body.dl-admin37 .panel .row{gap:8px}body.dl-admin37 .panel .row button{white-space:normal}}
