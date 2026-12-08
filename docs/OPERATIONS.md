@@ -46,3 +46,7 @@ For documentation-only releases, verify Markdown links, scope and commit diff; d
 ### A1 Demo projection setup
 
 Select Full Screen on the projection computer once before the event to permit browser audio; verify audible room music and finale during an isolated rehearsal. All programme actions are operated through authenticated Admin on a phone, including shared map, blackout, timer, navigation, opening and closing. If browser audio remains blocked, exit/re-enter Full Screen to retry; never add an audience-facing local sound toggle. Use the documented manual contingency if the connection or browser fails.
+
+### Music and opening recovery (#27/#28)
+
+After the presentation migration, room music starts on entering a music-enabled cue and fades over five seconds. Phone Admin can pause/resume; a new music-enabled cue resets to automatic play. Blackout/connection loss stops audio immediately. Before the event, use Full Screen on the projector to unlock audio. If collective opening stalls or the curtain remains partly closed despite completion, select Programme display and tap Force open curtain / Emergency open curtain in Admin. The command bypasses the contribution threshold and re-renders the final curtain independently. The same opening phrase is used for normal and emergency reveal, once per observed round. Verify music transitions, rapid cue changes, manual pause, duplicate recovery, actual projection and sound during isolated rehearsal. Do not use production data. A total connectivity outage requires the separate backup presentation (#29).
