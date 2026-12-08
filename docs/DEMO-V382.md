@@ -66,3 +66,5 @@ Landmark keynote and station spotlight artwork assembles from bottom to top over
 Object/symbol avatars no longer have a separate face badge or forced expressions; only selected naturally face-bearing silhouettes retain expressions. Existing IDs and all 4,320 unique variants are preserved. The sample gallery is updated.
 
 Live Studio shows the local device time and elapsed time in the currently observed programme section. Confirmed stage changes reset the elapsed clock; other writes and polling do not. The clock is persisted in session storage for same-tab reloads, is labelled since observed, and is not a server-authoritative historical start time; an offline interval can hide intervening transitions. No backend change. Actual animation, clock display and projector readability require browser/rehearsal review.
+
+V3.8.3 follows with [social scenes and closing ceremony](DEMO-V383.md).

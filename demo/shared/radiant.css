@@ -273,3 +273,29 @@ body.projection .stage-preview.stage-blank,body.projection .stage-preview.stage-
 body.projection .build-layer387{animation:build-rise387 960ms cubic-bezier(.18,.7,.26,1) both;animation-delay:var(--build-delay,0ms)}
 @keyframes build-rise387{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){body.projection .build-layer387{animation:none!important;opacity:1;transform:none}}
+
+/* V3.8.3 — social scenes and one-tap closing ceremony */
+body.projection .social-scene388{background:#29473e}
+.finale-control388{display:grid;gap:8px;border:1px solid #a8ba89;background:#20362f;border-radius:12px;padding:14px;margin:12px 0}
+.finale-control388 button{min-height:48px;background:#f0d4a0;color:#1b2d25;font-weight:700}
+.finale-control388 small{color:#c9d9d2}
+body.projection .stage-preview.stage-finale388{position:relative;display:block;padding:0;overflow:hidden;background:#080f13;animation:none!important;opacity:1!important}
+.finale-sequence388{position:absolute;inset:0;overflow:hidden;background:#080f13;isolation:isolate}
+.finale-map388,.finale-curtain388,.finale-message388{position:absolute;inset:0}
+.finale-map388{display:grid;place-items:center;animation:finale-map-out388 5200ms linear both;animation-delay:var(--finale-delay)}
+.finale-map388 svg{width:100%;height:100%;max-height:100dvh;object-fit:contain}
+.finale-curtain388{display:flex;z-index:2;transform-origin:50% 50%;animation:finale-collapse388 5200ms cubic-bezier(.4,0,.2,1) both;animation-delay:var(--finale-delay)}
+.finale-curtain388 i{display:block;width:50%;height:100%;background:repeating-linear-gradient(90deg,#101d1b 0%,#29463b 6%,#172b25 12%,#101d1b 18%);box-shadow:inset 0 0 70px #060b0a;animation:finale-left388 5200ms cubic-bezier(.25,.75,.25,1) both;animation-delay:var(--finale-delay)}
+.finale-curtain388 i+i{background:repeating-linear-gradient(270deg,#101d1b 0%,#29463b 6%,#172b25 12%,#101d1b 18%);animation-name:finale-right388}
+.finale-light388{position:absolute;z-index:3;left:50%;top:17%;height:66%;width:2px;background:#f3dfb2;box-shadow:0 0 14px 4px #e7c681;transform:translateX(-50%);animation:finale-light388 5200ms ease both;animation-delay:var(--finale-delay)}
+.finale-message388{z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vw;gap:2vh;animation:finale-message388 5200ms ease both;animation-delay:var(--finale-delay)}
+.finale-message388 h1{font-size:clamp(38px,5.8vw,180px);line-height:1.05;letter-spacing:-.04em;max-width:20ch;color:#fff;margin:0}
+.finale-message388 p{font-size:clamp(23px,3vw,88px);color:#f2dfb2;margin:0}
+.finale-complete388 .finale-message388{animation:none;opacity:1}
+@keyframes finale-map-out388{0%,27%{opacity:1}30%,100%{opacity:0;visibility:hidden}}
+@keyframes finale-left388{0%{transform:translateX(-101%)}28%,100%{transform:translateX(0)}}
+@keyframes finale-right388{0%{transform:translateX(101%)}28%,100%{transform:translateX(0)}}
+@keyframes finale-collapse388{0%,30%{transform:scaleX(1);opacity:1}58%{transform:scaleX(.003);opacity:1}72%,100%{transform:scaleX(.003);opacity:0;visibility:hidden}}
+@keyframes finale-light388{0%,49%{opacity:0}58%,66%{opacity:1}76%,100%{opacity:0;visibility:hidden}}
+@keyframes finale-message388{0%,72%{opacity:0;transform:translateY(7px)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.finale-map388,.finale-curtain388,.finale-light388{display:none!important}.finale-message388{animation:none!important;opacity:1!important;transform:none!important}}

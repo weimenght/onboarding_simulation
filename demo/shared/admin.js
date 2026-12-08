@@ -22,7 +22,22 @@ function observeConfirmed387(stage){
  paintClocks387();
 }
 setInterval(paintClocks387,1000);paintClocks387();
-function apply(s){if(state&&s.revision<state.revision)return;const previousStage=state?.stage;state=s;observeConfirmed387(s.stage);$('stageTitle').textContent=DL35.stages[s.stage]+' · '+(s.stage+1)+' / 25';$('nextStage38').textContent=s.stage<24?'Up next · '+DL35.stages[s.stage+1]:'Final section';$('studioStatus38').textContent='Participant programme · '+DL35.stages[s.stage]+' | Screen · '+({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||s.display_mode)+' | '+(s.registered_count||0)+' registered · revision '+s.revision;if(previousStage!==s.stage&&s.stage===1)$('opening37').open=true;field35('stage',s.stage);field35('groups',s.group_count);field35('spot',s.spotlight);field35('minutes',s.timer_duration/60);field35('notice',s.announcement);$('open').textContent=s.opened?'Curtain revealed':'Reveal curtain';$('survey').textContent=s.survey_open?'Survey open':'Open survey';controlState35();$('prev').disabled=s.stage===0;$('next').disabled=s.stage===24;$('registrationSummary').textContent=(s.registration_open?'Open':'Closed')+' · '+(s.registered_count||0)+' / 400 registered';$('groups').disabled=!!s.registered_count;$('setGroups').disabled=!!s.registered_count;updateOpeningAdmin(s)}
+function apply(s){if(state&&s.revision<state.revision)return;const previousStage=state?.stage;state=s;observeConfirmed387(s.stage);$('stageTitle').textContent=DL35.stages[s.stage]+' · '+(s.stage+1)+' / 25';$('nextStage38').textContent=s.stage<24?'Up next · '+DL35.stages[s.stage+1]:'Final section';$('studioStatus38').textContent='Participant programme · '+DL35.stages[s.stage]+' | Screen · '+({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||s.display_mode)+' | '+(s.registered_count||0)+' registered · revision '+s.revision;if(previousStage!==s.stage&&s.stage===1)$('opening37').open=true;field35('stage',s.stage);field35('groups',s.group_count);field35('spot',s.spotlight);field35('minutes',s.timer_duration/60);field35('notice',s.announcement);$('open').textContent=s.opened?'Curtain revealed':'Reveal curtain';$('survey').textContent=s.survey_open?'Survey open':'Open survey';controlState35();$('prev').disabled=s.stage===0;$('next').disabled=s.stage===24;$('registrationSummary').textContent=(s.registration_open?'Open':'Closed')+' · '+(s.registered_count||0)+' / 400 registered';$('groups').disabled=!!s.registered_count;$('setGroups').disabled=!!s.registered_count;updateOpeningAdmin(s);updateFinale388(s)}
+function finaleReady388(s){return !!s&&s.stage===24&&Object.prototype.hasOwnProperty.call(s,'finale_started_at')&&!s.finale_started_at&&s.display_mode!=='blank'}
+function updateFinale388(s){
+ $('finaleControl388').hidden=s.stage!==24;
+ const supported=Object.prototype.hasOwnProperty.call(s,'finale_started_at');
+ $('closeCurtain388').disabled=!finaleReady388(s);
+ $('finaleStatus388').textContent=!supported?'Finale unavailable · install the V3.8.3 database migration.':s.finale_started_at?'Closing cue published · final message remains on screen.':s.display_mode==='blank'?'Restore Programme display before closing.':'Ready · the shared DeloitteLand map is on display.';
+}
+async function closeFinale388(){
+ if(!authorized||!online||busy||!DL35.authActive()||!finaleReady388(state))return;
+ busy=true;controlState35();
+ try{apply(await DL35.closeCurtain(state.revision));status('Closing ceremony cue published')}
+ catch(e){status(e.message);try{apply(await DL35.read())}catch{}}
+ finally{busy=false;controlState35()}
+}
+$('closeCurtain388').onclick=closeFinale388;
 async function change(patch){if(!authorized||!online||!DL35.authActive()||busy||!state)return;busy=true;$('controls').disabled=true;try{const next=await DL35.patch(state.revision,patch);clearSaved35(patch);apply(next);status('Published · revision '+state.revision)}catch(e){status(e.message);try{apply(await DL35.read())}catch{}}finally{busy=false;controlState35()}}
 $('stage').replaceChildren(...DL35.stages.map((t,i)=>new Option(t,i)));
 $('login').onsubmit=async e=>{e.preventDefault();const pw=$('password').value;$('password').value='';try{await DL35.login($('email').value,pw);authorized=true;const s=await DL35.read();online=true;paintAdminConnection384(true);dirty35.clear();apply(s);$('login').hidden=true;$('logout').hidden=false;status('Authorized · shared demo ready')}catch(e){DL35.logout();authorized=false;$('controls').disabled=true;status(e.message)}};
