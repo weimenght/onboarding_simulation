@@ -10,3 +10,5 @@ Owner decisions: simple /demo launcher; full-screen eased curtain; landscape Del
 Executed: 75 stage/locale renders with DOM stub, 18 station spotlight/locale renders, 13 crop bounds, four curtain mappings and inline script parsing passed. No browser visual test or network verification.
 
 Follow-up: opening reveals the same progressive shared campus state (entrance illuminated, existing discoveries retained) rather than prematurely completing the map. All 13 crop rectangles were also checked to contain their entire original landmark polygons. Repeated stage/locale rendering passed after this refinement.
+
+V3.7 supersedes the light visual system; see [DEMO-V37.md](DEMO-V37.md).
