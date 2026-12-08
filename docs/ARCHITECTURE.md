@@ -26,7 +26,7 @@ Cloudflare inspection on 2026-12-03 confirmed an active proxied domain, apex A r
 - info.txt: Sunrise scenario data and fallback settings, including legacy fields; public static content must never be treated as a secret.
 - Legacy entry directories: stable redirects; assets/: station QR images; CNAME and robots.txt: site configuration.
 
-No root package.json, conventional build pipeline, or automated test directory was present in the inspected tree. Do not introduce a framework or rewrite all modules as part of a small change.
+At the original baseline no root package.json, conventional build pipeline, or automated test directory was present. Phase 1 adds dependency-free Node regression checks and shared shell runtime/route manifest; see [FOUNDATIONS](FOUNDATIONS.md). Do not introduce a framework or rewrite all modules as part of a small change.
 
 ## Runtime model
 

@@ -15,6 +15,7 @@ An independent, bilingual/multilingual digital environment for facilitated corpo
 | [AGENTS.md](AGENTS.md) | Maintenance rules and source-of-truth hierarchy |
 | [Project charter](docs/PROJECT.md) | Identity, audiences, learning design and boundaries |
 | [Application catalogue](docs/APPLICATIONS.md) | Modules, routes, responsibilities and language/design conventions |
+| [Shared foundations](docs/FOUNDATIONS.md) | Shared shell runtime, route manifest and regression checks |
 | [Architecture](docs/ARCHITECTURE.md) | Static frontend, deployment, routing and integration |
 | [Data and access](docs/DATA.md) | Database inventory, state, authorization and privacy |
 | [Sunrise simulation](docs/SUNRISE.md) | Narrative, current rules and facilitator mechanics |
