@@ -98,3 +98,7 @@ Projection uses the original full-colour wall atlas without grey filters or prog
 ### Map annotation refinement
 
 Standalone reference map retains all 16 bilingual labels; smaller medium-weight English and smaller Chinese, compact translucent backplates without borders, and quieter leader lines reduce clutter. Opening/finale backgrounds use the same fully illuminated atlas without labels or discovery ornaments. Participant progressive illumination unchanged. No migration or stage changes.
+
+### Persistent Admin announcement chatbox — V3.8.4
+
+Big Screen renders the existing shared announcement as an independent lower-right bilingual chatbox, outside the stage renderer and caption expiration. No automatic removal or local dismiss button; published text survives ordinary stage changes and reconnects. Blackout hides the overlay while preserving shared state; restoring the programme shows it again. Admin has explicit Publish/Replace (editing then Publish) and Remove announcement actions, confirmed shared message status and a quick Remove button on the phone remote while a message is published. Uses the existing authorized announcement field (240 characters); removal also clears the existing Participant notice. No DB migration, data reset or new permission path. Source/isolated state checks only; browser, projector and authenticated end-to-end rehearsal remain outstanding.
