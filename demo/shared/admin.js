@@ -1,7 +1,28 @@
 'use strict';const $=x=>document.getElementById(x);let state=null,authorized=false,busy=false,online=false;const dirty35=new Set();const formKeys35={stage:'stage',group_count:'groups',spotlight:'spot',timer_duration:'minutes',announcement:'notice'};for(const id of Object.values(formKeys35)){for(const event of ['input','change'])$(id).addEventListener(event,()=>dirty35.add(id))}function field35(id,v){if(!dirty35.has(id))$(id).value=v}function controlState35(){$('controls').disabled=!authorized||!online||busy||!DL35.authActive()}function clearSaved35(patch){for(const k of Object.keys(patch))if(formKeys35[k])dirty35.delete(formKeys35[k])}
 const status=s=>$('message').textContent=s;
 function paintAdminConnection384(ok){const chip=$('adminConnection384'),label=ok?'Programme connected':'Connection lost · controls paused';chip.dataset.connection=ok?'connected':'offline';if(chip.textContent!==label)chip.textContent=label;}
-function apply(s){if(state&&s.revision<state.revision)return;const previousStage=state?.stage;state=s;$('stageTitle').textContent=DL35.stages[s.stage]+' · '+(s.stage+1)+' / 25';$('nextStage38').textContent=s.stage<24?'Up next · '+DL35.stages[s.stage+1]:'Final section';$('studioStatus38').textContent='Participant programme · '+DL35.stages[s.stage]+' | Screen · '+({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||s.display_mode)+' | '+(s.registered_count||0)+' registered · revision '+s.revision;if(previousStage!==s.stage&&s.stage===1)$('opening37').open=true;field35('stage',s.stage);field35('groups',s.group_count);field35('spot',s.spotlight);field35('minutes',s.timer_duration/60);field35('notice',s.announcement);$('open').textContent=s.opened?'Curtain revealed':'Reveal curtain';$('survey').textContent=s.survey_open?'Survey open':'Open survey';controlState35();$('prev').disabled=s.stage===0;$('next').disabled=s.stage===24;$('registrationSummary').textContent=(s.registration_open?'Open':'Closed')+' · '+(s.registered_count||0)+' / 400 registered';$('groups').disabled=!!s.registered_count;$('setGroups').disabled=!!s.registered_count;updateOpeningAdmin(s)}
+// Local observation: updated_at belongs to ALL writes and is not a section-start clock.
+function observeSection387(prior,stage,now){
+ return prior&&prior.stage===stage?prior:{stage,start:now};
+}
+function formatElapsed387(ms){
+ const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),v=s%60;
+ return [h,m,v].map(x=>String(x).padStart(2,'0')).join(':');
+}
+let sectionClock387=null;
+try{const saved=JSON.parse(sessionStorage.getItem('dl382-section-clock')||'null');if(saved&&Number.isInteger(saved.stage)&&Number.isFinite(saved.start)&&saved.start<=Date.now())sectionClock387=saved}catch{}
+function paintClocks387(now=Date.now()){
+ $('localClock387').textContent=new Date(now).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+ $('sectionElapsed387').textContent=state&&sectionClock387?formatElapsed387(now-sectionClock387.start):'—';
+ $('elapsedBasis387').textContent=state&&!online?'Last known section · offline':'Since observed';
+}
+function observeConfirmed387(stage){
+ const next=observeSection387(sectionClock387,stage,Date.now());
+ if(next!==sectionClock387){sectionClock387=next;try{sessionStorage.setItem('dl382-section-clock',JSON.stringify(next))}catch{}}
+ paintClocks387();
+}
+setInterval(paintClocks387,1000);paintClocks387();
+function apply(s){if(state&&s.revision<state.revision)return;const previousStage=state?.stage;state=s;observeConfirmed387(s.stage);$('stageTitle').textContent=DL35.stages[s.stage]+' · '+(s.stage+1)+' / 25';$('nextStage38').textContent=s.stage<24?'Up next · '+DL35.stages[s.stage+1]:'Final section';$('studioStatus38').textContent='Participant programme · '+DL35.stages[s.stage]+' | Screen · '+({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||s.display_mode)+' | '+(s.registered_count||0)+' registered · revision '+s.revision;if(previousStage!==s.stage&&s.stage===1)$('opening37').open=true;field35('stage',s.stage);field35('groups',s.group_count);field35('spot',s.spotlight);field35('minutes',s.timer_duration/60);field35('notice',s.announcement);$('open').textContent=s.opened?'Curtain revealed':'Reveal curtain';$('survey').textContent=s.survey_open?'Survey open':'Open survey';controlState35();$('prev').disabled=s.stage===0;$('next').disabled=s.stage===24;$('registrationSummary').textContent=(s.registration_open?'Open':'Closed')+' · '+(s.registered_count||0)+' / 400 registered';$('groups').disabled=!!s.registered_count;$('setGroups').disabled=!!s.registered_count;updateOpeningAdmin(s)}
 async function change(patch){if(!authorized||!online||!DL35.authActive()||busy||!state)return;busy=true;$('controls').disabled=true;try{const next=await DL35.patch(state.revision,patch);clearSaved35(patch);apply(next);status('Published · revision '+state.revision)}catch(e){status(e.message);try{apply(await DL35.read())}catch{}}finally{busy=false;controlState35()}}
 $('stage').replaceChildren(...DL35.stages.map((t,i)=>new Option(t,i)));
 $('login').onsubmit=async e=>{e.preventDefault();const pw=$('password').value;$('password').value='';try{await DL35.login($('email').value,pw);authorized=true;const s=await DL35.read();online=true;paintAdminConnection384(true);dirty35.clear();apply(s);$('login').hidden=true;$('logout').hidden=false;status('Authorized · shared demo ready')}catch(e){DL35.logout();authorized=false;$('controls').disabled=true;status(e.message)}};

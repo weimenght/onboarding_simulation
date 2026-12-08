@@ -264,3 +264,12 @@ body.projection .stage-preview.enter-world385{animation:projection-world385 700m
 /* Operational blackout and the collective curtain remain independent of slide entrances. */
 body.projection .stage-preview.stage-blank,body.projection .stage-preview.stage-opening36{animation:none!important;opacity:1!important}
 @media(prefers-reduced-motion:reduce){body.projection .stage-preview.enter-slide385,body.projection .stage-preview.enter-phase385,body.projection .stage-preview.enter-world385{animation:none!important;opacity:1!important}}
+
+/* V3.8.2 a7: local operator clocks and staged architectural reveal. */
+.section-clocks387{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px;padding:10px 0;border-block:1px solid var(--line,#ffffff20)}
+.section-clocks387>div{display:grid;gap:3px;min-width:0}
+.section-clocks387 span,.section-clocks387 small{font-size:11px;color:var(--muted,#b9c6bf)}
+.section-clocks387 time{font-size:clamp(18px,3vw,25px);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2}
+body.projection .build-layer387{animation:build-rise387 960ms cubic-bezier(.18,.7,.26,1) both;animation-delay:var(--build-delay,0ms)}
+@keyframes build-rise387{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){body.projection .build-layer387{animation:none!important;opacity:1;transform:none}}
