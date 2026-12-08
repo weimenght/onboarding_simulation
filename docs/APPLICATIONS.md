@@ -34,6 +34,8 @@ The shared language selector supports EN, Simplified Chinese (zh-Hans) and Tradi
 
 Verify active module resolution, deep links, back navigation, staff access, release switches, all affected locales, small-screen scrolling and big-screen readability. When replacing a versioned module, update all loaders/references and confirm a fresh and an already-open browser obtain the intended version. Do not infer that every module under m/ is an active route.
 
-## Shared route inventory
+## Virtual opening
 
-The staff and participant shells now use a single cache-versioned route manifest; see [FOUNDATIONS](FOUNDATIONS.md). Preserve the participant subset and distinct shell access logic.
+Staff open **Opening controls** or **Opening big screen** under Stations. The participant hub links to **Virtual opening** at /A1/#/opening. Start a round to enable phone taps. Effort decays until the target is reached. The curtain then opens fully and stays open until staff restart. The projector operator can enable the adaptive soundtrack and enter fullscreen.
+
+The curtain reveals the FY27 A1 program map. Staff choose the projected map language and toggle 17 individual participant map pieces in the dedicated Program Map staff tool (/#/programmap). After the reveal, phones show the grayscale map with their own EN/中文 selector. Staff can choose Modern campus, Heritage atlas, Tech blueprint or Future campus from Map style. The selection applies to phones and projection at the current lighting progress. The projector, staff preview and participant map show the same lighting progression. Each selected landmark fades into color. Selecting all 17 restores color to the terrain. Restarting a round clears its lighting.

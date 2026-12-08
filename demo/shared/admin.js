@@ -1,0 +1,53 @@
+'use strict';const $=x=>document.getElementById(x);let state=null,authorized=false,busy=false,online=false;const dirty35=new Set();const formKeys35={stage:'stage',group_count:'groups',spotlight:'spot',timer_duration:'minutes',announcement:'notice'};for(const id of Object.values(formKeys35)){for(const event of ['input','change'])$(id).addEventListener(event,()=>dirty35.add(id))}function field35(id,v){if(!dirty35.has(id))$(id).value=v}function controlState35(){$('controls').disabled=!authorized||!online||busy||!DL35.authActive()}function clearSaved35(patch){for(const k of Object.keys(patch))if(formKeys35[k])dirty35.delete(formKeys35[k])}
+const status=s=>$('message').textContent=s;
+function apply(s){if(state&&s.revision<state.revision)return;const previousStage=state?.stage;state=s;$('stageTitle').textContent=DL35.stages[s.stage]+' · '+(s.stage+1)+' / 25';$('nextStage38').textContent=s.stage<24?'Up next · '+DL35.stages[s.stage+1]:'Final section';$('studioStatus38').textContent='Participant programme · '+DL35.stages[s.stage]+' | Screen · '+({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||s.display_mode)+' | '+(s.registered_count||0)+' registered · revision '+s.revision;if(previousStage!==s.stage&&s.stage===1)$('opening37').open=true;field35('stage',s.stage);field35('groups',s.group_count);field35('spot',s.spotlight);field35('minutes',s.timer_duration/60);field35('notice',s.announcement);$('open').textContent=s.opened?'Curtain revealed':'Reveal curtain';$('survey').textContent=s.survey_open?'Survey open':'Open survey';controlState35();$('prev').disabled=s.stage===0;$('next').disabled=s.stage===24;$('registrationSummary').textContent=(s.registration_open?'Open':'Closed')+' · '+(s.registered_count||0)+' / 400 registered';$('groups').disabled=!!s.registered_count;$('setGroups').disabled=!!s.registered_count;updateOpeningAdmin(s)}
+async function change(patch){if(!authorized||!online||!DL35.authActive()||busy||!state)return;busy=true;$('controls').disabled=true;try{const next=await DL35.patch(state.revision,patch);clearSaved35(patch);apply(next);status('Published · revision '+state.revision)}catch(e){status(e.message);try{apply(await DL35.read())}catch{}}finally{busy=false;controlState35()}}
+$('stage').replaceChildren(...DL35.stages.map((t,i)=>new Option(t,i)));
+$('login').onsubmit=async e=>{e.preventDefault();const pw=$('password').value;$('password').value='';try{await DL35.login($('email').value,pw);authorized=true;const s=await DL35.read();online=true;dirty35.clear();apply(s);$('login').hidden=true;$('logout').hidden=false;status('Authorized · shared demo ready')}catch(e){DL35.logout();authorized=false;$('controls').disabled=true;status(e.message)}};
+$('logout').onclick=()=>{$('evalResults35').textContent='Sign in and refresh to view.';$('inviteResult').textContent='';DL35.logout();authorized=false;$('login').hidden=false;$('logout').hidden=true;$('controls').disabled=true;status('Signed out')};
+function move(i){if(!state||!Number.isInteger(i)||i<0||i>24||i===state.stage)return;if(!confirm('Transition to '+DL35.stages[i]+'? This updates the participant programme and Big Screen.'))return;change({stage:i,released_through:Math.max(state.released_through,i-1),survey_open:state.survey_open||i===24,display_mode:'auto',spotlight:'all',timer_end:null,timer_left:state.timer_duration})}
+$('prev').onclick=()=>move(Math.max(0,state.stage-1));$('next').onclick=()=>move(Math.min(24,state.stage+1));$('jump').onclick=()=>move(+$('stage').value);$('release').onclick=()=>change({released_through:Math.max(state.released_through,state.stage)});$('open').onclick=()=>openingControl('finish');$('survey').onclick=()=>change({survey_open:true});$('setGroups').onclick=()=>change({group_count:+$('groups').value});for(const m of ['auto','map','blank'])$(m).onclick=()=>change({display_mode:m});$('displaySettings').onclick=()=>change({display_lang:0,spotlight:$('spot').value});function duration(){return Math.max(60,Math.min(7200,Math.round(Number($('minutes').value||10)*60)))}
+$('timerStart').onclick=()=>{const d=duration(),l=state.timer_duration===d&&!state.timer_end&&state.timer_left>0?state.timer_left:d;change({timer_duration:d,timer_left:l,timer_end:new Date(Date.now()+l*1000).toISOString()})};
+$('timerPause').onclick=()=>{if(state.timer_end)change({timer_left:Math.max(0,Math.min(state.timer_duration,Math.ceil((Date.parse(state.timer_end)-Date.now())/1000))),timer_end:null})};$('timerClear').onclick=()=>{const d=duration();change({timer_duration:d,timer_left:d,timer_end:null})};$('announce').onclick=()=>change({announcement:$('notice').value.trim()});$('reset').onclick=()=>{if(confirm('Reset only the shared demo presentation? Local participant progress will remain.'))change({stage:0,released_through:-1,opened:false,survey_open:false,display_mode:'auto',spotlight:'all',announcement:'',timer_end:null,timer_left:state.timer_duration})};
+DL35.watch(s=>{if(busy)return false;if(!state||s.revision>=state.revision)apply(s);return true},ok=>{online=ok;if(authorized&&!DL35.authActive()){authorized=false;DL35.logout();$('login').hidden=false;$('logout').hidden=true;$('evalResults35').textContent='Sign in and refresh to view.';$('inviteResult').textContent='';status('Admin session expired. Sign in again.')}else if(!ok)status('Connection unavailable.');else if(!authorized&&$('message').textContent==='Connecting…')status('Connected · sign in to control');controlState35()});
+
+async function registrationAdmin(open){if(!authorized||!online||!DL35.authActive()||busy||!state)return;busy=true;$('controls').disabled=true;try{const r=await DL35.registrationAdmin(open);$('inviteResult').textContent=r.open?'Invitation code: '+r.code:'Registration closed.';apply(await DL35.read());status(r.open?'Registration opened · share code privately':'Registration closed')}catch(e){status(e.message)}finally{busy=false;controlState35()}}
+$('openRegistration').onclick=()=>{if(!state.registration_open||confirm('Rotate the invitation code? Existing registered guests are unaffected.'))registrationAdmin(true)};$('closeRegistration').onclick=()=>registrationAdmin(false);
+
+function updateOpeningAdmin(s){$('openingSummary').textContent='Round '+(s.opening_round||0)+' · '+(s.opening_total||0)+' / '+(s.opening_goal||100)+' · '+(s.opening_contributors||0)+' contributors · '+(s.opened?'Revealed':s.opening_active?'Running':'Paused / waiting');$('openingStart').disabled=s.stage!==1;$('openingPause').disabled=s.stage!==1||!s.opening_active;$('openingResume').disabled=s.stage!==1||s.opening_active||s.opened||!s.opening_round;$('openingFinish').disabled=s.stage!==1||s.opened;$('open').disabled=s.stage!==1||s.opened}
+async function openingControl(action){if(!authorized||!online||!DL35.authActive()||busy||!state)return;let goal=Number($('openingGoal').value);if(action==='start'&&(!Number.isInteger(goal)||goal<1||goal>10000)){status('Choose a target between 1 and 10,000.');return}busy=true;$('controls').disabled=true;try{apply(await DL35.openingAdmin(action,state.opening_round||0,goal||100));status('Opening · '+action+' published')}catch(e){status(e.message);try{apply(await DL35.read())}catch{}}finally{busy=false;controlState35()}}
+$('openingStart').onclick=()=>{if(!state.opening_round||confirm('Start a fresh opening round? This clears only the current curtain progress.'))openingControl('start')};$('openingPause').onclick=()=>openingControl('pause');$('openingResume').onclick=()=>openingControl('resume');$('openingFinish').onclick=()=>openingControl('finish');
+
+let rushAdminState=null,rushAdminOnline=false,rushAdminBusy=false;
+function showRushAdmin(){if(!rushAdminState)return;const v=rushAdminState;let total=Object.values(v.discoveries||{}).reduce((a,b)=>a+b,0);$('rushSummary').textContent=(rushAdminOnline?(v.enabled?'Active':'Paused'):'Offline · last known')+' · '+total+' shared discoveries across '+Object.keys(v.discoveries||{}).length+' chapters';$('rushToggle').textContent=v.enabled?'Pause contributions':'Resume contributions';$('rushToggle').disabled=!authorized||!DL35.authActive()||!rushAdminOnline||rushAdminBusy}
+DL35.rushWatch(w=>{if(rushAdminBusy)return false;if(!rushAdminState||w.revision>=rushAdminState.revision)rushAdminState=w;showRushAdmin();return true},ok=>{rushAdminOnline=ok;showRushAdmin()});
+$('rushToggle').onclick=async()=>{if(!authorized||!rushAdminState||rushAdminBusy||!rushAdminOnline)return;rushAdminBusy=true;showRushAdmin();try{rushAdminState=await DL35.rushEnable(!rushAdminState.enabled,rushAdminState.revision);status('D-Rush updated')}catch(e){status(e.message)}finally{rushAdminBusy=false;showRushAdmin()}};
+
+const evalNames35={street:'Deloitte Main Street',evp:'EVP Treasure Land',future:'Future Fantasy',forest:'Ethics Forest',piece:'Piece by Piece',tree:'Ethical Tree',signal:'D.Signal',knowledge:'Knowledge Clash',eq:'EQ Matrix',ai:'The AI Era',sunrise:'Project Sunrise',overall:'Overall experience',belonging:'Sense of belonging',readiness:'Readiness'};
+$('evalRefresh35').onclick=async()=>{if(!authorized)return;const button=$('evalRefresh35');button.disabled=true;try{const r=await DL35.evaluationAdmin();if(!authorized)return;const root=$('evalResults35');root.replaceChildren();for(const [heading,items,keys] of [['Activity feedback',r.activities||{},Object.keys(evalNames35).slice(0,11)],['Final evaluation',r.final||{},['overall','belonging','readiness']]]){let h=document.createElement('h3');h.textContent=heading;root.append(h);for(const id of keys){const v=items[id];let row=document.createElement('p');row.textContent=evalNames35[id]+' · '+(v?.count!=null?v.mean+' / 5 ('+v.count+' responses)':'Not enough responses');root.append(row)}}}catch(e){$('evalResults35').textContent='Unable to retrieve aggregate ratings.'}finally{button.disabled=false}};
+
+// V3.8.2 — local workspace switching: never writes shared programme state.
+function initWorkspaceTabs382(doc){
+ const tabs=Array.from(doc.querySelectorAll('.admin-tabs382 [role="tab"]'));
+ function activate(index,focus=false){
+  const target=(index+tabs.length)%tabs.length;
+  tabs.forEach((tab,i)=>{
+   const active=i===target;
+   tab.setAttribute('aria-selected',String(active));
+   tab.tabIndex=active?0:-1;
+   doc.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
+  });
+  if(focus)tabs[target].focus();
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>activate(i));
+  tab.addEventListener('keydown',e=>{
+   const key=e.key;
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(key))return;
+   e.preventDefault();
+   activate(key==='Home'?0:key==='End'?tabs.length-1:key==='ArrowLeft'?i-1:i+1,true);
+  });
+ });
+ if(tabs.length)activate(0);
+}
+initWorkspaceTabs382(document);

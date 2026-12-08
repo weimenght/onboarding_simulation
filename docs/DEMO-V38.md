@@ -1,0 +1,13 @@
+# V3.8 — Experience Orchestration (review candidate, first implementation)
+
+Baseline: 3b29eb2d17092cd102534bfb44cb2485668e7d96 (V3.7 merge). Scope: demo routes only; production routes, SQL, identity storage, privacy boundaries, programme rules and confirmed encounter RPC unchanged. No production deployment or data reset.
+
+- Participant: Home-only primary navigation; contextual Community content during social stages, D-Rush prominent during breaks, secondary access to existing views; recoverable pending learning and connections. Confirmed completed moments reveal the personal map in the learning sheet. Existing server completion semantics remain authoritative.
+- Admin: Live Studio with current/next stage and server state summary, deliberate confirmation on stage moves, normal programme and projection controls visible, secondary operational/setup/insight controls collapsed. Opening panel automatically opens on entering the opening stage; manual reveal, timer, blackout, registration and evaluation controls retained. Display summary is requested shared state, not a verified screen heartbeat or preview.
+- Map: first terrain/palette refinement, remove grid and background speckle, add layered contours; retain existing landmark shapes, semantic regions, coordinates, map export and personal/collective state. This is not a complete bespoke architectural miniature; final artwork and actual visual quality need review.
+- Projection: conventional slides remove duplicated eyebrow and persistent progress bar, maintain bilingual titles/descriptions, visual, simple footer, optional timer/announcement and existing special scenes. Fullscreen, opening, shared map, station spotlight and blackout preserved.
+- Identity: original landscape/sunrise mark in demo headers, plain wordmark without green dot, monochrome mark supplied. Existing corporate references in programme content are not removed. Not an official corporate identity or endorsement.
+
+Validation at first commit 534c87e: JavaScript syntax passed; the committed regression script executed successfully in an isolated JS harness with in-memory file/Node adapters and DOM/network stubs, including 75 stage/locale renderings, station spotlights, blackout, curtain endpoints, polling revision behavior and source assertions. Admin control IDs were checked against JS references. Follow-up Home ordering changes passed syntax checks. Native Node, real browser layout, responsive/locale walkthrough, connected test session and 4K room verification remain required before any release. No live records used. Legacy production modules are intentionally out of scope.
+
+V3.8.1 supersedes the first terrain refinement; see [architectural atlas](DEMO-V381.md).

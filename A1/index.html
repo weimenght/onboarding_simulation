@@ -74,8 +74,8 @@ body { font-family: Aptos, "Segoe UI Variable Text", "Segoe UI", -apple-system, 
   }
 
   // Pages the hub can open, each behind the super admin's switch.
-  var PAGES = { hub: null, game: 'drush', sunrise: 'sunrise', clue1: 'node1', clue2: 'node2', clue3: 'node3' };
-  var PATHS = { '': 'hub', 'a1': 'hub', 'hub': 'hub', 'game': 'game', 'sunrise': 'sunrise', 'diyiguan': 'clue1', 'niveldos': 'clue2', 'sankyu': 'clue3', 'clue1': 'clue1', 'clue2': 'clue2', 'clue3': 'clue3' };
+  var PAGES = { opening: null, hub: null, game: 'drush', sunrise: 'sunrise', clue1: 'node1', clue2: 'node2', clue3: 'node3' };
+  var PATHS = { opening: 'opening', '': 'hub', 'a1': 'hub', 'hub': 'hub', 'game': 'game', 'sunrise': 'sunrise', 'diyiguan': 'clue1', 'niveldos': 'clue2', 'sankyu': 'clue3', 'clue1': 'clue1', 'clue2': 'clue2', 'clue3': 'clue3' };
   var VIS_DEFAULT = { fastpass: true, bc: true, drush: true, sunrise: true, node1: false, node2: false, node3: false, top10: true, wall: true, links: true, kc: false };
   // Switches: the three node clue cards and Knowledge Clash (off = phones make no KC requests). Everything else is always shown.
   var VIS_SWITCHES = ['node1', 'node2', 'node3', 'kc'];
@@ -196,6 +196,18 @@ body { font-family: Aptos, "Segoe UI Variable Text", "Segoe UI", -apple-system, 
 
   window.DL = {
     __dl: 1,
+    openingAction: function (action, round, settings) {
+      // Public opening reads and taps need only the project's REST endpoint.
+      return fetch(SB_URL + '/rest/v1/rpc/opening_action', {
+        method: 'POST',
+        headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: action, expected_round: round, settings: settings || {} })
+      }).then(async function (response) {
+        var result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'Opening request failed');
+        return { data: result, error: null };
+      });
+    },
     url: function (r) { r = resolveRoute(r) || 'hub'; return SRCDOC ? baseHref() + '#/' + r + '?embed=1' : moduleUrl(r); },
     link: function (r) { return baseHref() + '#/' + r; },
     asset: function (p) { try { return new URL(p, baseHref()).href; } catch (e) { return p; } },
