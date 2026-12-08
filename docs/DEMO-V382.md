@@ -58,3 +58,11 @@ Owner-approved station names; preserve English labels, semantic IDs, routes and 
 | Piece by Piece | 共拼未来 | 共拼未來 |
 
 Regression checks cover all six name triplets in both active dictionaries, actual bilingual spotlights and shared station-map labels. Production/legacy modules remain outside this demo-only revision.
+
+## Cache revision v382-a7 — architectural assembly, avatar expression and operator clocks
+
+Landmark keynote and station spotlight artwork assembles from bottom to top over 1.8 seconds, using three clipped bands of the exact atlas landmark geometry above unchanged terrain. Non-landmark slides retain cinematic entrances; same-scene updates use the elapsed animation time, and reduced motion shows the completed model. The ordinary static atlas is byte-identical. This is a layered architectural reveal, not a physical construction simulation.
+
+Object/symbol avatars no longer have a separate face badge or forced expressions; only selected naturally face-bearing silhouettes retain expressions. Existing IDs and all 4,320 unique variants are preserved. The sample gallery is updated.
+
+Live Studio shows the local device time and elapsed time in the currently observed programme section. Confirmed stage changes reset the elapsed clock; other writes and polling do not. The clock is persisted in session storage for same-tab reloads, is labelled since observed, and is not a server-authoritative historical start time; an offline interval can hide intervening transitions. No backend change. Actual animation, clock display and projector readability require browser/rehearsal review.

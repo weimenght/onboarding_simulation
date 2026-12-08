@@ -96,7 +96,7 @@ function zones(kind){
  if(kind==='phone')return Object.fromEntries(Object.entries(P).map(([id,[x,y,w,h]])=>[id,{x,y,w,h}]));
  return Object.fromEntries(Object.entries(K).map(([id,key])=>{let [l,t,r,b]=bounds(W[key]);return [id,{x:(l+r)/2,y:(t+b)/2,w:r-l,h:b-t}]}));
 }
-function generate(kind){
+function generate(kind,parts=false){
  const phone=kind==='phone',w=phone?400:840,h=phone?600:473,z=zones(kind),random=rng(phone?3811:3812);
  let out=rect(0,0,w,h,'url(#land)');
  // Broad irregular landforms, terrace faces and meadow belts.
@@ -136,6 +136,7 @@ function generate(kind){
  out+=shrubs.sort((a,b)=>a.y-b.y).map(t=>tree(t.x,t.y,t.s,t.k)).join('');
  // More varied park details in open spaces. The illustrative floor is never a grid.
  for(const [x,y] of (phone?[[181,95],[219,126],[174,232],[180,402],[125,479],[240,491]]:[[339,77],[395,150],[487,257],[550,342],[211,312],[727,337],[175,418]]))out+=garden(x,y,phone?18:26,phone?8:11);
+ const terrain=out,models=[];
  for(const id of [...order].sort((a,b)=>z[a].y-z[b].y)){
  const a=z[id];let x=a.x,y=a.y,scale=Math.min(a.w/95,a.h/84,phone?1.07:1.4);
  if(phone&&id==='forest'){x-=9;y-=12;scale*=.83}
@@ -144,11 +145,13 @@ function generate(kind){
  if(id==='entry')scale=Math.min(phone?1.24:1.45,a.h/72);
  if(!phone&&id==='sunrise')scale=Math.min(1.24,scale);
  // A restrained architectural ground shadow gives the whole site a common light direction.
- out+=ellipse(x+5*scale,y+17*scale,Math.min(a.w*.38,37*scale),Math.min(a.h*.17,12*scale),'#294d43',{opacity:'.13'});
- out+=group(landmark(id),'translate('+n(x)+' '+n(y+7*scale)+') scale('+n(scale)+')',{'data-landmark':id});
+ const ground=ellipse(x+5*scale,y+17*scale,Math.min(a.w*.38,37*scale),Math.min(a.h*.17,12*scale),'#294d43',{opacity:'.13'});
+ const art=landmark(id),transform='translate('+n(x)+' '+n(y+7*scale)+') scale('+n(scale)+')';
+ models.push({id,ground,art,transform});out+=ground+group(art,transform,{'data-landmark':id});
  }
  // A warm directional wash, not a green neon overlay.
- out+=rect(0,0,w,h,'url(#glow)',{'pointer-events':'none'});
+ const light=rect(0,0,w,h,'url(#glow)',{'pointer-events':'none'});out+=light;
+ if(parts)return {defs,terrain,models,light};
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="DeloitteLand architectural atlas">'+defs+out+'</svg>';
 }
 if(typeof module!=='undefined')module.exports={generate,zones};
@@ -158,4 +161,7 @@ if(typeof require!=='undefined'&&typeof module!=='undefined'&&require.main===mod
  const file=path.join(root,'demo/participant/index.html'),html=fs.readFileSync(file,'utf8'),marker=/const MAP_ART="data:image\/svg\+xml,[^"]+"/;
  if(!marker.test(html))throw Error('Participant map artwork marker missing');
  fs.writeFileSync(file,html.replace(marker,()=>`const MAP_ART="data:image/svg+xml,${encodeURIComponent(generate('phone'))}"`));
+ const display=path.join(root,'demo/display/index.html'),screen=fs.readFileSync(display,'utf8'),sceneMarker=/const CONSTRUCTION_ART387=[^\n]+;/;
+ if(!sceneMarker.test(screen))throw Error('Projection construction artwork marker missing');
+ fs.writeFileSync(display,screen.replace(sceneMarker,()=>`const CONSTRUCTION_ART387=${JSON.stringify(generate('wall',true))};`));
 }

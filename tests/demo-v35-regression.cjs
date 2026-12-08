@@ -4,13 +4,13 @@ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'
 const paths=['demo/participant/index.html','demo/display/index.html','demo/admin/index.html','demo/shared/connection.js','demo/shared/admin.js'];
 const srcs=paths.map(read);
 for(let i=0;i<paths.length;i++){const scripts=paths[i].endsWith('.html')?[...srcs[i].matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim()):[srcs[i]];for(const script of scripts)new Function(script)}
-const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a6'));
-for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a6"/);assert.match(s,/connection\.js\?v=382a6/)}
+const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a7'));
+for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a7"/);assert.match(s,/connection\.js\?v=382a7/)}
 assert(!d.includes('window.opener.postMessage'));const landing=read('demo/index.html');for(const route of ['admin/','display/','participant/'])assert(landing.includes('href="'+route+'"'));assert(d.includes('viewBox="0 0 840 473"'));assert(!d.includes('id="stageAdmin"'));assert(p.includes('discardMismatchedCache35'));assert(j.includes('if(busy)return false'));assert(j.includes('if(!dirty35.has(id))'));
 function fake(){return {style:{},dataset:{},classList:{values:new Set(),calls:[],toggle(k,v){this.calls.push([k,v]);if(v)this.values.add(k);else this.values.delete(k)}},innerHTML:'',textContent:'',onclick:null}}
 const els=new Map();const document={documentElement:fake(),getElementById(id){if(!els.has(id))els.set(id,fake());return els.get(id)},createElement:fake,body:{append(){}},querySelectorAll(){return []}};
 const script=[...d.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.trim());
-const renderer=new Function('document','window','DL35','setInterval',script+'\nreturn {ST,L,makeSnapshot,project,wallKeys36,wallZones36,wallCrop36,projectionIdentity385,transitionPlan385};')(document,{}, {watch(){},rushWatch(){}},()=>0);
+const renderer=new Function('document','window','DL35','setInterval',script+'\nreturn {ST,L,makeSnapshot,project,wallKeys36,wallZones36,wallCrop36,projectionIdentity385,transitionPlan385,wallScene36,constructionElapsed387,CONSTRUCTION_ART387};')(document,{}, {watch(){},rushWatch(){}},()=>0);
 assert.equal(renderer.ST.length,25);assert.equal(Object.keys(renderer.wallKeys36).length,13);for(const id of Object.keys(renderer.wallKeys36)){const [x,y,w,h]=renderer.wallCrop36(id).split(' ').map(Number);assert(x>=0&&y>=0&&x+w<=840.1&&y+h<=473.1)}
 let renders=0;for(let lg=0;lg<3;lg++)for(let i=0;i<25;i++){renderer.project(renderer.makeSnapshot(i,lg));assert.match(els.get('stageScreen').innerHTML,/<h1>[^<]+<\/h1>/);assert.equal(document.documentElement.lang,'en');assert.match(els.get('stageScreen').innerHTML,/lang="zh-Hans"/);renders++}
 for(const id of ['piece','tree','signal','knowledge','eq','ai']){let s=renderer.makeSnapshot(9);s.activity=id;renderer.project(s);assert(els.get('stageScreen').innerHTML.includes('data-landmark="'+id+'"'))}let black=renderer.makeSnapshot(1);black.mode='blank';renderer.project(black);assert.equal(els.get('stageScreen').innerHTML,'');
@@ -116,3 +116,9 @@ for(const [id,names] of Object.entries(stationNames386)){
 }
 renderer.project(renderer.makeSnapshot(9));for(const names of Object.values(stationNames386))assert(els.get('stageScreen').innerHTML.includes(names[1]));
 console.log('PASS: six canonical station names across all locales and bilingual projection spotlights/map');
+
+// Operator timing is deliberately based on observed section changes, not updated_at.
+const clock387=new Function(j.slice(j.indexOf('function observeSection387('),j.indexOf('let sectionClock387='))+';return {observeSection387,formatElapsed387};')();
+const start387=clock387.observeSection387(null,3,1000);assert.equal(clock387.observeSection387(start387,3,9000),start387);assert.deepEqual(clock387.observeSection387(start387,4,9000),{stage:4,start:9000});assert.equal(clock387.formatElapsed387(3661000),'01:01:01');assert(a.includes('id="localClock387"')&&a.includes('id="sectionElapsed387"'));
+assert.deepEqual(renderer.CONSTRUCTION_ART387,generate('wall',true));const buildDoc387={};assert.equal(renderer.constructionElapsed387(buildDoc387,'street',true,100),0);assert.equal(renderer.constructionElapsed387(buildDoc387,'street',false,900),800);assert.equal(renderer.constructionElapsed387(buildDoc387,'evp',true,1000),0);assert(renderer.wallScene36('street',0).includes('build-layer387'));assert(!renderer.wallScene36('street',1800).includes('build-layer387'));assert(!art384.avatarArt(2).includes('translate(4.5 26.2)'));assert(!art384.avatarArt(2).includes('cx="9.4"'));assert(art384.avatarArt(3).includes('cx="9.4"'));
+console.log('PASS: observed section clocks, staged architectural reveal, object avatar expression removal');
