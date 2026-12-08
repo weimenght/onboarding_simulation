@@ -4,8 +4,8 @@ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'
 const paths=['demo/participant/index.html','demo/display/index.html','demo/admin/index.html','demo/shared/connection.js','demo/shared/admin.js'];
 const srcs=paths.map(read);
 for(let i=0;i<paths.length;i++){const scripts=paths[i].endsWith('.html')?[...srcs[i].matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim()):[srcs[i]];for(const script of scripts)new Function(script)}
-const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a3'));
-for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a3"/);assert.match(s,/connection\.js\?v=382a3/)}
+const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=382a4'));
+for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v382-a4"/);assert.match(s,/connection\.js\?v=382a4/)}
 assert(!d.includes('window.opener.postMessage'));const landing=read('demo/index.html');for(const route of ['admin/','display/','participant/'])assert(landing.includes('href="'+route+'"'));assert(d.includes('viewBox="0 0 840 473"'));assert(!d.includes('id="stageAdmin"'));assert(p.includes('discardMismatchedCache35'));assert(j.includes('if(busy)return false'));assert(j.includes('if(!dirty35.has(id))'));
 function fake(){return {style:{},dataset:{},classList:{toggle(){}},innerHTML:'',textContent:'',onclick:null}}
 const els=new Map();const document={documentElement:fake(),getElementById(id){if(!els.has(id))els.set(id,fake());return els.get(id)},createElement:fake,body:{append(){}},querySelectorAll(){return []}};
@@ -70,3 +70,18 @@ assert.equal(jt383(prev383,prev383,'campus',null,false,true,true,false),'none');
 assert.equal(jt383(prev383,next383,'campus',null,false,false,true,false),'none');
 for(const bg of ["#132820","#112936","#30361f","#14273d","#21392f"]){assert(css382.includes('--project-bg:'+bg));for(const fg of ['#ffffff','#f2dfb2','#e2ebe7','#c9d9d2'])assert((luminance382(fg)+.05)/(luminance382(bg)+.05)>=7);}
 console.log('PASS: stable subtitle window, passive map stage transitions, five phase contrast palettes');
+
+const policy384=new Function(p.slice(p.indexOf('function homePolicy384('),p.indexOf('function homeSupport384('))+';return homePolicy384;')();
+assert.equal(policy384({key:'arrival'},null,null,[],false,false,0).encounter,false);
+assert.equal(policy384({key:'gameTime'},'street',null,['street','evp'],false,false,4).reflect,'street');
+assert.deepEqual(policy384({l:'future'},'evp','future',['street'],false,false,6).older,['street']);
+assert.equal(policy384({l:'future'},'evp','future',['street'],false,false,6).reflect,null);
+assert.equal(policy384({key:'lunch'},'forest',null,[],false,false,8).itinerary,true);
+assert.equal(policy384({move:1},'piece',null,[],false,false,10).itineraryInHero,true);
+assert.equal(policy384({key:'conclusion'},'sunrise',null,[],false,false,24).survey,false);
+assert.equal(policy384({key:'conclusion'},'sunrise',null,[],true,false,24).survey,true);
+assert.equal(policy384({key:'conclusion'},'sunrise',null,[],true,true,24).survey,false);
+for(const [i,st] of renderer.ST.entries()){const x=policy384(st,null,null,[],false,false,i);assert.equal(x.social,['gameTime','lunch','dinner'].includes(st.key));assert.equal(x.itinerary,st.r!==undefined||st.key==='lunch');assert.equal(x.survey,false);}
+assert(p.includes('journey-tools384')&&p.includes("status35.dataset.connection=ok?'connected':'offline'"));
+assert(a.includes('id="adminConnection384"')&&j.includes('paintAdminConnection384(ok)'));
+console.log('PASS: context-first participant action policy and persistent connection indicators');
