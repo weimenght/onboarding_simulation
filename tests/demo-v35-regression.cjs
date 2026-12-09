@@ -4,7 +4,7 @@ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'
 const paths=['demo/participant/index.html','demo/display/index.html','demo/admin/index.html','demo/shared/connection.js','demo/shared/admin.js'];
 const srcs=paths.map(read);
 for(let i=0;i<paths.length;i++){const scripts=paths[i].endsWith('.html')?[...srcs[i].matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim()):[srcs[i]];for(const script of scripts)new Function(script)}
-const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=383a3'));
+const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(/radiant\.css\?v=(?:1\.1\.0-system|384visual1|384appearance1|383a3)/.test(html));
 for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v1\.1\.0"/);assert.match(s,/connection\.js\?v=1\.1\.0/)}
 assert(!d.includes('window.opener.postMessage'));const landing=read('demo/index.html');for(const route of ['admin/?role=admin','admin/?role=host','display/','participant/'])assert(landing.includes('href="'+route+'"'));assert(d.includes('viewBox="0 0 840 473"'));assert(!d.includes('id="stageAdmin"'));assert(p.includes('discardMismatchedCache35'));assert(j.includes('if(busy)return false'));assert(j.includes('if(!dirty35.has(id))'));
 function fake(){return {style:{},dataset:{},classList:{values:new Set(),calls:[],toggle(k,v){this.calls.push([k,v]);if(v)this.values.add(k);else this.values.delete(k)}},innerHTML:'',textContent:'',onclick:null}}

@@ -67,6 +67,6 @@ In Host → Session & visitor invitation, choose a memorable event-specific code
 
 Apply db/demo-v47-fastpass.sql after v46. Admin → Setup → FastPass: save all six start/end pairs and bilingual station venues, confirm gaps, event date and zone, then arm. Host → Live: confirm context action, automatic navigation and timer, pause/resume, advanced recovery and new session. Verify participant itinerary and both atlas layouts, especially the entrance roof, plus six learning rounds and five transitions on projector. Do not edit legacy FastPass settings while rotation is armed; legacy permissions are unchanged. No live reset as part of migration.
 
-Verify launcher Day, Night and System appearance, including narrow screens, keyboard selection and reload persistence.
+Verify automatic day/night switching on launcher, Host, Admin and Participant, including narrow screens and browser appearance changes. Verify one identity shuffle, manual nickname edits and participant consent link; preserve group assignment.
 
 V1.1.0: Admin saves Event preparation (opening target, memorable invitation, D-Rush availability, announcement). Host checks prepared settings, opens registration or explicitly starts a new cohort, operates context actions, and uses Announcement, Session and Recovery shortcuts. If changing code while entry is open, Host closes/reopens to activate the prepared code. Apply db/demo-v48-preparation.sql after v47; rehearse actual separate staff accounts and verify private configuration is inaccessible to guests. No live reset during installation.
