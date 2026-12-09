@@ -61,7 +61,7 @@ function landmark(id){
  let o='';
  switch(id){
  case 'entry':
- o=plaza(45,13)+box(-31,5,20,13,10)+box(15,5,20,13,10)+arch(0,6,1.4)+pool(0,20,13,4)+garden(-31,17,20,8)+garden(31,17,20,8)+tree(-39,-2,.67)+tree(39,-2,.67)+people(-13,16)+people(18,17);break;
+ o=plaza(45,13)+box(-31,5,20,13,10)+box(15,5,20,13,10)+arch(0,6,1.4)+poly([[-22,-13],[0,-37],[22,-13],[20,-10],[0,-31],[-20,-10]],'#435f55',{stroke:'#e0c9a1','stroke-width':'.7'})+poly([[0,-37],[12,-44],[34,-20],[22,-13]],'#759181',{stroke:'#d4c6a5','stroke-width':'.6'})+poly([[-22,-13],[0,-37],[22,-13]],'#8ca18a',{stroke:'#e8dbbd','stroke-width':'.7'})+line('M-22 -13L0 -37L22 -13','#f2e3c5',1.1)+line('M0 -37L12 -44','#d9d2b5',.8)+line('M-13 -23L9 -30M-7 -30L3 -35','#536f60',.55,{opacity:'.65'})+pool(0,20,13,4)+garden(-31,17,20,8)+garden(31,17,20,8)+tree(-39,-2,.67)+tree(39,-2,.67)+people(-13,16)+people(18,17);break;
  case 'time':
  o=plaza(29,12)+box(-12,11,22,18,34,{front:'#e4ccab',side:'#9e9d81',top:'#bd8058'})+poly([[-15,-23],[0,-39],[19,-29],[10,-23]],'#b87d56')+ellipse(-1,-15,6,6,'#f8e8bb',{stroke:'#756b54','stroke-width':'.8'})+line('M-1 -15v-4m0 4 3 2','#72634d',1)+tree(-21,9,.8)+tree(22,11,.8)+garden(-3,19,22,7);break;
  case 'street':
@@ -188,9 +188,9 @@ if(typeof module!=='undefined')module.exports={generate,zones};
 if(typeof require!=='undefined'&&typeof module!=='undefined'&&require.main===module){
  const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..');
  for(const kind of ['phone','wall'])fs.writeFileSync(path.join(root,'demo/shared/campus-radiant-'+kind+'.svg'),generate(kind)+'\n');
- const file=path.join(root,'demo/participant/index.html'),html=fs.readFileSync(file,'utf8'),marker=/const MAP_ART="data:image\/svg\+xml,[^"]+"/;
+ const file=path.join(root,'demo/participant/index.html'),html=fs.readFileSync(file,'utf8'),marker=/const MAP_ART="[^"]+"/;
  if(!marker.test(html))throw Error('Participant map artwork marker missing');
- fs.writeFileSync(file,html.replace(marker,()=>`const MAP_ART="data:image/svg+xml,${encodeURIComponent(generate('phone'))}"`));
+ fs.writeFileSync(file,html.replace(marker,()=>`const MAP_ART="../shared/campus-radiant-phone.svg?v=1.1.0"`));
  const display=path.join(root,'demo/display/index.html'),screen=fs.readFileSync(display,'utf8'),sceneMarker=/const CONSTRUCTION_ART387=[^\n]+;/;
  if(!sceneMarker.test(screen))throw Error('Projection construction artwork marker missing');
  fs.writeFileSync(display,screen.replace(sceneMarker,()=>`const CONSTRUCTION_ART387=${JSON.stringify(generate('wall',true))};`));
