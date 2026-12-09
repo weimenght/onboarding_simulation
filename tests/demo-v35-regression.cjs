@@ -29,11 +29,15 @@ for(const kind of ['phone','wall']){const svg=generate(kind),ids=[...svg.matchAl
 // V3.8.2 — actual tab semantics, keyboard navigation, preserved controls.
 const tabIds=['live','setup','insights'],tabElements=tabIds.map(id=>({id:'tab-'+id+'382',attrs:{'aria-controls':'view-'+id+'382'},tabIndex:-1,handlers:{},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]},addEventListener(k,v){this.handlers[k]=v},focus(){this.focused=true}}));
 const tabPanels=Object.fromEntries(tabIds.map(id=>['view-'+id+'382',{hidden:true}]));
-const tabDoc={querySelectorAll(){return tabElements},getElementById(id){return tabPanels[id]}};
-const tabScript=j.slice(j.indexOf('function initWorkspaceTabs382('),j.indexOf('initWorkspaceTabs382(document);'));
-new Function('document',tabScript+'\ninitWorkspaceTabs382(document);')(tabDoc);
+const tabBar={hidden:false};
+const tabDoc={querySelectorAll(){return tabElements},querySelector(){return tabBar},getElementById(id){return tabPanels[id]}};
+const tabScript=j.slice(j.indexOf('function roleWorkspaces405('),j.indexOf('const syncWorkspace405='));
+const roleTabs=new Function('document','location',tabScript+'\nreturn initWorkspaceTabs382(document);')(tabDoc,{search:''});
 function checkTab382(index){assert.deepEqual(tabElements.map(t=>t.attrs['aria-selected']),tabIds.map((_,i)=>String(i===index)));assert.deepEqual(tabElements.map(t=>t.tabIndex),tabIds.map((_,i)=>i===index?0:-1));assert.deepEqual(Object.values(tabPanels).map(p=>p.hidden),tabIds.map((_,i)=>i!==index))}
-checkTab382(0);tabElements[1].handlers.click();checkTab382(1);tabElements[1].handlers.keydown({key:'ArrowRight',preventDefault(){}});checkTab382(2);assert(tabElements[2].focused);tabElements[2].handlers.keydown({key:'End',preventDefault(){}});checkTab382(2);tabElements[2].handlers.keydown({key:'ArrowRight',preventDefault(){}});checkTab382(0);tabElements[0].handlers.keydown({key:'ArrowLeft',preventDefault(){}});checkTab382(2);tabElements[2].handlers.keydown({key:'Home',preventDefault(){}});checkTab382(0);
+roleTabs(null);checkTab382(-1);assert(tabBar.hidden);
+roleTabs('super');checkTab382(1);tabElements[1].handlers.keydown({key:'ArrowRight',preventDefault(){}});checkTab382(2);assert(tabElements[2].focused);tabElements[2].handlers.keydown({key:'End',preventDefault(){}});checkTab382(0);tabElements[0].handlers.keydown({key:'ArrowRight',preventDefault(){}});checkTab382(1);tabElements[1].handlers.keydown({key:'Home',preventDefault(){}});checkTab382(1);
+roleTabs('host');checkTab382(0);assert(tabElements[1].hidden&&tabElements[2].hidden);tabElements[1].handlers.click();checkTab382(0);tabElements[0].handlers.keydown({key:'ArrowRight',preventDefault(){}});checkTab382(0);
+roleTabs(null);checkTab382(-1);assert(tabBar.hidden);
 const adminIds=[...a.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(adminIds).size,adminIds.length);
 for(const [,id] of j.matchAll(/\$\('([^']+)'\)/g))assert(adminIds.includes(id),'Missing admin control '+id);
 for(const id of tabIds){assert(a.includes('aria-controls="view-'+id+'382"'));assert(a.includes('aria-labelledby="tab-'+id+'382"'))}
