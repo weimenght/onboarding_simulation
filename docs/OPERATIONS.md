@@ -66,3 +66,5 @@ In Host → Session & visitor invitation, choose a memorable event-specific code
 ### V1.1.0 release
 
 Apply db/demo-v47-fastpass.sql after v46. Admin → Setup → FastPass: save all six start/end pairs and bilingual station venues, confirm gaps, event date and zone, then arm. Host → Live: confirm context action, automatic navigation and timer, pause/resume, advanced recovery and new session. Verify participant itinerary and both atlas layouts, especially the entrance roof, plus six learning rounds and five transitions on projector. Do not edit legacy FastPass settings while rotation is armed; legacy permissions are unchanged. No live reset as part of migration.
+
+Verify launcher Day, Night and System appearance, including narrow screens, keyboard selection and reload persistence.
