@@ -22,7 +22,7 @@ function observeConfirmed387(stage){
  paintClocks387();
 }
 setInterval(paintClocks387,1000);paintClocks387();
-function apply(s){if(state&&s.revision<state.revision)return;const previousStage=state?.stage;state=s;observeConfirmed387(s.stage);$('stageTitle').textContent=s.stage===0&&Number.isInteger(s.arrival_page)?['Welcome to DeloitteLand','Create your identity','Find your group'][s.arrival_page]+' · '+(s.arrival_page+1)+' / 3':DL35.stages[s.stage]+' · '+(s.stage+1)+' / 25';$('nextStage38').textContent=s.stage===0&&Number.isInteger(s.arrival_page)&&s.arrival_page<2?'Up next · '+['Welcome','Create your identity','Find your group'][s.arrival_page+1]:s.stage<24?'Up next · '+DL35.stages[s.stage+1]:'Final section';$('studioStatus38').textContent='Participant programme · '+DL35.stages[s.stage]+' | Screen · '+({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||s.display_mode)+' | '+(s.registered_count||0)+' registered · revision '+s.revision;if(previousStage!==s.stage&&s.stage===1)$('opening37').open=true;field35('stage',s.stage);field35('groups',s.group_count);field35('spot',s.spotlight);field35('minutes',s.timer_duration/60);field35('notice',s.announcement);$('open').textContent=s.opening_recovery_at?'Recovery sent':Object.hasOwn(s,'opening_recovery_at')?'Force open curtain':'Reveal curtain';$('survey').textContent=s.survey_open?'Survey open':'Open survey';controlState35();$('prev').disabled=s.stage===0&&!(s.arrival_page>0);$('next').disabled=s.stage===24;$('registrationSummary').textContent=(s.registration_open?'Open':'Closed')+' · '+(s.registered_count||0)+' / 400 registered';$('groups').disabled=!!s.registered_count;$('setGroups').disabled=!!s.registered_count;updateOpeningAdmin(s);updateFinale388(s);paintAnnouncement399(s);paintRotation403(s);paintRemote384(s)}
+function apply(s){if(state&&s.revision<state.revision)return;const previousStage=state?.stage;if(state&&s.session_generation!==state.session_generation){$('inviteResult').textContent='';$('hostInviteResult406').textContent='';$('evalResults35').textContent='New cohort · refresh evaluation.';sectionClock387=null;}state=s;observeConfirmed387(s.stage);$('stageTitle').textContent=s.stage===0&&Number.isInteger(s.arrival_page)?['Welcome to DeloitteLand','Create your identity','Find your group'][s.arrival_page]+' · '+(s.arrival_page+1)+' / 3':DL35.stages[s.stage]+' · '+(s.stage+1)+' / 25';$('nextStage38').textContent=s.stage===0&&Number.isInteger(s.arrival_page)&&s.arrival_page<2?'Up next · '+['Welcome','Create your identity','Find your group'][s.arrival_page+1]:s.stage<24?'Up next · '+DL35.stages[s.stage+1]:'Final section';$('studioStatus38').textContent='Participant programme · '+DL35.stages[s.stage]+' | Screen · '+({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||s.display_mode)+' | '+(s.registered_count||0)+' registered · revision '+s.revision;if(previousStage!==s.stage&&s.stage===1)$('opening37').open=true;field35('stage',s.stage);field35('groups',s.group_count);field35('spot',s.spotlight);field35('minutes',s.timer_duration/60);field35('notice',s.announcement);$('open').textContent=s.opening_recovery_at?'Recovery sent':Object.hasOwn(s,'opening_recovery_at')?'Force open curtain':'Reveal curtain';$('survey').textContent=s.survey_open?'Survey open':'Open survey';controlState35();$('prev').disabled=s.stage===0&&!(s.arrival_page>0);$('next').disabled=s.stage===24;$('registrationSummary').textContent=(s.registration_open?'Open':'Closed')+' · '+(s.registered_count||0)+' / 400 registered';$('hostRegistration406').textContent=$('registrationSummary').textContent+' · Session '+((s.session_generation??0)+1);$('groups').disabled=!!s.registered_count;$('setGroups').disabled=!!s.registered_count;updateOpeningAdmin(s);updateFinale388(s);paintAnnouncement399(s);paintRotation403(s);paintRemote384(s)}
 function finaleReady388(s){return !!s&&s.stage===24&&Object.prototype.hasOwnProperty.call(s,'finale_started_at')&&!s.finale_started_at&&s.display_mode!=='blank'}
 function updateFinale388(s){
  $('finaleControl388').hidden=s.stage!==24;
@@ -41,13 +41,13 @@ $('closeCurtain388').onclick=closeFinale388;
 async function change(patch){if(!authorized||!online||!DL35.authActive()||busy||!state)return;busy=true;$('controls').disabled=true;try{const next=await DL35.patch(state.revision,patch);clearSaved35(patch);apply(next);status('Published · revision '+state.revision)}catch(e){status(e.message);try{apply(await DL35.read())}catch{}}finally{busy=false;controlState35()}}
 $('stage').replaceChildren(...DL35.stages.map((t,i)=>new Option(t,i)));
 let restoring403=false,sessionEpoch403=0;
-async function activateAdmin403(){const epoch=sessionEpoch403;authorized=true;$('login').hidden=true;$('logout').hidden=false;try{const s=await DL35.read();if(epoch!==sessionEpoch403||!authorized)return;online=true;paintAdminConnection384(true);dirty35.clear();apply(s);status('Authorized · shared demo ready')}catch{if(epoch===sessionEpoch403&&authorized){online=false;paintAdminConnection384(false);status('Signed in · waiting for connection')}}finally{controlState35()}}
-async function keepAdmin403(restore=false){if(restoring403||busy)return;restoring403=true;const epoch=sessionEpoch403;try{const ok=restore?await DL35.restoreSession():await DL35.ensureSession();if(epoch!==sessionEpoch403)return;if(ok&&!authorized)await activateAdmin403();else if(!ok&&authorized){authorized=false;$('login').hidden=false;$('logout').hidden=true;status('Admin session expired. Sign in again.')}}catch(e){if(epoch!==sessionEpoch403)return;if(!DL35.hasSession()){authorized=false;$('login').hidden=false;$('logout').hidden=true;status('Admin session expired. Sign in again.')}else status('Saved admin session · reconnecting')}finally{restoring403=false;controlState35()}}
+async function activateAdmin403(){const epoch=sessionEpoch403;authorized=true;syncRole405();$('login').hidden=true;$('logout').hidden=false;try{const s=await DL35.read();if(epoch!==sessionEpoch403||!authorized)return;online=true;paintAdminConnection384(true);dirty35.clear();apply(s);status('Authorized · shared demo ready')}catch{if(epoch===sessionEpoch403&&authorized){online=false;paintAdminConnection384(false);status('Signed in · waiting for connection')}}finally{controlState35()}}
+async function keepAdmin403(restore=false){if(restoring403||busy)return;restoring403=true;const epoch=sessionEpoch403;try{const ok=restore?await DL35.restoreSession():await DL35.ensureSession();if(epoch!==sessionEpoch403)return;if(ok&&!authorized)await activateAdmin403();else if(!ok&&authorized){authorized=false;$('login').hidden=false;$('logout').hidden=true;status('Admin session expired. Sign in again.')}}catch(e){if(epoch!==sessionEpoch403)return;if(!DL35.hasSession()){authorized=false;$('login').hidden=false;$('logout').hidden=true;status('Admin session expired. Sign in again.')}else status('Saved admin session · reconnecting')}finally{restoring403=false;syncRole405();controlState35()}}
 $('login').onsubmit=async e=>{e.preventDefault();if(restoring403)return;const pw=$('password').value;$('password').value='';restoring403=true;const epoch=++sessionEpoch403;try{if(await DL35.login($('email').value,pw)&&epoch===sessionEpoch403)await activateAdmin403()}catch(e){if(epoch===sessionEpoch403){authorized=false;status(e.message)}}finally{restoring403=false;controlState35()}};
 
-$('logout').onclick=()=>{sessionEpoch403++;$('evalResults35').textContent='Sign in and refresh to view.';$('inviteResult').textContent='';DL35.logout();authorized=false;$('login').hidden=false;$('logout').hidden=true;$('controls').disabled=true;status('Signed out')};
+$('logout').onclick=()=>{sessionEpoch403++;$('evalResults35').textContent='Sign in and refresh to view.';$('inviteResult').textContent='';$('hostInviteResult406').textContent='';$('invitationCode406').value='';DL35.logout();authorized=false;syncRole405();$('login').hidden=false;$('logout').hidden=true;$('controls').disabled=true;status('Signed out')};
 function move(i,source='jump'){if(!authorized||!online||busy||!DL35.authActive()||!state||!Number.isInteger(i)||i<0||i>24||i===state.stage)return;if(rotationOwnsNavigation403(state)||state.rotation_status==='armed'&&i>=9){status('Pause automatic rotation before manually changing station cues.');return}if(!(source==='next'&&i===state.stage+1)&&!confirm('Transition to '+DL35.stages[i]+'? This updates the participant programme and Big Screen.'))return;change({stage:i,released_through:Math.max(state.released_through,i-1),survey_open:state.survey_open||i===24,display_mode:'auto',spotlight:'all',timer_end:null,timer_left:state.timer_duration})}
-$('prev').onclick=()=>{if(state?.stage===0&&Number.isInteger(state.arrival_page)&&state.arrival_page>0)change({arrival_page:state.arrival_page-1});else if(state)move(Math.max(0,state.stage-1))};$('next').onclick=()=>{if(!state)return;if(state.stage===0&&Number.isInteger(state.arrival_page)&&state.arrival_page<2)change({arrival_page:state.arrival_page+1});else move(Math.min(24,state.stage+1),'next')};$('jump').onclick=()=>move(+$('stage').value);$('release').onclick=()=>change({released_through:Math.max(state.released_through,state.stage)});$('open').onclick=()=>Object.hasOwn(state||{},'opening_recovery_at')?recoverOpening400():openingControl('finish');$('survey').onclick=()=>change({survey_open:true});$('setGroups').onclick=()=>change({group_count:+$('groups').value});for(const m of ['auto','map','blank'])$(m).onclick=()=>change({display_mode:m});$('displaySettings').onclick=()=>change({display_lang:0,spotlight:$('spot').value});function duration(){return Math.max(60,Math.min(7200,Math.round(Number($('minutes').value||10)*60)))}
+$('prev').onclick=()=>{if(state?.stage===0&&Number.isInteger(state.arrival_page)&&state.arrival_page>0)change({arrival_page:state.arrival_page-1});else if(state)move(Math.max(0,state.stage-1))};$('next').onclick=()=>{if(!state)return;if(state.stage===0&&Number.isInteger(state.arrival_page)&&state.arrival_page<2)change({arrival_page:state.arrival_page+1});else move(Math.min(24,state.stage+1),'next')};$('jump').onclick=()=>move(+$('stage').value);$('release').onclick=()=>change({released_through:Math.max(state.released_through,state.stage)});$('open').onclick=()=>Object.hasOwn(state||{},'opening_recovery_at')?recoverOpening400():openingControl('finish');$('survey').onclick=()=>change({survey_open:true});$('setGroups').onclick=()=>{if(DL35.staffRole()==='super')change({group_count:+$('groups').value})};for(const m of ['auto','map','blank'])$(m).onclick=()=>change({display_mode:m});$('displaySettings').onclick=()=>change({display_lang:0,spotlight:$('spot').value});function duration(){return Math.max(60,Math.min(7200,Math.round(Number($('minutes').value||10)*60)))}
 $('timerStart').onclick=()=>{if(rotationOwnsTimer403(state))return;const d=duration(),l=state.timer_duration===d&&!state.timer_end&&state.timer_left>0?state.timer_left:d;change({timer_duration:d,timer_left:l,timer_end:new Date(Date.now()+l*1000).toISOString()})};
 $('timerPause').onclick=()=>{if(rotationOwnsTimer403(state))return;if(state.timer_end)change({timer_left:Math.max(0,Math.min(state.timer_duration,Math.ceil((Date.parse(state.timer_end)-Date.now())/1000))),timer_end:null})};$('timerClear').onclick=()=>{if(rotationOwnsTimer403(state))return;const d=duration();change({timer_duration:d,timer_left:d,timer_end:null})};function announcementModel399(s,draft){const message=String(s?.announcement||'').trim(),text=String(draft||'').trim();return {message,active:!!message,blackout:s?.display_mode==='blank',canPublish:!!text&&text!==message&&Array.from(text).length<=240}}
 function paintAnnouncement399(s=state){
@@ -60,11 +60,35 @@ function paintAnnouncement399(s=state){
 }
 $('notice').addEventListener('input',()=>paintAnnouncement399());
 $('announce').onclick=()=>{const m=announcementModel399(state,$('notice').value);if(m.canPublish)change({announcement:$('notice').value.trim()})};
-$('removeAnnouncement399').onclick=()=>{if(announcementModel399(state,'').active)change({announcement:''})};$('reset').onclick=()=>{if(confirm('Reset only the shared demo presentation? Local participant progress will remain.'))change({stage:0,released_through:-1,opened:false,survey_open:false,display_mode:'auto',spotlight:'all',announcement:'',timer_end:null,timer_left:state.timer_duration,...(Number.isInteger(state.arrival_page)?{arrival_page:0,ambient_playing:false}:{})})};
+$('removeAnnouncement399').onclick=()=>{if(announcementModel399(state,'').active)change({announcement:''})};
 DL35.watch(s=>{if(busy)return false;if(!state||s.revision>=state.revision)apply(s);return true},ok=>{online=ok;paintAdminConnection384(ok);if((authorized||DL35.hasSession())&&!DL35.authActive()){if(ok)keepAdmin403()}else if(!ok)status('Connection unavailable.');else if(!authorized&&$('message').textContent==='Connecting…')status('Connected · sign in to control');controlState35()});
 
-async function registrationAdmin(open){if(!authorized||!online||!DL35.authActive()||busy||!state)return;busy=true;$('controls').disabled=true;try{const r=await DL35.registrationAdmin(open);$('inviteResult').textContent=r.open?'Invitation code: '+r.code:'Registration closed.';apply(await DL35.read());status(r.open?'Registration opened · share code privately':'Registration closed')}catch(e){status(e.message)}finally{busy=false;controlState35()}}
-$('openRegistration').onclick=()=>{if(!state.registration_open||confirm('Rotate the invitation code? Existing registered guests are unaffected.'))registrationAdmin(true)};$('closeRegistration').onclick=()=>registrationAdmin(false);
+function invitationCode406(value){return String(value??'').trim().replace(/[\s-]+/g,'').toUpperCase()}
+function validInvitation406(value){const code=invitationCode406(value);return /^[A-Z0-9]{8,32}$/.test(code)&&/[A-Z]/.test(code)&&/[0-9]/.test(code)}
+async function sessionAction406(action){
+ if(!authorized||!online||!DL35.authActive()||busy||!state)return;
+ if(typeof state.session_generation!=='number'){status('Session migration required.');return}
+ const code=invitationCode406($('invitationCode406').value);
+ if(action!=='close'&&!validInvitation406(code)){status('Choose a memorable code with 8–32 letters and numbers, e.g. SUNRISE2027.');$('invitationCode406').focus();return}
+ let confirmation=null;
+ if(action==='new'){
+  confirmation=prompt('Start an entirely new A1 session? This permanently clears the previous demo cohort, identities, reflections, ratings, connections and shared progress. Group count and FastPass configuration remain. Type START NEW SESSION to confirm.');
+  if(confirmation!=='START NEW SESSION')return;
+ }else if(action==='open'&&state.registration_open&&!confirm('Replace the invitation code? Already registered visitors can continue.'))return;
+ busy=true;controlState35();
+ try{
+  const r=await DL35.sessionControl(action,state.revision,action==='close'?null:code,confirmation);
+  dirty35.clear();apply(r.state);
+  $('inviteResult').textContent=r.open?'Invitation code: '+r.code:'Registration closed.';
+  $('hostInviteResult406').textContent=$('inviteResult').textContent;
+  $('invitationCode406').value='';
+  if(action==='new'){$('evalResults35').textContent='New cohort · no results yet.';sectionClock387=null;observeConfirmed387(r.state.stage)}
+  status(action==='new'?'New session started · registration open':r.open?'Registration opened · share code privately':'Registration closed');
+ }catch(e){status(e.message);try{apply(await DL35.read())}catch{}}
+ finally{busy=false;controlState35()}
+}
+$('openRegistration').onclick=()=>sessionAction406('open');$('closeRegistration').onclick=()=>sessionAction406('close');$('newSession406').onclick=()=>sessionAction406('new');
+
 
 function updateOpeningAdmin(s){$('openingSummary').textContent='Round '+(s.opening_round||0)+' · '+(s.opening_total||0)+' / '+(s.opening_goal||100)+' · '+(s.opening_contributors||0)+' contributors · '+(s.opened?'Revealed':s.opening_active?'Running':'Paused / waiting');$('openingStart').disabled=s.stage!==1;$('openingPause').disabled=s.stage!==1||!s.opening_active;$('openingResume').disabled=s.stage!==1||s.opening_active||s.opened||!s.opening_round;$('openingFinish').disabled=s.stage!==1||s.opened;$('open').disabled=s.stage!==1||(Object.hasOwn(s,'opening_recovery_at')?(!!s.opening_recovery_at||s.display_mode!=='auto'):s.opened);$('openingRecover400').disabled=s.stage!==1||!Object.hasOwn(s,'opening_recovery_at')||!!s.opening_recovery_at||s.display_mode!=='auto'}
 async function openingControl(action){if(!authorized||!online||!DL35.authActive()||busy||!state)return;let goal=Number($('openingGoal').value);if(action==='start'&&(!Number.isInteger(goal)||goal<1||goal>10000)){status('Choose a target between 1 and 10,000.');return}busy=true;$('controls').disabled=true;try{apply(await DL35.openingAdmin(action,state.opening_round||0,goal||100));status('Opening · '+action+' published')}catch(e){status(e.message);try{apply(await DL35.read())}catch{}}finally{busy=false;controlState35()}}
@@ -78,34 +102,36 @@ DL35.rushWatch(w=>{if(rushAdminBusy)return false;if(!rushAdminState||w.revision>
 $('rushToggle').onclick=async()=>{if(!authorized||!rushAdminState||rushAdminBusy||!rushAdminOnline)return;rushAdminBusy=true;showRushAdmin();try{rushAdminState=await DL35.rushEnable(!rushAdminState.enabled,rushAdminState.revision);status('D-Rush updated')}catch(e){status(e.message)}finally{rushAdminBusy=false;showRushAdmin()}};
 
 const evalNames35={street:'Deloitte Main Street',evp:'EVP Treasure Land',future:'Future Fantasy',forest:'Ethics Forest',piece:'Piece by Piece',tree:'Ethical Tree',signal:'D.Signal',knowledge:'Knowledge Clash',eq:'EQ Matrix',ai:'The AI Era',sunrise:'Project Sunrise',overall:'Overall experience',belonging:'Sense of belonging',readiness:'Readiness'};
-$('evalRefresh35').onclick=async()=>{if(!authorized)return;const button=$('evalRefresh35');button.disabled=true;try{const r=await DL35.evaluationAdmin();if(!authorized)return;const root=$('evalResults35');root.replaceChildren();for(const [heading,items,keys] of [['Activity feedback',r.activities||{},Object.keys(evalNames35).slice(0,11)],['Final evaluation',r.final||{},['overall','belonging','readiness']]]){let h=document.createElement('h3');h.textContent=heading;root.append(h);for(const id of keys){const v=items[id];let row=document.createElement('p');row.textContent=evalNames35[id]+' · '+(v?.count!=null?v.mean+' / 5 ('+v.count+' responses)':'Not enough responses');root.append(row)}}}catch(e){$('evalResults35').textContent='Unable to retrieve aggregate ratings.'}finally{button.disabled=false}};
+$('evalRefresh35').onclick=async()=>{if(DL35.staffRole()!=='super'||!authorized)return;const button=$('evalRefresh35');button.disabled=true;try{const r=await DL35.evaluationAdmin();if(!authorized)return;const root=$('evalResults35');root.replaceChildren();for(const [heading,items,keys] of [['Activity feedback',r.activities||{},Object.keys(evalNames35).slice(0,11)],['Final evaluation',r.final||{},['overall','belonging','readiness']]]){let h=document.createElement('h3');h.textContent=heading;root.append(h);for(const id of keys){const v=items[id];let row=document.createElement('p');row.textContent=evalNames35[id]+' · '+(v?.count!=null?v.mean+' / 5 ('+v.count+' responses)':'Not enough responses');root.append(row)}}}catch(e){$('evalResults35').textContent='Unable to retrieve aggregate ratings.'}finally{button.disabled=false}};
 
 // V3.8.2 — local workspace switching: never writes shared programme state.
+function roleWorkspaces405(role){return role==='super'?['setup','insights','live']:role==='host'?['live']:[]}
 function initWorkspaceTabs382(doc){
  const tabs=Array.from(doc.querySelectorAll('.admin-tabs382 [role="tab"]'));
- function activate(index,focus=false){
-  const target=(index+tabs.length)%tabs.length;
-  tabs.forEach((tab,i)=>{
-   const active=i===target;
-   tab.setAttribute('aria-selected',String(active));
-   tab.tabIndex=active?0:-1;
-   doc.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
-  });
-  if(focus)tabs[target].focus();
+ const key=tab=>tab.id.replace('tab-','').replace('382','');
+ let available=[],selected=null;
+ function activate(name,focus=false){
+  if(!available.includes(name))return;
+  selected=name;
+  tabs.forEach(tab=>{const active=key(tab)===name;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;doc.getElementById(tab.getAttribute('aria-controls')).hidden=!active});
+  if(focus)tabs.find(tab=>key(tab)===name)?.focus();
  }
- tabs.forEach((tab,i)=>{
-  tab.addEventListener('click',()=>activate(i));
-  tab.addEventListener('keydown',e=>{
-   const key=e.key;
-   if(!['ArrowLeft','ArrowRight','Home','End'].includes(key))return;
-   e.preventDefault();
-   activate(key==='Home'?0:key==='End'?tabs.length-1:key==='ArrowLeft'?i-1:i+1,true);
-  });
+ tabs.forEach(tab=>{
+  tab.addEventListener('click',()=>activate(key(tab)));
+  tab.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)||!available.length)return;e.preventDefault();const i=available.indexOf(key(tab)),n=available.length;activate(available[e.key==='Home'?0:e.key==='End'?n-1:e.key==='ArrowLeft'?(i+n-1)%n:(i+1)%n],true)});
  });
- if(tabs.length)activate(0);
+ return function(role){
+  available=roleWorkspaces405(role);
+  for(const tab of tabs){tab.hidden=!available.includes(key(tab));if(!available.includes(key(tab))){tab.setAttribute('aria-selected','false');tab.tabIndex=-1;doc.getElementById(tab.getAttribute('aria-controls')).hidden=true}}
+  doc.querySelector('.admin-tabs382').hidden=!available.length;
+  if(!available.length){selected=null;return}
+  const requested=new URLSearchParams(location.search).get('role')==='host'?'live':'setup';
+  if(!available.includes(selected))activate(available.includes(requested)?requested:available[0]);
+ };
 }
-initWorkspaceTabs382(document);
-
+const syncWorkspace405=initWorkspaceTabs382(document);
+syncWorkspace405(null);
+function syncRole405(){const role=authorized?DL35.staffRole():null;syncWorkspace405(role);$('staffRole405').textContent=role==='super'?'Admin · Host access':role==='host'?'Host':'Staff access';}
 // V3.8.4: shared cues, mobile remote mirrors the same privileged actions.
 function musicName384(s){return s.stage===0&&s.arrival_page===2?'Meet & Move':({2:'Meet & Move',4:'Bright Steps',8:'Sunny Terrace',20:'Golden Hour'}[s.stage]||null)}
 // Remote state is confirmed by the server. No new write path.
@@ -167,8 +193,8 @@ function paintRotation403(s){
  const slots=s?.rotation_slots?.length===6?s.rotation_slots:previewSlots403;
  $('rotationSlots403').textContent=slots.length===6?slots.map((v,i)=>'R'+(i+1)+' '+v.start+'–'+v.end).join(' · '):'Configured timetable unavailable';
  if(!rotationEdited403&&s?.rotation_date){date403.value=s.rotation_date;zone403.value=s.rotation_zone||zone403.value}
- $('rotationArm403').disabled=!supported||armed||s.stage>19||previewSlots403.length!==6;
- $('rotationPause403').disabled=!armed;
+ $('rotationArm403').disabled=DL35.staffRole()!=='super'||!supported||armed||s.stage>19||previewSlots403.length!==6;
+ $('rotationPause403').disabled=!armed;$('hostPause405').disabled=!armed;$('hostRotationState405').textContent=label;$('rotationResume405').hidden=s?.rotation_status!=='paused';$('rotationResume405').disabled=s?.rotation_status!=='paused'||slots.length!==6||s.stage>19;$('hostResume405').disabled=$('rotationResume405').disabled;
  $('prev').disabled=owns||s.stage===0&&!(s.arrival_page>0);$('next').disabled=owns||s.stage===24;$('jump').disabled=owns;
  for(const id of ['timerStart','timerPause','timerClear','minutes','remoteMinutes396'])$(id).disabled=timer;
 }
@@ -176,15 +202,16 @@ async function controlRotation403(action){
  if(!authorized||!online||busy||!DL35.authActive()||!state)return;
  const date=date403.value,zone=zone403.value.trim();
  if(action==='arm'){
+  if(DL35.staffRole()!=='super')return;
   if(!date||!zone){status('Confirm the Day 1 date and venue time zone.');return}
   if(!confirm('Arm the FastPass timetable for '+date+' in '+zone+'? The clock uses these absolute venue times.'))return
  }
  busy=true;controlState35();
- try{const s=await DL35.rotationControl(action,state.revision,action==='arm'?date:null,action==='arm'?zone:null);rotationEdited403=false;apply(s);status(action==='arm'?'Automatic station rotation armed':'Automatic rotation paused')}
+ try{const s=await DL35.rotationControl(action,state.revision,action==='arm'?date:null,action==='arm'?zone:null);rotationEdited403=false;apply(s);status(action==='pause'?'Automatic rotation paused':'Automatic station rotation armed')}
  catch(e){status(e.message);try{apply(await DL35.read())}catch{}}
  finally{busy=false;controlState35()}
 }
-$('rotationArm403').onclick=()=>controlRotation403('arm');$('rotationPause403').onclick=()=>controlRotation403('pause');
+$('rotationArm403').onclick=()=>controlRotation403('arm');$('rotationPause403').onclick=()=>controlRotation403('pause');$('rotationResume405').onclick=()=>controlRotation403('resume');$('hostPause405').onclick=()=>controlRotation403('pause');$('hostResume405').onclick=()=>controlRotation403('resume');
 DL35.rotationTimetable().then(slots=>{previewSlots403=slots;if(state){paintRotation403(state);paintRemote384(state)}}).catch(()=>{});
 // Session-scoped credentials: restore on reload, renew ahead of access expiry.
 keepAdmin403(true);setInterval(()=>{if(DL35.hasSession()&&online)keepAdmin403()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DL35.hasSession())keepAdmin403()});
