@@ -96,7 +96,7 @@ function socialModel(id){
  const roofed=(x,y,w,d,h,night=false)=>box(x,y,w,d,h,{front:night?'#b6a58b':'#ddd4b7',side:'#73928a',top:night?'#b99069':'#e5c395',windows:night?'#f0c77b':'url(#pane)'});
  let o=plaza(38,14);
  if(id==='gameTime'){
-  o+=roofed(-31,3,25,15,15)+poly([[-34,-12],[-4,-12],[5,-18],[-25,-18]],'#bc9368')+
+  o+=box(-31,3,25,15,10,{front:'#adbf9a',side:'#648878',windows:false})+poly([[-34,-7],[-19,-25],[-4,-7],[5,-13],[-10,-31],[-25,-13]],'#789582',{stroke:'#e4dbbd','stroke-width':'.7'})+poly([[-34,-7],[-19,-25],[-4,-7]],'#c8c29b',{stroke:'#f3e6c8','stroke-width':'.65'})+path('M-27 3V-4Q-19 -13 -11 -4V3Z','#537a72',{stroke:'#e9e0c1','stroke-width':'.6'})+
   line('M-29 -3H-8','#f5e6c6',2)+table(-23,17)+table(-7,20)+
   poly([[7,13],[29,13],[37,8],[15,8]],'#386e71',{stroke:'#d9e6d8','stroke-width':'.65'})+
   line('M8 14v5M29 14v5M37 9v5M19 13l8-5m-8 5v-3l8-5v3','#f3e6c4',.75)+ellipse(24,9.5,.85,.85,'#fff0c4')+people(5,15)+people(37,12)+tree(-37,10,.7)+tree(36,-1,.65);
@@ -107,7 +107,7 @@ function socialModel(id){
   for(let i=0;i<6;i++){o+=ellipse(-17+i*7,13,2,1.1,'#f7eed7')+ellipse(-17+i*7,13,1,.6,i%2?'#b98762':'#79935e')+people(-18+i*7,20)}
   o+=people(-10,6)+people(4,6)+people(18,6)+tree(-35,13,.8)+tree(34,10,.65)+garden(28,21,13,6);
  }else{
-  o+=roofed(-27,2,43,18,20,true)+poly([[-31,-18],[16,-18],[29,-25],[-18,-25]],'#d0ad83',{stroke:'#f4dbad','stroke-width':'.7'});
+  o+=box(-27,2,43,18,15,{front:'#c2b194',side:'#78958b',windows:false})+poly([[-30,-13],[-6,-32],[19,-13],[31,-20],[7,-39],[-18,-20]],'#9b745a',{stroke:'#f0d7a7','stroke-width':'.65'})+poly([[-30,-13],[-6,-32],[19,-13]],'#c5a17a',{stroke:'#f0d7a7','stroke-width':'.65'})+Array.from({length:3},(_,i)=>path('M'+(-22+i*13)+' 1v-8q5 -7 10 0v8Z','#e4bb78',{stroke:'#e9d5ac','stroke-width':'.55'})).join('');
   o+=line('M-33 2Q0 -12 35 5M-33 12Q0 0 35 15','#b89e75',.65);
   for(let i=0;i<9;i++){let x=-31+i*8,y=2-7*Math.sin(i*Math.PI/8);o+=ellipse(x,y,1.5,1.5,'#f8d58d',{opacity:'.6'})+ellipse(x,y,.65,.65,'#fff3c7')}
   o+=table(-22,17,true)+table(0,23,true)+table(24,16,true)+tree(-36,9,.7)+tree(36,7,.7);

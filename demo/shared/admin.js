@@ -131,7 +131,7 @@ function initWorkspaceTabs382(doc){
 }
 const syncWorkspace405=initWorkspaceTabs382(document);
 syncWorkspace405(null);
-function syncRole405(){const role=authorized?DL35.staffRole():null;syncWorkspace405(role);$('staffRole405').textContent=role==='super'?'Admin · Host access':role==='host'?'Host':'Staff access';}
+function syncRole405(){const role=authorized?DL35.staffRole():null;syncWorkspace405(role);$('staffRole405').textContent=role==='super'?'Admin · Host access':role==='host'?'Host':'Staff access';document.title='DeloitteLand V1.1.0 · '+(role==='host'||new URLSearchParams(location.search).get('role')==='host'?'Host':'Admin');}
 // V3.8.4: shared cues, mobile remote mirrors the same privileged actions.
 function musicName384(s){return s.stage===0&&s.arrival_page===2?'Meet & Move':({2:'Meet & Move',4:'Bright Steps',8:'Sunny Terrace',20:'Golden Hour'}[s.stage]||null)}
 // Remote state is confirmed by the server. No new write path.

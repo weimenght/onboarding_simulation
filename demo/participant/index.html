@@ -428,7 +428,7 @@ home=()=>{
  const review=S.released.some(id=>has('lit',id))||policy.finale;
  const support=homeSupport384(policy,st,review);
  let html=priorHome38().replace(/<button class="rushchip"[^>]*>[\s\S]*?<\/button>/,'');
- html=html.replace('</section>','</section>'+support.main);
+ const target=st.move!==undefined?route()[st.move]:st.r!==undefined?route()[st.r]:null,venue=target&&venue110(target);const venueCard=venue?'<div class="panel"><small>'+esc(tx(st.move!==undefined?'Next venue':'Station venue',st.move!==undefined?'下一站场地':'学习站场地',st.move!==undefined?'下一站場地':'學習站場地'))+'</small><p><strong>'+esc(venue)+'</strong></p></div>':'';html=html.replace('</section>','</section>'+venueCard+support.main);
  return html.replace(/<\/div>$/,support.links+'</div>');
 };
 

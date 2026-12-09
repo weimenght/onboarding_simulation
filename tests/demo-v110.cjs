@@ -13,3 +13,10 @@ assert(a.indexOf('id="fastpass110"')>a.indexOf('id="view-setup382"'));assert(a.i
 const {generate}=require('../tools/build-deloitte-land.cjs');for(const kind of ['wall','phone'])assert.equal(read('demo/shared/campus-radiant-'+kind+'.svg').trim(),generate(kind));
 const parts=generate('wall',true);assert(parts.models.find(x=>x.id==='entry').art.includes('#435f55'));assert.equal(new Set(parts.models.map(x=>x.art)).size,16);assert(d.includes('data-movement-route'));assert(d.includes('station-slide110'));assert(d.includes('data-station='));
 console.log('PASS: V1.1.0 tags, JS syntax, time/venue validation, controls, shared atlas, rotation visual contracts');
+
+const artFn=new Function('stations','atlasModel391','CONSTRUCTION_ART387','esc',d.slice(d.indexOf('function rotationArt391('),d.indexOf('function dayProgress391('))+';return rotationArt391')(['piece','tree','signal','knowledge','eq','ai'],id=>parts.models.find(x=>x.id===id),parts,s=>s);
+for(let round=0;round<6;round++){const svg=artFn(false,round);assert.equal((svg.match(/data-station=/g)||[]).length,6);assert(svg.includes('data-round="'+(round+1)+'"'));assert(!svg.includes('data-movement-route'))}
+for(let round=1;round<6;round++){const svg=artFn(true,round);assert(svg.includes('data-movement-route'));assert(svg.includes('ROUND '+round+' → '+(round+1)))}
+const remote=new Function('musicName384','rotationOwnsTimer403',j.slice(j.indexOf('function remoteModel396('),j.indexOf('function paintRemoteTimer396('))+';return remoteModel396')(()=>null,s=>s.rotation_status==='armed'&&s.stage>=9&&s.stage<=19);
+assert.equal(remote({stage:1,opened:false,opening_active:false,opening_round:0}).action,'openingStart');assert.equal(remote({stage:1,opened:false,opening_active:true}).action,'openingPause');assert.equal(remote({stage:24}).action,'closeCurtain388');assert(remote({stage:9,rotation_status:'armed',released_through:8}).actionHidden);assert(remote({stage:4,released_through:3}).actionHidden);
+console.log('PASS: six round artworks, five movement artworks, context-sensitive Host actions');

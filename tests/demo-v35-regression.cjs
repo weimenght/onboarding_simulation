@@ -5,8 +5,8 @@ const paths=['demo/participant/index.html','demo/display/index.html','demo/admin
 const srcs=paths.map(read);
 for(let i=0;i<paths.length;i++){const scripts=paths[i].endsWith('.html')?[...srcs[i].matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim()):[srcs[i]];for(const script of scripts)new Function(script)}
 const [p,d,a,c,j]=srcs;assert(p.includes('peerMap37()'));assert(c.includes('demo37_encounter'));assert(a.includes('admin-tabs382'));for(const html of [p,d,a,read('demo/index.html')])assert(html.includes('radiant.css?v=383a3'));
-for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v383-a3"/);assert.match(s,/connection\.js\?v=383a3/)}
-assert(!d.includes('window.opener.postMessage'));const landing=read('demo/index.html');for(const route of ['admin/','display/','participant/'])assert(landing.includes('href="'+route+'"'));assert(d.includes('viewBox="0 0 840 473"'));assert(!d.includes('id="stageAdmin"'));assert(p.includes('discardMismatchedCache35'));assert(j.includes('if(busy)return false'));assert(j.includes('if(!dirty35.has(id))'));
+for(const s of [p,d,a]){assert.match(s,/dl35-release" content="v1\.1\.0"/);assert.match(s,/connection\.js\?v=1\.1\.0/)}
+assert(!d.includes('window.opener.postMessage'));const landing=read('demo/index.html');for(const route of ['admin/?role=admin','admin/?role=host','display/','participant/'])assert(landing.includes('href="'+route+'"'));assert(d.includes('viewBox="0 0 840 473"'));assert(!d.includes('id="stageAdmin"'));assert(p.includes('discardMismatchedCache35'));assert(j.includes('if(busy)return false'));assert(j.includes('if(!dirty35.has(id))'));
 function fake(){return {style:{},dataset:{},classList:{values:new Set(),calls:[],toggle(k,v){this.calls.push([k,v]);if(v)this.values.add(k);else this.values.delete(k)}},innerHTML:'',textContent:'',onclick:null}}
 const els=new Map();const document={documentElement:fake(),getElementById(id){if(!els.has(id))els.set(id,fake());return els.get(id)},createElement:fake,body:{append(){}},querySelectorAll(){return []}};
 const script=[...d.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.trim());
@@ -22,7 +22,7 @@ assert(!p.includes('id="nav"'));assert(!p.includes("$('nav')"));assert(p.include
 // V3.8.1 reproducible standalone illustrations and semantic alignment.
 const {generate,zones}=require('../tools/build-deloitte-land.cjs');
 for(const kind of ['phone','wall']){const art=read('demo/shared/campus-radiant-'+kind+'.svg').trim();assert.equal(art,generate(kind));assert.equal(Object.keys(zones(kind)).length,13);for(const id of Object.keys(zones(kind)))assert(art.includes('data-landmark="'+id+'"'));assert(!art.includes('id="grid"'));}
-assert(p.includes(encodeURIComponent(generate('phone'))));assert(p.includes('mask="url(#'));assert(d.includes('mask="url(#'));
+assert(p.includes('campus-radiant-phone.svg?v=1.1.0'));assert(p.includes('mask="url(#'));assert(d.includes('mask="url(#'));
 
 for(const kind of ['phone','wall']){const svg=generate(kind),ids=[...svg.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);for(const [,id] of svg.matchAll(/url\(#([^)]+)\)/g))assert(ids.includes(id));assert(!/NaN|Infinity/.test(svg));assert(svg.includes('id="canopy"')&&svg.includes('id="water"')&&svg.includes('id="glow"'));}
 
@@ -140,7 +140,7 @@ const sql388=read('db/demo-v38-finale.sql');assert(sql388.includes("public.dl_my
 console.log('PASS: distinct break/lunch/dinner art, persistent closing cue, timeline catch-up, blackout, authorization migration source guards');
 
 const socialNames389=['gameTime','lunch','dinner'];for(const kind of ['phone','wall']){const parts=generate(kind,true);for(const key of socialNames389){assert(parts.socialSites[key]);assert(parts.models.some(m=>m.id===key));assert(generate(kind).includes('data-landmark="'+key+'"'));}}
-for(const key of socialNames389){const scene=renderer.socialScene388(key);assert(scene.includes('campus-radiant-wall.svg?v=383a3'));assert(scene.includes('data-social-scene="'+key+'"'));}
+for(const key of socialNames389){const scene=renderer.socialScene388(key);assert(scene.includes('campus-radiant-wall.svg?v=1.1.0'));assert(scene.includes('data-social-scene="'+key+'"'));}
 const score389=renderer.finaleScore389();assert(score389.some(e=>e.instrument==='strings'&&e.note===51&&e.start===3.9));assert(score389.some(e=>e.instrument==='horn'));assert(score389.some(e=>e.instrument==='piano'));assert(score389.every(e=>e.start>=0&&e.duration>0&&e.start+e.duration<14.5));
 const cueAction389=renderer.audioCueAction389;assert.equal(cueAction389('a',100,true,null,true),'start');assert.equal(cueAction389('a',100,true,'a',true),'none');assert.equal(cueAction389('a',100,false,null,true),'none');assert.equal(cueAction389('a',6000,true,null,true),'none');assert.equal(cueAction389('a',100,true,null,false),'stop');
 assert(d.includes('id="finaleSound389"')&&d.includes('syncFinaleSound389(s)'));console.log('PASS: shared social atlas models and crops, original closing score and sound cue lifecycle');
