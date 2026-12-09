@@ -54,3 +54,7 @@ After the presentation migration, room music starts on entering a music-enabled 
 ### Automatic six-station timetable
 
 After migration, verify the six FastPass times, arm the schedule with the correct Day 1 date and venue zone, and advance to Lunch normally. No host interaction is needed for rounds or movement; the shared timer appears on the Big Screen in this block. Check actual cron runs and connected Participant/Big Screen timing during isolated rehearsal; nominal ten-second server tick plus device polling delay. Outside stations use host timer controls only. Pause automation for manual navigation or a delay; re-arm explicitly to catch up to the original timetable. At the end of Round 6 proceed to Dinner manually. Do not arm a real event as a test.
+
+### A1 staff workspaces
+
+Admin prepares event settings, invitation and group count, verifies the FastPass date/zone, arms automation and reviews aggregate evaluation. Host signs in using an existing staff account and opens the Host launcher link; only live controls appear. Host may pause and resume the prepared timetable without altering its date/zone/slots; Admin retains Host access for contingency. Apply db/demo-v45-roles.sql after v43 and verify both roles with isolated accounts before release. Do not give Host a super-admin credential. Existing roles elsewhere in Project Sunrise are unchanged.

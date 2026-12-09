@@ -9,7 +9,7 @@ const src=fs.readFileSync(path.join(__dirname,'..','demo/shared/connection.js'),
  let a=make();assert(await a.login('host','not-saved'));assert(a.authActive());assert(!JSON.stringify([...storage]).includes('not-saved'));
  let b=make();assert(!b.authActive());assert(await b.restoreSession());assert.equal(loginCalls,1);
  let saved=JSON.parse(storage.get('dl35-admin-session-v1'));saved.expires=0;storage.set('dl35-admin-session-v1',JSON.stringify(saved));
- let c=make();assert(await c.restoreSession());assert.equal(refreshes,1);assert(c.authActive());role='host';let d=make();await assert.rejects(()=>d.restoreSession());assert(!d.authActive());assert.equal(storage.size,0);
+ let c=make();assert(await c.restoreSession());assert.equal(refreshes,1);assert(c.authActive());role='host';let host=make();assert(await host.restoreSession());assert.equal(host.staffRole(),'host');role='participant';let d=make();await assert.rejects(()=>d.restoreSession());assert(!d.authActive());assert.equal(storage.size,0);
  role='super';await d.login('host','not-saved');d.logout();assert.equal(storage.size,0);assert(!d.authActive());assert.equal(await make().restoreSession(),false);
  console.log('PASS: tab session restoration, refresh, role rejection, logout and no password storage');
 })().catch(e=>{console.error(e);process.exitCode=1});

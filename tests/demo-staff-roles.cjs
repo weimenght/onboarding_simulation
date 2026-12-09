@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+const j=read('demo/shared/admin.js'),c=read('demo/shared/connection.js'),a=read('demo/admin/index.html'),sql=read('db/demo-v45-roles.sql'),launch=read('demo/index.html');
+new Function(j);new Function(c);
+const role=new Function(j.slice(j.indexOf('function roleWorkspaces405('),j.indexOf('function initWorkspaceTabs382('))+';return roleWorkspaces405')();
+assert.deepEqual(role('super'),['setup','insights','live']);assert.deepEqual(role('host'),['live']);assert.deepEqual(role(null),[]);assert.deepEqual(role('participant'),[]);
+assert(a.indexOf('id="rotation403"')>a.indexOf('id="view-setup382"'));assert(a.indexOf('id="hostRotation405"')<a.indexOf('id="view-setup382"'));
+assert(launch.includes('admin/?role=admin')&&launch.includes('admin/?role=host'));
+assert(sql.includes('a00_demo35_host_cue_guard405')&&sql.includes('new.released_through<old.released_through')&&sql.includes('Admin-only setting'));
+assert(sql.includes("p_action is distinct from 'pause' and p_action is distinct from 'resume'"));assert(sql.includes("if p_action='resume' then"));assert(!sql.includes('create or replace function demo35_private.registration_admin'));assert(!sql.includes('create or replace function demo35_private.evaluation_admin'));
+assert(sql.includes("coalesce(public.dl_my_role(),'') not in ('super','host')"));assert(sql.includes('alter policy demo35_rush_admin'));
+console.log('PASS: role workspace policy, separate launcher links, host live guard and setup-only RPC contracts');
