@@ -77,7 +77,7 @@ async function sessionAction406(action){
  try{
   const r=await DL35.sessionControl(action,state.revision,null,confirmation);
   dirty35.clear();apply(r.state);
-  $('hostInviteResult406').textContent=r.open?'Prepared invitation active.':'Registration closed.';
+  $('hostInviteResult406').textContent=r.open?'Prepared invitation active · QR ready on Create your identity.':'Registration closed.';
   if(action==='new'){$('evalResults35').textContent='New cohort · no results yet.';sectionClock387=null;observeConfirmed387(r.state.stage)}
   status(action==='new'?'New session started · registration open':r.open?'Registration opened · share code privately':'Registration closed');
  }catch(e){status(e.message);try{apply(await DL35.read())}catch{}}

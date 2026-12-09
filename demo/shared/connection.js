@@ -25,6 +25,7 @@ window.DL35=(()=>{
  function watch(onState,onStatus,interval=()=>3000+Math.random()*2000){return poll(read,onState,onStatus,interval,15000)}
  function authActive(){return verified&&!!access&&Date.now()<expires}
  const stages=['Arrival','Opening','Meet your team','Deloitte Main Street','Break · Game time','EVP Treasure Land','Future Fantasy','Ethics Forest','Lunch','Round 1','Rotation 1','Round 2','Rotation 2','Round 3','Rotation 3','Round 4','Rotation 4','Round 5','Rotation 5','Round 6','Dinner','End of Day 1','Day 2 welcome','Project Sunrise','Conclusion'];
+ async function joinLink412(){return request('/rest/v1/rpc/demo50_join_link',{method:'POST',body:{}})}
  async function guest(action,token,payload={}){return request('/rest/v1/rpc/demo35_guest',{method:'POST',body:{p_action:action,p_token:token,p_payload:payload}})}
  async function staffPreparation408(){return request('/rest/v1/rpc/demo48_staff_preparation',{method:'POST',body:{},auth:true})}
  async function savePreparation408(revision,code,rush,draft){return request('/rest/v1/rpc/demo48_save_preparation',{method:'POST',body:{p_revision:revision,p_goal:null,p_code:code,p_rush:rush,p_draft:draft},auth:true})}
@@ -45,5 +46,5 @@ window.DL35=(()=>{
  async function saveFastPass110(slots,venues,version){return request('/rest/v1/rpc/demo47_fastpass_save',{method:'POST',body:{p_slots:slots,p_venues:venues,p_updated_at:version},auth:true})}
  async function rotationTimetable(){const a=await request('/rest/v1/fastpass_config?id=eq.1&select=time_slots');return Array.isArray(a[0]?.time_slots)?a[0].time_slots:[]}
  async function rotationControl(action,revision,date=null,zone=null){return request('/rest/v1/rpc/demo43_rotation_control',{method:'POST',body:{p_action:action,p_revision:revision,p_date:date,p_zone:zone},auth:true})}
- return {staffPreparation408,savePreparation408,fastPassConfig110,saveFastPass110,staffRole:()=>authActive()?staffRole:null,rotationTimetable,rotationControl,restoreSession,ensureSession,hasSession,recoverOpening,closeCurtain,read,login,logout,authActive,patch,watch,stages,guest,sessionControl,openingAdmin,openingTap,rush,rushRead,rushEnable,rushWatch,personal,evaluationAdmin,encounter};
+ return {joinLink412,staffPreparation408,savePreparation408,fastPassConfig110,saveFastPass110,staffRole:()=>authActive()?staffRole:null,rotationTimetable,rotationControl,restoreSession,ensureSession,hasSession,recoverOpening,closeCurtain,read,login,logout,authActive,patch,watch,stages,guest,sessionControl,openingAdmin,openingTap,rush,rushRead,rushEnable,rushWatch,personal,evaluationAdmin,encounter};
 })();
