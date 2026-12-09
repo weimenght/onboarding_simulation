@@ -456,21 +456,21 @@ initIdentity35();setInterval(()=>{if(!document.hidden&&identity35&&!checkingIden
 <div class="about-body413" lang="en">
 <section><h3>Participating</h3><p>Join using the same invitation. Use fictional nicknames, group names and reflections only; do not share staff credentials.</p></section>
 <section><h3>What is connected</h3><p>Programme, identities, groups, D-Rush discoveries and quiz aggregates, private learning moments, campus details, optional ratings and confirmed peer encounters are connected. Other Community interactions and letters are local simulations; messages are not delivered to other devices and six-month delivery is not supported.</p></section>
-<section><h3>Privacy and session records</h3><p>Reflections are accessible through your browser identity. Staff insights show aggregate ratings only when at least five responses are available. Starting a new session permanently clears the previous cohort; group count and FastPass configuration are retained.</p></section>
+<section><h3>Privacy and session records</h3><p>Reflections are accessible through your browser identity. Staff insights show aggregate ratings only when at least five responses are available. Starting a new session permanently clears the previous cohort; save required aggregate results first. Group count and FastPass configuration are retained.</p></section>
 <section><h3>Rehearsal</h3><p>Keep Host and Big Screen open in separate tabs or devices. Big Screen is output-only; select Full screen once on the projection computer to enable audio. Host operates the programme.</p></section>
 </div>
 <div class="about-body413" lang="zh-Hans" hidden>
 <section><h3>参与方式</h3><p>请使用相同的邀请码加入，并使用虚构昵称、组名和反思内容，勿分享工作人员登录凭据。</p></section>
 <section><h3>已连接的功能</h3><p>流程、身份、小组、D-Rush 探索及测验汇总、私人学习记录、校园详情、可选评分及已确认的伙伴相遇已连接。其他社区互动及信件仅保存在本机，不会发送到其他设备，也不支持六个月后实际送达。</p></section>
-<section><h3>隐私与场次记录</h3><p>反思通过参与者浏览器身份读取；工作人员仅查看至少五人回应的汇总评分。开始新场次会永久清除上一场次的记录，小组数量及 FastPass 设置将保留。</p></section>
+<section><h3>隐私与场次记录</h3><p>反思通过参与者浏览器身份读取；工作人员仅查看至少五人回应的汇总评分。开始新场次会永久清除上一场次的记录，请先保存所需的汇总结果。小组数量及 FastPass 设置将保留。</p></section>
 <section><h3>演练</h3><p>请在独立标签页或设备打开主持人及大屏幕页面。大屏幕仅用于展示，首次选择全屏以启用声音；由主持人操作流程。</p></section>
 </div>
 <div class="about-body413" lang="zh-HK" hidden>
 <section><h3>參與方式</h3><p>請使用相同的邀請碼加入，並使用虛構暱稱、組名及反思內容，勿分享工作人員登入憑據。</p></section>
 <section><h3>已連線的功能</h3><p>流程、身份、小組、D-Rush 探索及測驗匯總、私人學習記錄、校園詳情、可選評分及已確認的伙伴相遇已連線。其他社區互動及信件只儲存在本機，不會傳送至其他裝置，亦不支援六個月後實際送達。</p></section>
-<section><h3>私隱與場次記錄</h3><p>反思透過參與者瀏覽器身份讀取；工作人員只查看至少五人回應的匯總評分。開始新場次會永久清除上一場次的記錄，小組數量及 FastPass 設定將保留。</p></section>
+<section><h3>私隱與場次記錄</h3><p>反思透過參與者瀏覽器身份讀取；工作人員只查看至少五人回應的匯總評分。開始新場次會永久清除上一場次的記錄，請先保存所需的匯總結果。小組數量及 FastPass 設定將保留。</p></section>
 <section><h3>演練</h3><p>請在獨立分頁或裝置開啟主持人及大屏幕頁面。大屏幕只用於展示，首次選擇全屏以啟用聲音；由主持人操作流程。</p></section>
 </div></dialog>
 <script>
-(()=>{const d=document.getElementById('aboutDemo413');let trigger=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-about-demo]');if(!b||d.open)return;trigger=b;const lang=document.documentElement.lang;const i=lang==='zh-Hans'?1:lang==='zh-HK'?2:0;d.lang=['en','zh-Hans','zh-HK'][i];d.querySelector('#aboutTitle413').textContent=['About this demonstration','关于本次演示','關於本次演示'][i];d.querySelector('button').setAttribute('aria-label',['Close','关闭','關閉'][i]);d.querySelectorAll('.about-body413').forEach(x=>x.hidden=x.lang!==d.lang);d.showModal();d.scrollTop=0;});d.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus();trigger=null;});})();
+(()=>{const d=document.getElementById('aboutDemo413');let trigger=null;document.addEventListener('click',e=>{const b=e.target.closest('[data-about-demo]');if(!b||d.open)return;trigger=b;const lang=document.documentElement.lang;const i=lang==='zh-Hans'?1:lang==='zh-HK'?2:0;d.lang=['en','zh-Hans','zh-HK'][i];d.querySelector('#aboutTitle413').textContent=['About this demonstration','关于本次演示','關於本次演示'][i];d.querySelector('button').setAttribute('aria-label',['Close','关闭','關閉'][i]);d.querySelectorAll('.about-body413').forEach(x=>x.hidden=x.lang!==d.lang);d.showModal();d.scrollTop=0;});d.addEventListener('close',()=>{(trigger?.isConnected?trigger:document.querySelector('[data-about-demo]'))?.focus();trigger=null;});})();
 </script></body></html>
