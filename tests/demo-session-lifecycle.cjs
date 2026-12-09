@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+const j=read('demo/shared/admin.js'),c=read('demo/shared/connection.js'),p=read('demo/participant/index.html'),a=read('demo/admin/index.html'),sql=read('db/demo-v46-session.sql');
+new Function(j);new Function(c);for(const m of p.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))if(m[1].trim())new Function(m[1]);
+const helpers=j.slice(j.indexOf('function invitationCode406('),j.indexOf('async function sessionAction406('));
+const h=new Function(helpers+';return {code:invitationCode406,valid:validInvitation406}')();
+assert.equal(h.code(' Sunrise-2027 '),'SUNRISE2027');assert(h.valid('Sunrise 2027'));assert(!h.valid('WELCOME'));assert(!h.valid('12345678'));assert(!h.valid('sun!rise2027'));
+assert(a.indexOf('id="newSession406"')<a.indexOf('id="view-setup382"'));assert(!a.includes('Reset shared presentation'));assert(j.includes("confirmation!=='START NEW SESSION'"));
+assert(sql.includes("p_confirmation is distinct from 'START NEW SESSION'"));assert(sql.includes("coalesce(public.dl_my_role(),'') not in ('super','host')"));assert(sql.includes('session_generation=session_generation+1'));
+for(const t of ['encounter_codes','encounters','final_evaluation','activity_evaluation','learning_moments','rush_answers','rush_contributions','opening_taps','teams','members'])assert(sql.includes('delete from demo35_private.'+t+' where session_id=s.id'));
+assert.equal((sql.match(/pg_advisory_xact_lock_shared\(460035::bigint\)/g)||[]).length,5);
+assert(sql.includes('sha256(convert_to(normalized'));assert(sql.includes('perform demo35_private.rotation_job403(false)'));assert(sql.includes("rotation_status='idle'"));assert(p.includes('session_generation:cohort406'));assert(p.includes('switchCohort406(s.session_generation)'));assert(p.includes("localStorage.removeItem(tokenKey35)"));
+console.log('PASS: meaningful invitation validation, explicit reset confirmation, private cohort reset scope, guest serialization and session isolation contracts');

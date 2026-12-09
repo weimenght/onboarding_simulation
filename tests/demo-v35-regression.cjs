@@ -42,7 +42,7 @@ const adminIds=[...a.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new 
 for(const [,id] of j.matchAll(/\$\('([^']+)'\)/g))assert(adminIds.includes(id),'Missing admin control '+id);
 for(const id of tabIds){assert(a.includes('aria-controls="view-'+id+'382"'));assert(a.includes('aria-labelledby="tab-'+id+'382"'))}
 assert.match(a,/<section[^>]+id="view-setup382"[^>]+hidden>/);assert.match(a,/<section[^>]+id="view-insights382"[^>]+hidden>/);
-assert(a.indexOf('id="view-live382"')<a.indexOf('id="programme37"'));assert(a.indexOf('id="view-setup382"')<a.indexOf('id="register37"'));assert(a.indexOf('id="reset"')<a.indexOf('id="view-insights382"'));assert(a.indexOf('id="view-insights382"')<a.indexOf('id="evaluation37"'));
+assert(a.indexOf('id="view-live382"')<a.indexOf('id="programme37"'));assert(a.indexOf('id="view-setup382"')<a.indexOf('id="register37"'));assert(a.indexOf('id="newSession406"')<a.indexOf('id="view-setup382"'));assert(a.indexOf('id="view-insights382"')<a.indexOf('id="evaluation37"'));
 console.log('PASS: independent admin tabs, keyboard navigation, unique control IDs and participant navigation removal');
 
 // Projection editorial master: every conventional stage has exactly five named regions.
