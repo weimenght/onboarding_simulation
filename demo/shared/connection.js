@@ -27,9 +27,9 @@ window.DL35=(()=>{
  const stages=['Arrival','Opening','Meet your team','Deloitte Main Street','Break · Game time','EVP Treasure Land','Future Fantasy','Ethics Forest','Lunch','Round 1','Rotation 1','Round 2','Rotation 2','Round 3','Rotation 3','Round 4','Rotation 4','Round 5','Rotation 5','Round 6','Dinner','End of Day 1','Day 2 welcome','Project Sunrise','Conclusion'];
  async function guest(action,token,payload={}){return request('/rest/v1/rpc/demo35_guest',{method:'POST',body:{p_action:action,p_token:token,p_payload:payload}})}
  async function staffPreparation408(){return request('/rest/v1/rpc/demo48_staff_preparation',{method:'POST',body:{},auth:true})}
- async function savePreparation408(revision,goal,code,rush,draft){return request('/rest/v1/rpc/demo48_save_preparation',{method:'POST',body:{p_revision:revision,p_goal:goal,p_code:code,p_rush:rush,p_draft:draft},auth:true})}
+ async function savePreparation408(revision,code,rush,draft){return request('/rest/v1/rpc/demo48_save_preparation',{method:'POST',body:{p_revision:revision,p_goal:null,p_code:code,p_rush:rush,p_draft:draft},auth:true})}
  async function sessionControl(action,revision,code=null,confirmation=null){return request('/rest/v1/rpc/demo46_session_control',{method:'POST',body:{p_action:action,p_revision:revision,p_code:code,p_confirmation:confirmation},auth:true})}
- async function openingAdmin(action,round,goal){return request('/rest/v1/rpc/demo35_opening_admin',{method:'POST',body:{p_action:action,p_round:round,p_goal:goal},auth:true})}
+ async function openingAdmin(action,round){return request('/rest/v1/rpc/demo35_opening_admin',{method:'POST',body:{p_action:action,p_round:round},auth:true})}
  async function openingTap(token,round,seq,count){return request('/rest/v1/rpc/demo35_opening_tap',{method:'POST',body:{p_token:token,p_round:round,p_seq:seq,p_count:count}})}
  const rushPath='/rest/v1/demo35_rush_world?id=eq.stakeholder';
  async function rushRead(){const a=await request(rushPath+'&select=*');if(a.length!==1)throw Error('Shared world unavailable');return a[0]}

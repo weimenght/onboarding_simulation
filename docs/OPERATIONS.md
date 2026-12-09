@@ -70,3 +70,5 @@ Apply db/demo-v47-fastpass.sql after v46. Admin → Setup → FastPass: save all
 Verify automatic day/night switching on launcher, Host, Admin and Participant, including narrow screens and browser appearance changes. Verify one identity shuffle, manual nickname edits and participant consent link; preserve group assignment.
 
 V1.1.0: Admin saves Event preparation (opening target, memorable invitation, D-Rush availability, announcement). Host checks prepared settings, opens registration or explicitly starts a new cohort, operates context actions, and uses Announcement, Session and Recovery shortcuts. If changing code while entry is open, Host closes/reopens to activate the prepared code. Apply db/demo-v48-preparation.sql after v47; rehearse actual separate staff accounts and verify private configuration is inaccessible to guests. No live reset during installation.
+
+Apply db/demo-v49-opening-calibration.sql after v48. Rehearse with actual foreground devices at small and large cohort sizes; check online snapshot, 5–10-second design target and recovery. No manual threshold field. New presence column is private; no active session reset.
