@@ -21,3 +21,18 @@ assert(a.includes('Manual timer recovery'));
 assert(d.includes('DLBreakClock414.isBreak(s.index)'));
 assert(d.includes('breakReturnAt414:DLBreakClock414.returnAt(s)'));
 console.log('Host main actions and break clock checks passed');
+
+ // Guard the merged HTML, not just the standalone clock module.
+ const loader=d.indexOf('src="../shared/break-clock.js?');
+ const inline=d.indexOf("<script>'use strict'");
+ assert(loader>=0&&inline>loader,'Big Screen must load break-clock before projection code');
+ assert(d.includes('.slide-clock382.break-clock414{'),'Break clock stylesheet missing');
+ const global={};new Function('globalThis',read('demo/shared/break-clock.js'))(global);
+ assert.equal(typeof global.DLBreakClock414.returnAt,'function');
+ const start=d.indexOf('DL35.watch(s=>{')+'DL35.watch(s=>{'.length;
+ const end=d.indexOf(';const old=lastProjection',start);
+ assert(end>start);
+ const snapshot=new Function('s','ST','stations','makeSnapshot','socialVisitMask390','DLBreakClock414','let snap;'+d.slice(start,end)+';return snap;')({stage:0,released_through:-1,display_mode:'auto',revision:1,timer_duration:600,timer_left:600},[{}],[],()=>({}),()=>0,global.DLBreakClock414);
+ assert.equal(snapshot.revision,1);
+ assert.equal(snapshot.breakReturnAt414,null);
+ console.log('PASS: merged projection dependency and first database snapshot');
