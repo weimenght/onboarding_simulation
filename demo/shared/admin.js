@@ -150,8 +150,22 @@ function paintRemoteTimer396(s,now=Date.now()){
  $('remoteTimerValue396').textContent=rotationOwnsTimer403(s)?fmt(t.left)+' · Automatic':t.label==='Ready'?'Not started':fmt(t.left)+' · '+t.label;
  $('timerStart').disabled=rotationOwnsTimer403(s)||t.running;$('timerPause').disabled=rotationOwnsTimer403(s)||!t.running;
 }
+let breakKey414=null,breakEdited414=false;
+function paintBreak414(s,now=Date.now()){
+ if(!s)return;const clock=DLBreakClock414,visible=clock.isBreak(s.stage),z=clock.zone(s.rotation_zone),auto=s.stage===8&&s.rotation_status==='armed',at=clock.returnAt(s);
+ $('breakReturn414').hidden=!visible;if(!visible){breakKey414=null;breakEdited414=false;return}
+ const key=[s.session_generation,s.stage,z,auto].join('/');
+ if(key!==breakKey414){breakKey414=key;breakEdited414=false}
+ $('breakNow414').textContent=clock.clock(now,z);$('breakZone414').textContent=z+(s.rotation_zone?' · venue time':' · this device time zone');
+ $('breakStatus414').textContent=at===null?(auto?'Waiting for the armed timetable':'Return time not set'):(auto?'Automatic timetable · ':'')+(at<=now?'Return time reached · ':'Return at · ')+clock.clock(at,z);
+ if(!breakEdited414||auto)$('breakTime414').value=at===null?'':clock.clock(at,z);
+ $('breakTime414').disabled=auto;$('breakSet414').disabled=auto;$('breakClear414').disabled=auto||at===null;
+}
+$('breakTime414').addEventListener('input',()=>{breakEdited414=true});
+$('breakSet414').onclick=()=>{if(!state||!DLBreakClock414.isBreak(state.stage)||state.stage===8&&state.rotation_status==='armed')return;const now=Date.now(),at=DLBreakClock414.nextTime($('breakTime414').value,now,DLBreakClock414.zone(state.rotation_zone));if(at===null){status('Choose a return time 1–120 minutes from now.');return}const seconds=Math.ceil((at-now)/1000);breakEdited414=false;change({timer_end:new Date(at).toISOString(),timer_duration:seconds,timer_left:seconds})};
+$('breakClear414').onclick=()=>{if(!state||!DLBreakClock414.isBreak(state.stage)||state.stage===8&&state.rotation_status==='armed')return;breakEdited414=false;change({timer_end:null,timer_left:state.timer_duration})};
 function paintRemote384(s){
- const m=remoteModel396(s);paintContext408(s);
+ const m=remoteModel396(s);paintContext408(s);paintBreak414(s);
  const label=!m.supported?'Room music · migration required':m.name?'Room music · '+m.name+' · '+(s.ambient_playing?'Play requested':'Paused'):'Room music · not available in this section';
  $('musicTrack384').textContent=label;
  $('remoteTrack384').textContent=!m.supported?'Migration required':m.name+(s.display_mode!=='auto'?' · Programme mode required':s.ambient_playing?' · Play requested':' · Paused');
@@ -171,7 +185,7 @@ for(const button of document.querySelectorAll('#remote384 [data-proxy384]'))butt
 const mobileRemote396=window.matchMedia('(max-width:650px)');
 function adaptRemote396(){/* Same compact remote on phone and desktop. */}
 adaptRemote396();mobileRemote396.addEventListener?.('change',adaptRemote396);
-function tickRemote396(){$('remoteLocal384').textContent=$('localClock387').textContent;$('remoteElapsed384').textContent=$('sectionElapsed387').textContent;paintRemoteTimer396(state)}
+function tickRemote396(){$('remoteLocal384').textContent=$('localClock387').textContent;$('remoteElapsed384').textContent=$('sectionElapsed387').textContent;paintRemoteTimer396(state);paintBreak414(state)}
 setInterval(tickRemote396,1000);tickRemote396();
 
 // Confirmed shared state only; the Admin phone never advances the station timetable.
