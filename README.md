@@ -25,3 +25,7 @@ An independent, bilingual/multilingual digital environment for facilitated corpo
 Baseline established 2026-12-03 against application commit [2828f41](https://github.com/weimenght/onboarding_simulation/commit/2828f41734c52c529e35f7c28c87dfb63de815b6) and read-only inspection of the associated Supabase project. This is a documentation baseline, not a claim of a tested production release or an official corporate policy.
 
 Documentation is public because the repository is public. Do not put participant records, staff account details, credentials, live join codes, puzzle solutions or internal event materials in it.
+
+## Release naming
+
+Original suite V0.0.0; integrated A1 V1.0.0; current reviewable iteration **V1.1.0**. See [versioning](docs/VERSIONING.md).

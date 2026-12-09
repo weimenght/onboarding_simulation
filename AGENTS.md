@@ -34,3 +34,7 @@ If sources conflict, record the conflict in BASELINE and seek an owner decision 
 ## Public documentation
 
 These files are suitable for a public repository. Keep operational secrets and detailed security findings in a separately approved restricted location. Do not copy live database contents into Markdown.
+
+## Release naming
+
+Follow [DeloitteLand versioning](docs/VERSIONING.md). Update the four integrated release markers together; preserve historical migration identifiers and V0 hashed routes.

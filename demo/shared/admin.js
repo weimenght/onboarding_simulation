@@ -143,12 +143,15 @@ function remoteTimer396(s,now=Date.now()){
 }
 function remoteModel396(s){
  const supported=typeof s.ambient_playing==='boolean',name=musicName384(s),ready=supported&&!!name&&s.display_mode==='auto';
- const opening=s.stage===1,closing=s.stage===24,arrival=s.stage===0;
- return {supported,name,ready,musicVisible:!!name,mode:({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||'Unknown'),action:opening?'open':closing?'closeCurtain388':'release',actionLabel:opening?(s.opening_recovery_at?'Recovery sent':Object.hasOwn(s,'opening_recovery_at')?'Force open curtain':s.opened?'Curtain revealed':'Reveal curtain'):closing?(s.finale_started_at?'Curtain closed':'Close curtain'):s.released_through>=s.stage?'Learning released':'Release learning',actionHidden:arrival,actionDone:!opening&&!closing&&s.released_through>=s.stage};
+ const learning=[3,5,6,7,9,11,13,15,17,19,23].includes(s.stage);
+ let action='release',actionLabel='Release learning',actionHidden=!learning||s.released_through>=s.stage||rotationOwnsTimer403(s);
+ if(s.stage===1){actionHidden=!!s.opened;action=s.opening_active?'openingPause':s.opening_round&&s.opening_total>0?'openingResume':'openingStart';actionLabel=s.opening_active?'Pause opening':action==='openingResume'?'Resume opening':'Start collective opening'}
+ if(s.stage===24){actionHidden=!!s.finale_started_at;action='closeCurtain388';actionLabel='Close curtain'}
+ return {supported,name,ready,musicVisible:!!name,mode:({auto:'Programme',map:'Shared map',blank:'Blackout'}[s.display_mode]||'Unknown'),action,actionLabel,actionHidden,actionDone:false};
 }
 function paintRemoteTimer396(s,now=Date.now()){
  if(!s)return;const t=remoteTimer396(s,now),fmt=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
- $('remoteTimerValue396').textContent=fmt(t.left)+' · '+t.label;
+ $('remoteTimerValue396').textContent=rotationOwnsTimer403(s)?fmt(t.left)+' · Automatic':t.label==='Ready'?'Not started':fmt(t.left)+' · '+t.label;$('remoteTimer396').querySelector('.remote-foldbody396').hidden=rotationOwnsTimer403(s);if(rotationOwnsTimer403(s))$('remoteTimer396').open=false;
  const start=document.querySelector('#remote384 [data-proxy384="timerStart"]'),pause=document.querySelector('#remote384 [data-proxy384="timerPause"]');
  start.disabled=rotationOwnsTimer403(s)||t.running;pause.disabled=rotationOwnsTimer403(s)||!t.running;
 }
@@ -172,7 +175,7 @@ $('musicPlay384').onclick=()=>change({ambient_playing:true});$('musicPause384').
 for(const button of document.querySelectorAll('#remote384 [data-proxy384]'))button.onclick=()=>$(button.dataset.proxy384)?.click();
 // Native disclosure sections remain open on desktop; on mobile each can be expanded independently.
 const mobileRemote396=window.matchMedia('(max-width:650px)');
-function adaptRemote396(){for(const id of ['programme37','display37'])$(id).open=!mobileRemote396.matches;}
+function adaptRemote396(){/* Same compact remote on phone and desktop. */}
 adaptRemote396();mobileRemote396.addEventListener?.('change',adaptRemote396);
 $('remoteMinutes396').addEventListener('input',()=>{$('minutes').value=$('remoteMinutes396').value;dirty35.add('minutes')});
 function tickRemote396(){$('remoteLocal384').textContent=$('localClock387').textContent;$('remoteElapsed384').textContent=$('sectionElapsed387').textContent;paintRemoteTimer396(state)}
@@ -189,11 +192,11 @@ function paintRotation403(s){
  const supported=typeof s?.rotation_status==='string',armed=s?.rotation_status==='armed',owns=rotationOwnsNavigation403(s),timer=rotationOwnsTimer403(s);
  const label=!supported?'Migration required':armed?(owns?'Automatic · following timetable':'Armed · waiting for Lunch and scheduled time'):s.rotation_status==='complete'?'Six stations complete · host continues to Dinner':s.rotation_status==='paused'?'Paused · manual control available':'Not armed';
  $('rotationState403').textContent=label;$('remoteRotationState403').textContent=label;
- $('remoteRotation403').hidden=!armed&&!(s?.stage>=8&&s.stage<=19);
+ $('remoteRotation403').hidden=!(s?.stage>=8&&s.stage<=19);$('hostCue110').textContent=owns?'Timetable controls this block automatically.':s.stage===19&&s.rotation_status==='complete'?'Stations complete · continue when ready.':'';$('remote384').querySelector('[data-proxy384="rotationPause403"]').hidden=!armed;
  const slots=s?.rotation_slots?.length===6?s.rotation_slots:previewSlots403;
  $('rotationSlots403').textContent=slots.length===6?slots.map((v,i)=>'R'+(i+1)+' '+v.start+'–'+v.end).join(' · '):'Configured timetable unavailable';
  if(!rotationEdited403&&s?.rotation_date){date403.value=s.rotation_date;zone403.value=s.rotation_zone||zone403.value}
- $('rotationArm403').disabled=DL35.staffRole()!=='super'||!supported||armed||s.stage>19||previewSlots403.length!==6;
+ $('rotationArm403').disabled=DL35.staffRole()!=='super'||!supported||armed||s.stage>19||previewSlots403.length!==6||fpDirty110;paintFastPass110(s);
  $('rotationPause403').disabled=!armed;$('hostPause405').disabled=!armed;$('hostRotationState405').textContent=label;$('rotationResume405').hidden=s?.rotation_status!=='paused';$('rotationResume405').disabled=s?.rotation_status!=='paused'||slots.length!==6||s.stage>19;$('hostResume405').disabled=$('rotationResume405').disabled;
  $('prev').disabled=owns||s.stage===0&&!(s.arrival_page>0);$('next').disabled=owns||s.stage===24;$('jump').disabled=owns;
  for(const id of ['timerStart','timerPause','timerClear','minutes','remoteMinutes396'])$(id).disabled=timer;
@@ -202,7 +205,7 @@ async function controlRotation403(action){
  if(!authorized||!online||busy||!DL35.authActive()||!state)return;
  const date=date403.value,zone=zone403.value.trim();
  if(action==='arm'){
-  if(DL35.staffRole()!=='super')return;
+  if(DL35.staffRole()!=='super'||fpDirty110)return;
   if(!date||!zone){status('Confirm the Day 1 date and venue time zone.');return}
   if(!confirm('Arm the FastPass timetable for '+date+' in '+zone+'? The clock uses these absolute venue times.'))return
  }
@@ -212,6 +215,16 @@ async function controlRotation403(action){
  finally{busy=false;controlState35()}
 }
 $('rotationArm403').onclick=()=>controlRotation403('arm');$('rotationPause403').onclick=()=>controlRotation403('pause');$('rotationResume405').onclick=()=>controlRotation403('resume');$('hostPause405').onclick=()=>controlRotation403('pause');$('hostResume405').onclick=()=>controlRotation403('resume');
-DL35.rotationTimetable().then(slots=>{previewSlots403=slots;if(state){paintRotation403(state);paintRemote384(state)}}).catch(()=>{});
+let fpVersion110=null,fpDirty110=false,fpLoaded110=false;
+function fpMinutes110(v){if(!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(v||''))return NaN;const [h,m]=v.split(':').map(Number);return h*60+m}
+function validateFastPass110(slots,venues){if(slots.length!==6)return 'Six rounds required.';let prior=null;for(const [i,s] of slots.entries()){const a=fpMinutes110(s.start),b=fpMinutes110(s.end),gap=a-prior;if(!Number.isFinite(b-a)||b-a<1||b-a>120||(i>0&&(!Number.isFinite(gap)||gap<1||gap>120)))return 'Round '+(i+1)+': activities and movement must be ordered and each 1–120 minutes.';prior=b;const v=venues[i];if(!v?.en?.trim()||!v?.zh?.trim()||v.en.length>100||v.zh.length>100)return 'Enter both venue labels for every station.'}return ''}
+function readFastPassForm110(){return {slots:Array.from({length:6},(_,i)=>({start:$('fpStart110'+i).value,end:$('fpEnd110'+i).value})),venues:Object.fromEntries(Array.from({length:6},(_,i)=>[i,{en:$('fpEn110'+i).value.trim(),zh:$('fpZh110'+i).value.trim()}]))}}
+function paintGaps110(){const {slots}=readFastPassForm110();slots.forEach((s,i)=>{const gap=i===5?null:fpMinutes110(slots[i+1].start)-fpMinutes110(s.end);$('fpGap110'+i).textContent=i===5?'Stations finish here':Number.isFinite(gap)&&gap>0?'Movement · '+gap+' min':'Check movement interval'})}
+function paintFastPass110(s){const blocked=['armed','paused'].includes(s?.rotation_status);$('fpSave110').disabled=DL35.staffRole()!=='super'||!fpLoaded110||!fpDirty110||blocked;$('fpReload110').disabled=DL35.staffRole()!=='super';if(blocked)$('fpStatus110').textContent='Timetable frozen for current rotation. Edit before arming a new session.'}
+async function loadFastPass110(force=false){if(fpDirty110&&!force)return;try{const v=await DL35.fastPassConfig110();previewSlots403=v.time_slots||[];fpVersion110=v.updated_at;fpLoaded110=true;for(let i=0;i<6;i++){const s=previewSlots403[i]||{},venue=v.venues?.[i]||{};$('fpStart110'+i).value=s.start||'';$('fpEnd110'+i).value=s.end||'';$('fpEn110'+i).value=venue.en||'';$('fpZh110'+i).value=venue.zh||''}fpDirty110=false;$('fpStatus110').textContent='Saved FastPass configuration';paintGaps110();if(state){paintRotation403(state);paintRemote384(state)}}catch{$('fpStatus110').textContent='Unable to load FastPass configuration.'}}
+for(let i=0;i<6;i++)for(const prefix of ['fpStart110','fpEnd110','fpEn110','fpZh110'])$(prefix+i).addEventListener('input',()=>{fpDirty110=true;paintGaps110();$('fpStatus110').textContent='Unsaved changes';if(state)paintRotation403(state)});
+$('fpReload110').onclick=()=>{if(!fpDirty110||confirm('Discard unsaved timetable changes?'))loadFastPass110(true)};
+$('fpSave110').onclick=async()=>{if(DL35.staffRole()!=='super'||busy||!online||!fpLoaded110||!fpDirty110||['armed','paused'].includes(state?.rotation_status))return;const {slots,venues}=readFastPassForm110(),error=validateFastPass110(slots,venues);if(error){$('fpStatus110').textContent=error;return}busy=true;controlState35();try{await DL35.saveFastPass110(slots,venues,fpVersion110);fpDirty110=false;await loadFastPass110(true);status('FastPass settings saved')}catch(e){$('fpStatus110').textContent=e.message}finally{busy=false;controlState35()}};
+loadFastPass110();
 // Session-scoped credentials: restore on reload, renew ahead of access expiry.
 keepAdmin403(true);setInterval(()=>{if(DL35.hasSession()&&online)keepAdmin403()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DL35.hasSession())keepAdmin403()});

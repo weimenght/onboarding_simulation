@@ -62,3 +62,7 @@ Admin prepares event settings, invitation and group count, verifies the FastPass
 ### Starting a new A1 cohort
 
 In Host → Session & visitor invitation, choose a memorable event-specific code and share privately (case, spaces and hyphens ignored). Open/change keeps registered participants; Close prevents new registrations. Start new session requires typing START NEW SESSION and permanently clears the previous demo cohort and connected feedback; save required aggregates first. It resets all shared A1 demo screens to Arrival and opens registration. Existing group count/FastPass settings are retained; Admin must re-arm the station schedule for the new event. Never test this on an active cohort. Apply db/demo-v45-roles.sql and db/demo-v46-session.sql in order; verify with isolated fixture accounts. Participant devices reconnect and reload when session generation changes. Old pages must refresh for the new session.
+
+### V1.1.0 release
+
+Apply db/demo-v47-fastpass.sql after v46. Admin → Setup → FastPass: save all six start/end pairs and bilingual station venues, confirm gaps, event date and zone, then arm. Host → Live: confirm context action, automatic navigation and timer, pause/resume, advanced recovery and new session. Verify participant itinerary and both atlas layouts, especially the entrance roof, plus six learning rounds and five transitions on projector. Do not edit legacy FastPass settings while rotation is armed; legacy permissions are unchanged. No live reset as part of migration.
