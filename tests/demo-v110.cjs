@@ -20,3 +20,4 @@ for(let round=1;round<6;round++){const svg=artFn(true,round);assert(svg.includes
 const remote=new Function('musicName384','rotationOwnsTimer403',j.slice(j.indexOf('function remoteModel396('),j.indexOf('function paintRemoteTimer396('))+';return remoteModel396')(()=>null,s=>s.rotation_status==='armed'&&s.stage>=9&&s.stage<=19);
 assert.equal(remote({stage:1,opened:false,opening_active:false,opening_round:0}).action,'openingStart');assert.equal(remote({stage:1,opened:false,opening_active:true}).action,'openingPause');assert.equal(remote({stage:24}).action,'closeCurtain388');assert(remote({stage:9,rotation_status:'armed',released_through:8}).actionHidden);assert(remote({stage:4,released_through:3}).actionHidden);
 console.log('PASS: six round artworks, five movement artworks, context-sensitive Host actions');
+assert(!d.includes("arrival?'Arrival · '"));assert(d.includes('arrivalArt384(arrivalPage384,s.count)'));assert(d.includes('class="footer-programme394"'));
