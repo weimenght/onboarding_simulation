@@ -62,3 +62,15 @@ Admin prepares event settings, invitation and group count, verifies the FastPass
 ### Starting a new A1 cohort
 
 In Host → Session & visitor invitation, choose a memorable event-specific code and share privately (case, spaces and hyphens ignored). Open/change keeps registered participants; Close prevents new registrations. Start new session requires typing START NEW SESSION and permanently clears the previous demo cohort and connected feedback; save required aggregates first. It resets all shared A1 demo screens to Arrival and opens registration. Existing group count/FastPass settings are retained; Admin must re-arm the station schedule for the new event. Never test this on an active cohort. Apply db/demo-v45-roles.sql and db/demo-v46-session.sql in order; verify with isolated fixture accounts. Participant devices reconnect and reload when session generation changes. Old pages must refresh for the new session.
+
+### V1.1.0 release
+
+Apply db/demo-v47-fastpass.sql after v46. Admin → Setup → FastPass: save all six start/end pairs and bilingual station venues, confirm gaps, event date and zone, then arm. Host → Live: confirm context action, automatic navigation and timer, pause/resume, advanced recovery and new session. Verify participant itinerary and both atlas layouts, especially the entrance roof, plus six learning rounds and five transitions on projector. Do not edit legacy FastPass settings while rotation is armed; legacy permissions are unchanged. No live reset as part of migration.
+
+Verify automatic day/night switching on launcher, Host, Admin and Participant, including narrow screens and browser appearance changes. Verify one identity shuffle, manual nickname edits and participant consent link; preserve group assignment.
+
+V1.1.0: Admin saves Event preparation (opening target, memorable invitation, D-Rush availability, announcement). Host checks prepared settings, opens registration or explicitly starts a new cohort, operates context actions, and uses Announcement, Session and Recovery shortcuts. If changing code while entry is open, Host closes/reopens to activate the prepared code. Apply db/demo-v48-preparation.sql after v47; rehearse actual separate staff accounts and verify private configuration is inaccessible to guests. No live reset during installation.
+
+Apply db/demo-v49-opening-calibration.sql after v48. Rehearse with actual foreground devices at small and large cohort sizes; check online snapshot, 5–10-second design target and recovery. No manual threshold field. New presence column is private; no active session reset.
+
+Apply db/demo-v50-registration-qr.sql after v49. With Admin-prepared invitation activated by Host, navigate to Create your identity; scan QR with a phone and verify invitation-linked registration and explicit consent. Confirm QR disappears on other cues, blackout/map, connection loss and closed registration. Verify old scans cannot register after close/reopen or new cohort; manual code entry remains available. The QR is publicly shareable while shown. Test actual projector and phone cameras; no external generator required.

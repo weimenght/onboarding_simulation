@@ -337,3 +337,6 @@ body.dl-participant37 .die:nth-child(2n) i.on{background:#366f82}
  body.dl-admin37 .finale-control388{background:var(--dl-surface2);color:var(--dl-text)}
  body.dl-admin37 .finale-control388 small{color:var(--dl-muted)}
 }
+
+/* V1.1.0: browser preference, not local appearance setting. */
+@media screen and (prefers-color-scheme: light){body.dl-admin37 .hostQuick408 button,body.dl-admin37 .remote-tool396{color:var(--dl-text)}body.dl-admin37 #remote384 .remote-mode396 button[aria-pressed=true]{color:var(--dl-bg)}body.dl-admin37 #openingProgress408{accent-color:var(--dl-accent)}}
