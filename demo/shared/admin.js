@@ -147,12 +147,25 @@ function remoteModel396(s){
 }
 function paintRemoteTimer396(s,now=Date.now()){
  if(!s)return;const t=remoteTimer396(s,now),fmt=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
- $('remoteTimerValue396').textContent=rotationOwnsTimer403(s)?fmt(t.left)+' · Automatic':t.label==='Ready'?'Not started':fmt(t.left)+' · '+t.label;$('remoteTimer396').querySelector('.remote-foldbody396').hidden=rotationOwnsTimer403(s);if(rotationOwnsTimer403(s))$('remoteTimer396').open=false;
- const start=document.querySelector('#remote384 [data-proxy384="timerStart"]'),pause=document.querySelector('#remote384 [data-proxy384="timerPause"]');
- start.disabled=rotationOwnsTimer403(s)||t.running;pause.disabled=rotationOwnsTimer403(s)||!t.running;
+ $('remoteTimerValue396').textContent=rotationOwnsTimer403(s)?fmt(t.left)+' · Automatic':t.label==='Ready'?'Not started':fmt(t.left)+' · '+t.label;
+ $('timerStart').disabled=rotationOwnsTimer403(s)||t.running;$('timerPause').disabled=rotationOwnsTimer403(s)||!t.running;
 }
+let breakKey414=null,breakEdited414=false;
+function paintBreak414(s,now=Date.now()){
+ if(!s)return;const clock=DLBreakClock414,visible=clock.isBreak(s.stage),z=clock.zone(s.rotation_zone),auto=s.stage===8&&s.rotation_status==='armed',at=clock.returnAt(s);
+ $('breakReturn414').hidden=!visible;if(!visible){breakKey414=null;breakEdited414=false;return}
+ const key=[s.session_generation,s.stage,z,auto].join('/');
+ if(key!==breakKey414){breakKey414=key;breakEdited414=false}
+ $('breakNow414').textContent=clock.clock(now,z);$('breakZone414').textContent=z+(s.rotation_zone?' · venue time':' · this device time zone');
+ $('breakStatus414').textContent=at===null?(auto?'Waiting for the armed timetable':'Return time not set'):(auto?'Automatic timetable · ':'')+(at<=now?'Return time reached · ':'Return at · ')+clock.clock(at,z);
+ if(!breakEdited414||auto)$('breakTime414').value=at===null?'':clock.clock(at,z);
+ $('breakTime414').disabled=auto;$('breakSet414').disabled=auto;$('breakClear414').disabled=auto||at===null;
+}
+$('breakTime414').addEventListener('input',()=>{breakEdited414=true});
+$('breakSet414').onclick=()=>{if(!state||!DLBreakClock414.isBreak(state.stage)||state.stage===8&&state.rotation_status==='armed')return;const now=Date.now(),at=DLBreakClock414.nextTime($('breakTime414').value,now,DLBreakClock414.zone(state.rotation_zone));if(at===null){status('Choose a return time 1–120 minutes from now.');return}const seconds=Math.ceil((at-now)/1000);breakEdited414=false;change({timer_end:new Date(at).toISOString(),timer_duration:seconds,timer_left:seconds})};
+$('breakClear414').onclick=()=>{if(!state||!DLBreakClock414.isBreak(state.stage)||state.stage===8&&state.rotation_status==='armed')return;breakEdited414=false;change({timer_end:null,timer_left:state.timer_duration})};
 function paintRemote384(s){
- const m=remoteModel396(s);paintContext408(s);
+ const m=remoteModel396(s);paintContext408(s);paintBreak414(s);
  const label=!m.supported?'Room music · migration required':m.name?'Room music · '+m.name+' · '+(s.ambient_playing?'Play requested':'Paused'):'Room music · not available in this section';
  $('musicTrack384').textContent=label;
  $('remoteTrack384').textContent=!m.supported?'Migration required':m.name+(s.display_mode!=='auto'?' · Programme mode required':s.ambient_playing?' · Play requested':' · Paused');
@@ -161,8 +174,7 @@ function paintRemote384(s){
  const music=$('remoteMusicToggle396');music.dataset.proxy384=s.ambient_playing?'musicPause384':'musicPlay384';music.textContent=s.ambient_playing?'Ⅱ Pause':'▶ Play';
  $('remoteTitle384').textContent=$('stageTitle').textContent;$('remoteNext384').textContent=$('nextStage38').textContent;$('remoteMode396').textContent=m.mode;
  for(const mode of ['auto','map','blank'])document.querySelector('#remote384 [data-proxy384="'+mode+'"]').setAttribute('aria-pressed',String(s.display_mode===mode));
- const action=$('remoteAction384');action.dataset.proxy384=m.action;action.textContent=m.actionLabel;action.hidden=m.actionHidden;
- if(!dirty35.has('minutes')&&document.activeElement!==$('remoteMinutes396'))$('remoteMinutes396').value=$('minutes').value;
+ const action=$('remoteAction384');action.dataset.proxy384=m.action;action.textContent=m.actionLabel;action.hidden=m.actionHidden||m.action==='release';$('release').disabled=s.released_through>=s.stage||rotationOwnsTimer403(s);$('release').textContent=s.released_through>=s.stage?'Learning released':'Release current learning';$('survey').disabled=!!s.survey_open;
  for(const button of document.querySelectorAll('#remote384 [data-proxy384]'))button.disabled=!!$(button.dataset.proxy384)?.disabled;
  action.disabled=action.disabled||m.actionDone;
  paintRemoteTimer396(s);
@@ -173,8 +185,7 @@ for(const button of document.querySelectorAll('#remote384 [data-proxy384]'))butt
 const mobileRemote396=window.matchMedia('(max-width:650px)');
 function adaptRemote396(){/* Same compact remote on phone and desktop. */}
 adaptRemote396();mobileRemote396.addEventListener?.('change',adaptRemote396);
-$('remoteMinutes396').addEventListener('input',()=>{$('minutes').value=$('remoteMinutes396').value;dirty35.add('minutes')});
-function tickRemote396(){$('remoteLocal384').textContent=$('localClock387').textContent;$('remoteElapsed384').textContent=$('sectionElapsed387').textContent;paintRemoteTimer396(state)}
+function tickRemote396(){$('remoteLocal384').textContent=$('localClock387').textContent;$('remoteElapsed384').textContent=$('sectionElapsed387').textContent;paintRemoteTimer396(state);paintBreak414(state)}
 setInterval(tickRemote396,1000);tickRemote396();
 
 // Confirmed shared state only; the Admin phone never advances the station timetable.
@@ -194,8 +205,8 @@ function paintRotation403(s){
  if(!rotationEdited403&&s?.rotation_date){date403.value=s.rotation_date;zone403.value=s.rotation_zone||zone403.value}
  $('rotationArm403').disabled=DL35.staffRole()!=='super'||!supported||armed||s.stage>19||previewSlots403.length!==6||fpDirty110;paintFastPass110(s);
  $('rotationPause403').disabled=!armed;$('hostPause405').disabled=!armed;$('hostRotationState405').textContent=label;$('rotationResume405').hidden=s?.rotation_status!=='paused';$('rotationResume405').disabled=s?.rotation_status!=='paused'||slots.length!==6||s.stage>19;$('hostResume405').disabled=$('rotationResume405').disabled;
- $('prev').disabled=owns||s.stage===0&&!(s.arrival_page>0);$('next').disabled=owns||s.stage===24;$('jump').disabled=owns;
- for(const id of ['timerStart','timerPause','timerClear','minutes','remoteMinutes396'])$(id).disabled=timer;
+ $('prev').disabled=owns||s.stage===0&&!(s.arrival_page>0);$('next').disabled=owns||s.stage===24;$('jump').disabled=owns;$('stage').disabled=owns;
+ for(const id of ['timerStart','timerPause','timerClear','minutes'])$(id).disabled=timer;
 }
 async function controlRotation403(action){
  if(!authorized||!online||busy||!DL35.authActive()||!state)return;
