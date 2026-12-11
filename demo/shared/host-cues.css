@@ -1,0 +1,10 @@
+#remote384 .delivery-desk :is(#arrivalRegistration,#breakSet414){
+ min-height:44px
+}
+#remote384 #arrivalRegistration:not([hidden]){
+ border-color:#769650;color:#d8efbf;text-align:start
+}
+#remote384 .delivery-desk:has(#remoteAction384:not([hidden]):not(:disabled),#breakSet414:not(:disabled)):has(#remoteAction384:not([hidden]),#breakReturn414:not([hidden])) .remote-nav396 button[data-proxy384=next]{
+ background:var(--dl-surface2);color:var(--dl-text);border-color:var(--dl-border)
+}
+#remote384 #remoteRotation403:not([hidden]){margin:0}

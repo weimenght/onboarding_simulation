@@ -258,6 +258,9 @@ function paintContext408(s){
  const goal=s.opening_goal;
  $('openingProgress408').max=Math.max(1,goal||100);$('openingProgress408').value=Math.max(0,s.opening_total||0);
  $('openingLiveText408').textContent=(s.opening_total||0)+' / '+(goal||100)+' · '+(s.opened?'Revealed':s.opening_active?'Running':'Ready / paused')+(Number.isInteger(s.opening_online_count)?' · '+s.opening_online_count+' online at start':'');
+ const registration=$('arrivalRegistration');
+ registration.hidden=s.stage!==0;
+ registration.textContent=s.registration_open?'Registration open · Manage':'Registration closed · Manage';
  $('hostPrepInvite408').textContent=prep408?.invitation_ready?'Invitation prepared by Admin.':'Ask Admin to prepare an invitation code.';
  $('newSession406').disabled=!prep408?.invitation_ready;$('openRegistration').disabled=!prep408?.invitation_ready||!!s.registration_open;$('closeRegistration').disabled=!s.registration_open;
 }
