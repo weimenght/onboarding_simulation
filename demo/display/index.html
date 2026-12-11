@@ -787,13 +787,15 @@ function journeyCue(st,spotlight){
 }
 let lastProjection=null,localStagePreview=false,popupTimer=0;function project(s,doc=document){if(!s)return;paintProjectionNotice399(s,doc);if(doc===document){arrivalPage384=Number.isInteger(s.arrivalPage)?Math.max(0,Math.min(2,s.arrivalPage)):0;lastProjection=s;syncAmbient384(s);if(s.stage.key==='conclusion'&&s.finaleAt){ambience384.wanted=null;stopAmbient384()}syncFinaleSound389(s);syncOpeningScore400(s)}const root=doc.getElementById('stageScreen'),st=s.stage;
  if(st.key==='conclusion'&&s.mode!=='blank'&&finaleElapsed388(s.finaleAt)!==null&&root.dataset.finaleCue===s.finaleAt)return;
+ const arrival=st.key==='arrival';
+ const showPrelude=!s.opened||arrival||st.key==='meetGroup';
  const transition385=prepareTransition385(doc,root,s);
  root.dataset.finaleCue='';root.classList.toggle('stage-finale388',false);
  doc.documentElement.dataset.phase=String(s.phase);doc.documentElement.lang='en';root.classList.toggle('editorial382',false);root.classList.toggle('station-slide110',false);root.classList.toggle('arrival-welcome384',false);root.classList.toggle('subtitle-expired383',false);root.classList.toggle('stage-opening36',false);root.classList.toggle('stage-world36',false);root.classList.toggle('stage-blank',s.mode==='blank');root.dataset.opened='no';
- if(s.mode==='blank'){subtitleStates383.delete(doc);root.innerHTML='';return}if(s.mode==='auto'&&st.key==='opening'){subtitleStates383.delete(doc);projectOpening36(s,doc);return}if(s.opened&&st.key==='conclusion'&&projectFinale388(s,doc)){subtitleStates383.delete(doc);return}if(s.opened&&(s.mode==='map'||st.key==='conclusion')){subtitleStates383.delete(doc);projectWorld36(s,doc,st.key==='conclusion');playTransition385(root,transition385);return}
+ if(s.mode==='blank'){subtitleStates383.delete(doc);root.innerHTML='';return}if(s.mode==='auto'&&st.key==='opening'){subtitleStates383.delete(doc);projectOpening36(s,doc);return}if(s.opened&&st.key==='conclusion'&&projectFinale388(s,doc)){subtitleStates383.delete(doc);return}if(!showPrelude&&(s.mode==='map'||st.key==='conclusion')){subtitleStates383.delete(doc);projectWorld36(s,doc,st.key==='conclusion');playTransition385(root,transition385);return}
  let title=st.key?bilingual37(stageLabels[st.key]||TXT[st.key]):st.r!==undefined?pair37('Six learning stations','六大学习站'):st.move!==undefined?pair37('Time to move.','前往下一站。'):bilingual37(L[st.l]?.name);
  let desc=st.key?bilingual37(stageDescriptions[st.key]):st.r!==undefined?pair37('Round '+(st.r+1)+' of 6 · Follow your group’s itinerary.','第 '+(st.r+1)+' 轮 · 按小组行程参与。'):st.move!==undefined?pair37('Round '+st.move+' → '+(st.move+1)+' · Check your next venue on your phone.','第 '+st.move+' 轮 → 第 '+(st.move+1)+' 轮 · 在手机上查看下一站场地。'):st.l==='sunrise'?pair37('A shared mission. Evidence, collaboration and judgment.','共同的任务：证据、协作与判断。'):pair37('A moment to listen, discover and reflect.','聆听、发现与思考。');
- const arrival=st.key==='arrival';if(arrival){title=arrivalCopy384[arrivalPage384].title;desc=arrivalCopy384[arrivalPage384].desc}let scene=arrival?null:sceneFor36(st),visual;
+ if(arrival){title=arrivalCopy384[arrivalPage384].title;desc=arrivalCopy384[arrivalPage384].desc}let scene=arrival?null:sceneFor36(st),visual;
  if(st.r!==undefined||st.move!==undefined){if(s.activity!=='all'&&stations.includes(s.activity)){title=bilingual37(L[s.activity].name);desc=pair37('Station spotlight','学习站展示');scene=s.activity}else scene=null}
  const socialVisual=['gameTime','lunch','dinner'].includes(st.key);
  const spot=(st.r!==undefined||st.move!==undefined)&&stations.includes(s.activity);
@@ -801,11 +803,11 @@ let lastProjection=null,localStagePreview=false,popupTimer=0;function project(s,
  const cue=journeyCue(st,spot);
  if(arrival&&arrivalPage384===0)desc=pair37('Meet your group at the entrance plaza.','请在入口广场与小组成员集合。');
  if(spot)desc=st.move!==undefined?pair37('Check your itinerary for your next station.','请在手机行程表中查看下一站。'):s.activity==='piece'?pair37('Bring your team’s pieces together to build the bridge.','汇集小组的拼块，共同搭建一座桥。'):bilingual37(L[s.activity].q);
- if(!s.opened)visual=projectionPrelude();else if(destination)visual=journeyCamera(destination);else if(arrival)visual=arrivalArt384(arrivalPage384,s.count);else if(st.key==='meetGroup')visual=expoScene(expoTerrace,'Team gathering terrace');else if(st.key==='endday'||st.key==='day2Welcome')visual=dayBoundaryArt401(st.key);else if(scene)visual=journeyCamera(scene);else visual=rotationArt391(st.move!==undefined,st.r??st.move??0);
+ if(showPrelude)visual=projectionPrelude();else if(destination)visual=journeyCamera(destination);else if(arrival)visual=arrivalArt384(arrivalPage384,s.count);else if(st.key==='meetGroup')visual=expoScene(expoTerrace,'Team gathering terrace');else if(st.key==='endday'||st.key==='day2Welcome')visual=dayBoundaryArt401(st.key);else if(scene)visual=journeyCamera(scene);else visual=rotationArt391(st.move!==undefined,st.r??st.move??0);
  root.classList.toggle('editorial382',true);root.classList.toggle('station-slide110',st.r!==undefined||st.move!==undefined);root.classList.toggle('arrival-welcome384',arrival&&arrivalPage384===0);
  const header=dayProgress391(s);
  const duration383=subtitleWindow383(st,desc);captionState383(doc,JSON.stringify([s.index,s.activity,title,desc,arrival?arrivalPage384:null]),duration383?duration383+transition385.duration:0);
- root.dataset.journeyArt=!s.opened||destination||scene||arrival||st.key==='meetGroup'||st.key==='endday'||st.key==='day2Welcome'?'map':'programme';
+ root.dataset.journeyArt=showPrelude||destination||scene||arrival||st.key==='meetGroup'||st.key==='endday'||st.key==='day2Welcome'?'map':'programme';
  root.innerHTML='<header class="slide-header382"><span class="brand journey-wordmark">DeloitteLand</span><span class="footer-programme394"><span lang="en">A1 Orientation</span><span class="zh-secondary395" lang="zh-Hans">入职培训</span></span></header>'+
   '<div class="slide-main382"><div class="slide-copy382"><div class="journey-cue"><span>'+esc(cue[0])+'</span><small lang="zh-Hans">'+esc(cue[1])+'</small></div>'+
   '<div class="slide-subheader382"><h1>'+esc(title[0])+'</h1><div class="slide-titlezh382" lang="zh-Hans">'+esc(title[1])+'</div></div>'+
