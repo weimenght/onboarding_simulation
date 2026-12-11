@@ -1,0 +1,18 @@
+body.dl-admin37 #view-setup382 .setup-sections button{
+ min-height:44px;line-height:1.2;overflow-wrap:anywhere
+}
+body.dl-admin37 #view-setup382 :is(input,select,textarea){
+ min-height:44px;max-width:100%
+}
+body.dl-admin37 #view-setup382 :is(#prepStatus408,#fpStatus110,#registrationSummary,#rotationState403){
+ margin-block:8px 14px;line-height:1.4
+}
+body.dl-admin37 #view-setup382 :is(#setGroups,#fpSave110,#rotationArm403){
+ min-height:44px
+}
+@media(max-width:700px){
+ body.dl-admin37 #view-setup382 .setup-sections{gap:6px}
+ body.dl-admin37 #view-setup382 .setup-sections button{padding:8px 10px}
+ body.dl-admin37 #view-setup382>.panel{padding:14px}
+ body.dl-admin37 #view-setup382 :is(#rotationDate403,#rotationZone403,#groups){width:100%}
+}
