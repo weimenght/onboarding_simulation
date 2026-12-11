@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="room" cx=".5" cy=".56" r=".67">
+      <stop stop-color="#172b29"/>
+      <stop offset=".54" stop-color="#101b22"/>
+      <stop offset="1" stop-color="#070d15"/>
+    </radialGradient>
+    <linearGradient id="velvet">
+      <stop stop-color="#0a111b"/>
+      <stop offset=".18" stop-color="#1a2a32"/>
+      <stop offset=".35" stop-color="#0d171f"/>
+      <stop offset=".55" stop-color="#203633"/>
+      <stop offset=".72" stop-color="#142629"/>
+      <stop offset="1" stop-color="#0a1019"/>
+    </linearGradient>
+    <linearGradient id="trim" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#53624c" stop-opacity=".08"/>
+      <stop offset=".42" stop-color="#a5af73" stop-opacity=".48"/>
+      <stop offset=".82" stop-color="#c5cd86" stop-opacity=".67"/>
+      <stop offset="1" stop-color="#71b8a6" stop-opacity=".11"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#b5cf87" stop-opacity=".3"/>
+      <stop offset=".32" stop-color="#78a88b" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#627d5c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#16302d" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#080e15"/>
+    </linearGradient>
+    <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 .5h5m0 2H0" stroke="#c1c9a1" stroke-width=".27" opacity=".18"/>
+      <path d="M1 0v5m3 0V0" stroke="#02060c" stroke-width=".4" opacity=".44"/>
+    </pattern>
+    <path id="drape" d="M0 0h800c-13 199 14 351 2 544-5 94-1 164-2 224C570 794 316 813 0 792Z"/>
+    <g id="side">
+      <use href="#drape" fill="url(#velvet)"/>
+      <path d="M50-15C-6 300 124 421 55 794c67 3 107 4 148 4 72-375-46-476-1-813Zm233 0c-41 294 73 466 5 816l112-4c56-409-41-470-18-812Zm202 0c-4 301 57 445 9 807l83-6c38-316-38-591-21-801Zm151 0c-16 306 36 570 7 796l61-4c25-278-30-594-12-792Z" fill="#050a11" opacity=".32"/>
+      <path d="M117-20C71 290 205 446 128 793m232-813c-30 310 57 515-3 817m178-817c-15 308 68 505 12 805m146-805c-35 332 48 586 13 795" fill="none" stroke="url(#trim)" stroke-width="3" opacity=".34"/>
+      <use href="#drape" fill="url(#weave)" opacity=".58"/>
+    </g>
+  </defs>
+  <path fill="url(#room)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#floor)" d="M0 762h1600v238H0z"/>
+  <ellipse cx="803" cy="775" rx="394" ry="186" fill="url(#light)"/>
+  <use href="#side"/>
+  <use href="#side" transform="translate(1600) scale(-1 1)"/>
+  <ellipse cx="800" cy="649" rx="150" ry="347" fill="url(#light)" opacity=".49"/>
+  <path d="M800 42c4 157-5 287 0 444 4 106-3 194 0 282" fill="none" stroke="url(#trim)" stroke-width="2"/>
+  <path d="M650 818Q801 795 950 818M537 864q265-38 526 0" fill="none" stroke="#8bb5a0" stroke-opacity=".12"/>
+  <g fill="#d6dbac">
+    <circle cx="796" cy="730" r="2" opacity=".74"/>
+    <circle cx="815" cy="688" r="1.6" opacity=".48"/>
+    <circle cx="766" cy="786" r="1.8" opacity=".41"/>
+    <circle cx="847" cy="759" r="1.4" opacity=".5"/>
+    <circle cx="725" cy="818" r="1.2" opacity=".34"/>
+    <circle cx="881" cy="813" r="1.2" opacity=".34"/>
+    <circle cx="789" cy="650" r="1" opacity=".49"/>
+  </g>
+</svg>

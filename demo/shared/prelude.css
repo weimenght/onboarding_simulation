@@ -1,0 +1,47 @@
+.opening-reveal-art{position:absolute;inset:0}
+.opening-reveal-art>svg{display:block;width:100%;height:100%}
+body.dl-participant37 .participant-prelude img{display:block;width:100%;height:100%;object-fit:cover}
+/* The same artwork spans both panels at rest, with one fixed map behind them. */
+:is(.curtain36,#openingCurtain35){container-type:inline-size}
+body.dl-participant37 #openingCurtain35{
+ position:relative;overflow:hidden;
+ background:#0c1519 url(expo-4k/phone.webp) center / cover no-repeat
+}
+body.dl-participant37 #openingCurtain35>i{position:absolute;inset-block:0}
+body.dl-participant37 #openingCurtain35>i:first-of-type{left:0}
+body.dl-participant37 #openingCurtain35>i:last-of-type{right:0}
+:is(.curtain36,#openingCurtain35)>i::before{
+ content:"";position:absolute;inset:0;
+ background:#0c1519 url(prelude.svg) left center / 100cqw 100% no-repeat
+}
+:is(.curtain36,#openingCurtain35)>i:last-of-type::before{background-position:right center}
+body.dl-admin37 .admin-access382:has(#login:not([hidden]))::after{
+ background:#0c1519 url(prelude.svg) center / cover no-repeat
+}
+body.dl-admin37:not([data-park-revealed=true]) #remote384 .remote-head396{
+ background:linear-gradient(90deg,#101920 35%,#10192032),url(prelude.svg) 80% 50% / cover no-repeat
+}
+
+/* Edge lighting follows the inner hems as the cloth gathers. */
+:is(.curtain36,#openingCurtain35)>i{
+ --curtain-motion:820ms cubic-bezier(.24,.08,.23,1);
+ transition:width var(--curtain-motion);
+}
+:is(.curtain36,#openingCurtain35)>i>.velvet-strip{
+ opacity:.52;
+ background-color:#223b35;
+ transition:left var(--curtain-motion),width var(--curtain-motion);
+}
+:is(.curtain36,#openingCurtain35)>i::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,#020509ad,transparent 21%,transparent 76%,#03070aa6),
+ linear-gradient(270deg,#e4f5c133 0,transparent 2px,#02070a90 7px,transparent 16px);
+}
+:is(.curtain36,#openingCurtain35)>i:last-of-type::after{
+ background:linear-gradient(180deg,#020509ad,transparent 21%,transparent 76%,#03070aa6),
+ linear-gradient(90deg,#e4f5c133 0,transparent 2px,#02070a90 7px,transparent 16px);
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.curtain36,#openingCurtain35)>i,
+ :is(.curtain36,#openingCurtain35)>i>.velvet-strip{transition:none}
+}
