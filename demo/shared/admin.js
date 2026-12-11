@@ -60,7 +60,7 @@ function paintAnnouncement399(s=state){
 }
 $('announce').onclick=()=>{const draft=prep408?.announcement_draft||'',m=announcementModel399(state,draft);if(m.canPublish)change({announcement:draft})};
 $('removeAnnouncement399').onclick=()=>{if(announcementModel399(state,'').active)change({announcement:''})};
-DL35.watch(s=>{if(busy)return false;if(!state||s.revision>=state.revision)apply(s);return true},ok=>{online=ok;paintAdminConnection384(ok);if((authorized||DL35.hasSession())&&!DL35.authActive()){if(ok)keepAdmin403()}else if(!ok)status('Connection unavailable.');else if(!authorized&&$('message').textContent==='Connecting…')status('');controlState35()});
+DL35.watch(s=>{if(busy)return false;if(!state||s.revision>=state.revision)apply(s);return true},ok=>{online=ok;paintAdminConnection384(ok);if((authorized||DL35.hasSession())&&!DL35.authActive()){if(ok)keepAdmin403()}else if(!ok)status('Connection unavailable.');controlState35()});
 
 function invitationCode406(value){return String(value??'').trim().replace(/[\s-]+/g,'').toUpperCase()}
 function validInvitation406(value){const code=invitationCode406(value);return /^[A-Z0-9]{8,32}$/.test(code)&&/[A-Z]/.test(code)&&/[0-9]/.test(code)}
@@ -143,7 +143,7 @@ setupNavigation.addEventListener('click',event=>{
 selectSetupSection('preparation408');
 const syncWorkspace405=initWorkspaceTabs382(document);
 syncWorkspace405(null);
-function syncRole405(){const role=authorized?DL35.staffRole():null;syncWorkspace405(role);$('staffRole405').textContent=role==='super'?'Admin · Host access':role==='host'?'Host':'Staff access';document.title='DeloitteLand V1.3.0 · '+(role==='host'||new URLSearchParams(location.search).get('role')==='host'?'Host':'Admin');}
+function syncRole405(){const role=authorized?DL35.staffRole():null;syncWorkspace405(role);$('staffRole405').textContent=role==='super'?'Admin · Host access':role==='host'||new URLSearchParams(location.search).get('role')==='host'?'Host sign-in':'Admin sign-in';document.title='DeloitteLand V1.3.0 · '+(role==='host'||new URLSearchParams(location.search).get('role')==='host'?'Host':'Admin');}
 // V3.8.4: shared cues, mobile remote mirrors the same privileged actions.
 function musicName384(s){return s.stage===0&&s.arrival_page===2?'Meet & Move':({2:'Meet & Move',4:'Bright Steps',8:'Sunny Terrace',20:'Golden Hour'}[s.stage]||null)}
 // Remote state is confirmed by the server. No new write path.
