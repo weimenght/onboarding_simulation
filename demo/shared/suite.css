@@ -42,3 +42,12 @@ body.dl-admin37 .admin-tabs382{border-radius:10px;background:var(--dl-surface)}
  body.dl-admin37 .admin-status382 #message{grid-column:1/-1;order:3;margin:0;color:var(--dl-muted)}
  body.dl-admin37 .admin-status382 #logout{width:auto;justify-self:end}
 }
+
+/* Keep these cues legible on the Suite's dark surfaces in either OS appearance. */
+body.dl-participant37 #main .hero .eyebrow,
+body.dl-participant37 #main .panel .eyebrow,
+body.dl-participant37 #main .groupchip{color:#c1e69b}
+body.dl-participant37 #main .groupchip{min-height:44px}
+body.dl-admin37 #remote384 .remote-mode396 button[aria-pressed=true]{
+ color:#f4fff4;outline:1px solid #9bc873;outline-offset:-2px
+}
