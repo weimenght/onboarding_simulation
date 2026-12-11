@@ -1,0 +1,24 @@
+body.dl-admin37 .admin-status382.row{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center
+}
+body.dl-admin37 .admin-access382:has(#login:not([hidden])) .admin-status382{
+ border-top:1px solid var(--dl-border);padding-top:14px;margin-top:18px
+}
+body.dl-admin37 .admin-status382 .connection-chip384{
+ grid-column:1;justify-self:start;justify-content:start;min-width:0;
+ border:0;border-radius:0;background:none;padding:0;color:var(--dl-muted);text-align:start
+}
+body.dl-admin37 .admin-status382 .connection-chip384[data-connection=offline]{color:#f5d5a2}
+body.dl-admin37 .admin-status382 :is(.staff-sign-in,#logout){
+ grid-column:2;grid-row:1;justify-self:end;min-height:44px;padding-inline:15px
+}
+body.dl-admin37 .admin-access382:has(#login[hidden]) .staff-sign-in{display:none}
+body.dl-admin37 .admin-status382 #message{
+ grid-column:1/-1;margin:0;padding:0;max-height:none;overflow:visible;border:0;color:var(--dl-muted);
+ font-size:.875rem;overflow-wrap:anywhere
+}
+body.dl-admin37 .admin-status382 #message:empty{display:none}
+body.dl-participant37 .device>.demo35-status.connection-chip384{
+ position:static;justify-content:start;text-align:start;padding:8px 14px;
+ background:var(--dl-surface);border-block-end:1px solid var(--dl-border);font-size:.8125rem
+}

@@ -1,5 +1,5 @@
 'use strict';const $=x=>document.getElementById(x);let state=null,authorized=false,busy=false,online=false;let prep408=null,prepDirty408=false,prepLoading408=false,prepEdit408=0;const dirty35=new Set();const formKeys35={stage:'stage',group_count:'groups',spotlight:'spot',timer_duration:'minutes'};for(const id of Object.values(formKeys35)){for(const event of ['input','change'])$(id).addEventListener(event,()=>dirty35.add(id))}function field35(id,v){if(!dirty35.has(id))$(id).value=v}function controlState35(){$('controls').disabled=!authorized||!online||busy||!DL35.authActive()}function clearSaved35(patch){for(const k of Object.keys(patch))if(formKeys35[k])dirty35.delete(formKeys35[k])}
-const status=s=>$('message').textContent=s;
+const status=s=>$('message').textContent=s==='Connected · ready'||s==='Connection unavailable.'?'':s;
 function paintAdminConnection384(ok){const chip=$('adminConnection384'),label=ok?'Programme connected':'Connection lost · controls paused';chip.dataset.connection=ok?'connected':'offline';if(chip.textContent!==label)chip.textContent=label;}
 // Local observation: updated_at belongs to ALL writes and is not a section-start clock.
 function observeSection387(prior,stage,now){
@@ -60,7 +60,7 @@ function paintAnnouncement399(s=state){
 }
 $('announce').onclick=()=>{const draft=prep408?.announcement_draft||'',m=announcementModel399(state,draft);if(m.canPublish)change({announcement:draft})};
 $('removeAnnouncement399').onclick=()=>{if(announcementModel399(state,'').active)change({announcement:''})};
-DL35.watch(s=>{if(busy)return false;if(!state||s.revision>=state.revision)apply(s);return true},ok=>{online=ok;paintAdminConnection384(ok);if((authorized||DL35.hasSession())&&!DL35.authActive()){if(ok)keepAdmin403()}else if(!ok)status('Connection unavailable.');else if(!authorized&&$('message').textContent==='Connecting…')status('Connected · sign in to control');controlState35()});
+DL35.watch(s=>{if(busy)return false;if(!state||s.revision>=state.revision)apply(s);return true},ok=>{online=ok;paintAdminConnection384(ok);if((authorized||DL35.hasSession())&&!DL35.authActive()){if(ok)keepAdmin403()}else if(!ok)status('Connection unavailable.');else if(!authorized&&$('message').textContent==='Connecting…')status('');controlState35()});
 
 function invitationCode406(value){return String(value??'').trim().replace(/[\s-]+/g,'').toUpperCase()}
 function validInvitation406(value){const code=invitationCode406(value);return /^[A-Z0-9]{8,32}$/.test(code)&&/[A-Z]/.test(code)&&/[0-9]/.test(code)}
