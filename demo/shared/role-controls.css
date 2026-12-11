@@ -1,0 +1,31 @@
+/* Suppress visual carets on static UI while preserving text editing and focus. */
+body:is(.dl-admin37,.dl-participant37){caret-color:transparent}
+body:is(.dl-admin37,.dl-participant37) :is(input,textarea,[contenteditable]:not([contenteditable=false])){caret-color:auto}
+body:is(.dl-admin37,.dl-participant37) :is(button,summary,select,a):focus-visible{
+ outline:2px solid var(--dl-focus);outline-offset:2px
+}
+body.dl-admin37 .control-divider382{display:none}
+body.dl-admin37 #hostAdvanced110>.panel{
+ margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent
+}
+body.dl-admin37 #hostAdvanced110>.panel>summary{
+ display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 0;cursor:pointer
+}
+body.dl-admin37 #hostAdvanced110>.panel>summary::marker{content:''}
+body.dl-admin37 #hostAdvanced110>.panel>summary::-webkit-details-marker{display:none}
+body.dl-admin37 #hostAdvanced110>.panel>summary::after{
+ content:'+';margin-inline-start:auto;width:auto;height:auto;border:0;transform:none
+}
+body.dl-admin37 #hostAdvanced110>.panel[open]>summary::after{content:'−'}
+body.dl-admin37 #hostAdvanced110>.panel[open]{padding-bottom:12px}
+body.dl-admin37 #remote384 :is(.remote-nav396,.remote-mode396,.hostQuick408) button{
+ min-width:0;min-height:44px;white-space:normal;line-height:1.2
+}
+body.dl-admin37 #remote384 .remote-display396{padding-block:4px}
+body.dl-admin37 #remote384 .remote-label396{flex-wrap:wrap;gap:4px 10px}
+body.dl-participant37 :is(.journey-links384 button,.groupchip,.map-people summary){min-height:44px}
+@media(max-width:700px){
+ body.dl-admin37 #remote384 .remote-mode396 button{padding-inline:4px;font-size:.81rem}
+ body.dl-admin37 #remote384 .hostQuick408{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.dl-admin37 #remote384 .hostQuick408 button{padding-inline:4px;font-size:.79rem}
+}
