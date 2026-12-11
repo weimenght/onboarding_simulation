@@ -125,9 +125,25 @@ function initWorkspaceTabs382(doc){
   if(!available.includes(selected))activate(available.includes(requested)?requested:available[0]);
  };
 }
+// Restrict this local navigation to the setup workspace; it never changes event state.
+const setupNavigation=document.querySelector('.setup-sections');
+function selectSetupSection(id){
+ for(const button of setupNavigation.querySelectorAll('[data-setup-section]')){
+  const selected=button.dataset.setupSection===id;
+  const section=$(button.dataset.setupSection);
+  button.setAttribute('aria-pressed',String(selected));
+  section.hidden=!selected;
+  if(selected && section.tagName==='DETAILS')section.open=true;
+ }
+}
+setupNavigation.addEventListener('click',event=>{
+ const button=event.target.closest('[data-setup-section]');
+ if(button)selectSetupSection(button.dataset.setupSection);
+});
+selectSetupSection('preparation408');
 const syncWorkspace405=initWorkspaceTabs382(document);
 syncWorkspace405(null);
-function syncRole405(){const role=authorized?DL35.staffRole():null;syncWorkspace405(role);$('staffRole405').textContent=role==='super'?'Admin · Host access':role==='host'?'Host':'Staff access';document.title='DeloitteLand V1.1.0 · '+(role==='host'||new URLSearchParams(location.search).get('role')==='host'?'Host':'Admin');}
+function syncRole405(){const role=authorized?DL35.staffRole():null;syncWorkspace405(role);$('staffRole405').textContent=role==='super'?'Admin · Host access':role==='host'?'Host':'Staff access';document.title='DeloitteLand V1.3.0 · '+(role==='host'||new URLSearchParams(location.search).get('role')==='host'?'Host':'Admin');}
 // V3.8.4: shared cues, mobile remote mirrors the same privileged actions.
 function musicName384(s){return s.stage===0&&s.arrival_page===2?'Meet & Move':({2:'Meet & Move',4:'Bright Steps',8:'Sunny Terrace',20:'Golden Hour'}[s.stage]||null)}
 // Remote state is confirmed by the server. No new write path.
@@ -251,7 +267,7 @@ $('quickSession408').onclick=()=>toggleQuick408('session406','quickSession408');
 $('quickRecovery408').onclick=()=>{const panel=$('hostAdvanced110');panel.open=!panel.open;$('quickRecovery408').setAttribute('aria-expanded',String(panel.open));if(panel.open)panel.scrollIntoView?.({block:'nearest'})};
 for(const [panel,button] of [['notice37','quickNotice408'],['session406','quickSession408'],['hostAdvanced110','quickRecovery408']])$(panel).addEventListener('toggle',()=>{$(button).setAttribute('aria-expanded',String($(panel).open));if(panel!=='hostAdvanced110'&&!$(panel).open)$(panel).hidden=true});
 function paintPrep408(){if(!prep408)return;$('notice').textContent=prep408.announcement_draft||'No announcement prepared.';$('savePrep408').disabled=DL35.staffRole()!=='super'||!prepDirty408;
- if(!prepDirty408){$('rushAvailable408').checked=prep408.rush_available;$('draft408').value=prep408.announcement_draft}
+ if(!prepDirty408){$('rushAvailable408').checked=prep408.rush_available;$('draft408').value=prep408.announcement_draft||''}
  if(state){updateOpeningAdmin(state);paintAnnouncement399(state);paintRemote384(state)}showRushAdmin()}
 async function loadPrep408(force=false){if(!authorized||!DL35.authActive()||prepLoading408||busy||prepDirty408&&!force)return;prepLoading408=true;const epoch=sessionEpoch403,edit=prepEdit408;try{const p=await DL35.staffPreparation408();if(epoch!==sessionEpoch403||!authorized||edit!==prepEdit408||busy)return;prep408=p;prepDirty408=false;$('prepStatus408').textContent='Saved preparation · revision '+p.revision;paintPrep408()}catch(e){if(epoch===sessionEpoch403)$('prepStatus408').textContent='Preparation unavailable · check migration and connection.'}finally{prepLoading408=false}}
 for(const id of ['invitationCode406','rushAvailable408','draft408'])$(id).addEventListener('input',()=>{prepEdit408++;prepDirty408=true;$('prepStatus408').textContent='Unsaved preparation';$('savePrep408').disabled=DL35.staffRole()!=='super'||!prep408});

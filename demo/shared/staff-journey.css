@@ -1,0 +1,47 @@
+body.dl-admin37{
+ --desk-ink:#eff8f0;--desk-muted:#bfcec1;--desk-paper:#10221e;--desk-card:#172e28;--desk-rule:#3f5e51;--desk-tint:#243d32;
+ --dl-bg:var(--desk-paper);--dl-surface:var(--desk-card);--dl-surface2:var(--desk-tint);--dl-border:var(--desk-rule);--dl-muted:var(--desk-muted);--dl-text:var(--desk-ink);
+ background:var(--desk-paper);color:var(--desk-ink)
+}
+@media(prefers-color-scheme:light){body.dl-admin37{--desk-ink:#122f28;--desk-muted:#4b6256;--desk-paper:#f4f5ee;--desk-card:#fffef8;--desk-rule:#c9d6c9;--desk-tint:#eaf0e4}}
+body.dl-admin37 main{max-width:1120px;margin:auto}
+body.dl-admin37 .admin-header382{padding:12px 0 17px;border-bottom:1px solid var(--desk-rule);margin-bottom:16px}
+body.dl-admin37 .admin-links382 a{padding:8px 10px;color:var(--desk-ink);text-decoration:underline;text-underline-offset:.25em}
+body.dl-admin37 .admin-access382:has(#login:not([hidden])){max-width:860px;margin:clamp(28px,7vh,90px) auto;position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,4vw,46px)}
+@media(min-width:780px){
+ body.dl-admin37 .admin-access382:has(#login:not([hidden])){padding-right:min(45%,460px)}
+ .admin-access382:has(#login:not([hidden]))::after{content:"";position:absolute;top:0;bottom:0;right:0;width:43%;background:url(future-expo-phone.jpg) 50% 96% / 160% auto}
+}
+body.dl-admin37 #login label{display:block;margin:12px 0 4px}
+body.dl-admin37 .admin-tabs382{display:flex;gap:4px;align-items:stretch;padding:4px;background:var(--desk-tint);border:1px solid var(--desk-rule);border-radius:16px;margin:12px 0}
+body.dl-admin37 .admin-tabs382[hidden],.setup-workspace382>.panel[hidden]{display:none!important}
+body.dl-admin37 .admin-tabs382 button{border-radius:12px;min-height:44px;flex:1;color:var(--desk-muted);border:0;background:transparent}
+body.dl-admin37 .admin-tabs382 button[aria-selected=true],body.dl-admin37 .setup-sections button[aria-pressed=true]{background:#16483b;color:#fff;border-color:#16483b}
+body.dl-admin37 #view-setup382:not([hidden]){display:grid;grid-template-columns:minmax(165px,.31fr) minmax(0,1fr);gap:20px;align-items:start}
+.setup-sections{display:grid;align-content:start;gap:6px}
+body.dl-admin37 .setup-sections button{text-align:left;min-height:46px;padding:10px 15px;border-radius:10px}
+body.dl-admin37 #view-setup382>.panel{grid-column:2;margin:0;padding:clamp(16px,3vw,30px)}
+body.dl-admin37 #view-setup382>.panel>summary{font-size:clamp(20px,2vw,30px);letter-spacing:-.035em}
+body.dl-admin37 .fp-row110{padding:12px 0}
+body.dl-admin37 #remote384{background:transparent;border:0;padding:0;box-shadow:none;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.delivery-desk,.screen-desk{display:grid;align-content:start;min-width:0;gap:12px;background:var(--desk-card);border:1px solid var(--desk-rule);border-radius:18px;padding:clamp(14px,2vw,24px)}
+#remote384 .remote-head396{padding:20px;border-radius:13px;color:#f6faef;background:linear-gradient(130deg,#143b31,#205344)}
+#remote384 .remote-head396 h2{font-size:clamp(26px,3vw,42px);line-height:1.07;color:#fff;letter-spacing:-.04em;margin:5px 0 12px}
+#remote384 .remote-head396 :is(.remote-kicker396,.remote-clock384,.remote-next396,#hostCue110){color:#d6e9ce}
+#remote384 .remote-head396 time{color:white}
+#remote384 .remote-head396 #hostCue110:empty{display:none}
+#remote384 .remote-label396{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;margin-bottom:10px}
+#remote384 .remote-nav396 button{border-radius:12px}
+#remote384 button[data-proxy384=next],#remote384 .remote-action396{background:#c5e995;color:#153b30;border-color:#93b577}
+#remote384 .remote-mode396 button[aria-pressed=true]{background:#194939;color:white}
+#remote384 .remote-mode396 button[data-proxy384=blank][aria-pressed=true]{background:#142023;color:white}
+body.dl-admin37 #view-insights382:not([hidden]){grid-template-columns:1fr}
+#evalResults35 p{border-bottom:1px solid var(--desk-rule);padding:8px 0;margin:0}
+@media(max-width:700px){
+ body.dl-admin37 #view-setup382:not([hidden]),body.dl-admin37 #remote384{grid-template-columns:1fr;gap:10px}
+ body.dl-admin37 #view-setup382>.panel{grid-column:1}
+ .setup-sections{grid-template-columns:1fr 1fr}
+ body.dl-admin37:has(#login[hidden]) #remote384{padding:0;gap:10px}
+ .delivery-desk,.screen-desk{padding:12px;gap:10px}
+ #remote384 .remote-head396{padding:14px}
+}

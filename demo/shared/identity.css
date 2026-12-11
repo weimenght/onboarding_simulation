@@ -1,0 +1,10 @@
+@font-face{font-family:'Noto Sans SC';src:local('Noto Sans SC'),url('fonts/NotoSansSC-UI.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Noto Sans HK';src:local('Noto Sans HK'),url('fonts/NotoSansHK-UI.ttf') format('truetype');font-weight:100 900;font-display:swap}
+
+:root{--dl-en:Aptos,"Segoe UI",Arial,"Noto Sans SC",sans-serif;--dl-sc:"Noto Sans SC","PingFang SC",sans-serif;--dl-hk:"Noto Sans HK","PingFang HK",sans-serif}
+:lang(en){font-family:var(--dl-en)!important}
+:lang(zh),:lang(zh-Hans),:lang(zh-CN),[class*="zh"]{font-family:var(--dl-sc)!important}
+:lang(zh-Hant),:lang(zh-HK),:lang(zh-TW){font-family:var(--dl-hk)!important}
+.dl-word38,.brand,.word>span,.dl-signature{font-family:var(--dl-en)!important;letter-spacing:-.035em}
+
+.brand::before{background-image:url("deloitte-land-mark.svg?v=expo2")}

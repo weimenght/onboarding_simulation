@@ -1,0 +1,63 @@
+/* The editorial journey uses an English-first headline and a shared map camera.
+   Ceremony, reference map, blackout and finale retain their own projection layouts. */
+#stageScreen.editorial382 {
+  display:grid;position:relative;isolation:isolate;box-sizing:border-box;
+  grid-template-rows:9.5dvh minmax(0,1fr) 7.5dvh;gap:0;padding:0;overflow:hidden;
+  background:#0a201b;color:#f7f8ef;
+}
+#stageScreen.editorial382 .slide-header382,
+#stageScreen.editorial382 .slide-footer382 {
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:3;width:100%;max-width:none;
+  padding:0 4.2vw;margin:0;border:0;background:#0a201b;color:#eef5e8;
+}
+#stageScreen.editorial382 .slide-header382{border-bottom:1px solid #4c685b}
+#stageScreen.editorial382 .slide-footer382{border-top:1px solid #4c685b}
+#stageScreen .journey-wordmark{font-size:clamp(21px,3.7dvh,82px);font-weight:700;letter-spacing:-.055em}
+#stageScreen .slide-header382 .footer-programme394{display:flex;align-items:baseline;gap:1vw;flex-wrap:nowrap;font-size:clamp(13px,2.1dvh,52px);font-weight:550}
+#stageScreen .slide-header382 .footer-programme394 [lang=zh-Hans]{font-size:.8em;color:#bccfc0;font-weight:450}
+#stageScreen.editorial382 .slide-main382 {
+  position:relative;isolation:isolate;display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+  align-items:center;justify-items:stretch;gap:0;width:100%;height:100%;overflow:hidden;text-align:left;
+}
+#stageScreen.editorial382 .slide-copy382 {
+  z-index:2;grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:1.85dvh;
+  align-self:stretch;min-width:0;padding:1.8dvh 1.8vw 1.8dvh 4.2vw;text-align:left;
+}
+#stageScreen.editorial382 .journey-cue{display:flex;align-items:baseline;gap:.8vw;color:#c8eb9b;font-size:clamp(15px,2.2dvh,52px);font-weight:600}
+#stageScreen.editorial382 .journey-cue:before{content:"";align-self:center;width:2vw;height:.28dvh;background:#bde37c}
+#stageScreen.editorial382 .journey-cue small{font-size:.8em;color:#a9c5af;font-weight:450}
+#stageScreen.editorial382 .slide-subheader382{align-self:stretch;width:100%;text-align:left}
+#stageScreen.editorial382 .slide-subheader382 h1{font-size:clamp(32px,min(5.1vw,8.9dvh),185px);font-weight:650;line-height:1.02;letter-spacing:-.055em;color:#f8f9f2;margin:0;max-width:100%;text-wrap:balance}
+#stageScreen.editorial382 .slide-titlezh382{font-size:clamp(18px,min(2.15vw,4.2dvh),90px);font-weight:450;line-height:1.22;margin:.24em 0 0;color:#c2d4c3;text-align:left}
+#stageScreen.editorial382 .slide-body382{display:block;align-self:stretch;text-align:left;max-height:none;margin:1.1dvh 0 0;min-height:0}
+#stageScreen.editorial382 .slide-body382 p:not([lang]){font-size:clamp(16px,min(1.9vw,3.6dvh),74px);line-height:1.27;color:#eef5ec;font-weight:500;margin:0}
+#stageScreen.editorial382 .slide-body382 p[lang]{font-size:clamp(13px,min(1.4vw,2.5dvh),59px);line-height:1.4;color:#b9cebd;margin:.48em 0 0;font-weight:400}
+#stageScreen.editorial382 .slide-image382{grid-area:1/2;display:block;position:relative;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;min-height:0;margin:0;border:0;border-radius:0;overflow:hidden}
+#stageScreen.editorial382 .visual-frame391{display:block;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;margin:0;background:#18392f}
+#stageScreen.editorial382 .visual-frame391>svg{height:100%;width:100%;max-height:none;max-width:none;display:block}
+#stageScreen.editorial382[data-journey-art=map] .slide-image382{grid-column:1/3;margin-left:32%;width:68%}
+#stageScreen.editorial382[data-journey-art=map] .slide-image382:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a201b,rgba(10,32,27,.93) 6%,rgba(10,32,27,.22) 22%,transparent 36%)}
+#stageScreen.editorial382 .slide-footer382 .day-progress391{margin:0;width:100%;max-width:none}
+#stageScreen.editorial382 .slide-clock382:not(:empty){font-variant-numeric:tabular-nums;color:#d4ee9a;margin:1.6dvh 0 0;font-size:clamp(27px,5dvh,105px)}
+#stageScreen.editorial382 .slide-clock382.break-clock414{display:grid;font-size:inherit;width:100%;margin-top:2dvh;gap:.7vw}
+#stageScreen .break-clock414>div{padding:1.2dvh .65vw;border-radius:.6vw}
+#stageScreen .break-clock414>div span{font-size:clamp(11px,1.6dvh,35px)}
+#stageScreen .break-clock414>div strong{font-size:clamp(22px,4dvh,85px)}
+#stageScreen .break-clock414>small{font-size:clamp(9px,1.45dvh,31px)}
+#stageScreen.editorial382 .slide-main382:has(>.join-popup412:not([hidden])){grid-template-columns:42% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#stageScreen.editorial382 .slide-main382>.join-popup412:not([hidden]){grid-area:1/2;z-index:4;align-self:center;justify-self:center;height:auto;width:min(45vw,65dvh);max-height:96%}
+#stageScreen.editorial382 .slide-main382:has(>.join-popup412:not([hidden])) .slide-image382{visibility:visible;z-index:0}
+@media(max-aspect-ratio:1/1){
+ #stageScreen.editorial382{grid-template-rows:8dvh minmax(0,1fr) 8dvh}
+ #stageScreen.editorial382 .slide-main382,#stageScreen.editorial382 .slide-main382:has(>.join-popup412:not([hidden])){grid-template: minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr)}
+ #stageScreen.editorial382 .slide-copy382{grid-area:1/1;padding:1.2dvh 5vw;gap:.9dvh}
+ #stageScreen.editorial382 .slide-image382,#stageScreen.editorial382[data-journey-art=map] .slide-image382,#stageScreen.editorial382 .slide-main382>.join-popup412:not([hidden]){grid-area:2/1;width:100%;margin:0}
+ #stageScreen.editorial382 .slide-main382>.join-popup412:not([hidden]){width:auto;height:100%;max-width:96%;max-height:100%}
+ #stageScreen.editorial382[data-journey-art=map] .slide-image382:after{background:linear-gradient(180deg,#0a201b,transparent 20%)}
+ #stageScreen.editorial382 .slide-subheader382 h1{font-size:clamp(26px,min(8vw,5.8dvh),100px)}
+ #stageScreen.editorial382 .slide-titlezh382{font-size:clamp(17px,min(4.6vw,3dvh),60px)}
+ #stageScreen.editorial382 .slide-body382 p{margin:0}
+ #stageScreen.editorial382 .slide-clock382.break-clock414{margin-top:.8dvh}
+ #stageScreen .break-clock414>div{padding:.45dvh 1vw}
+}

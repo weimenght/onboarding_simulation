@@ -39,3 +39,17 @@ Verify active module resolution, deep links, back navigation, staff access, rele
 Staff open **Opening controls** or **Opening big screen** under Stations. The participant hub links to **Virtual opening** at /A1/#/opening. Start a round to enable phone taps. Effort decays until the target is reached. The curtain then opens fully and stays open until staff restart. The projector operator can enable the adaptive soundtrack and enter fullscreen.
 
 The curtain reveals the FY27 A1 program map. Staff choose the projected map language and toggle 17 individual participant map pieces in the dedicated Program Map staff tool (/#/programmap). After the reveal, phones show the grayscale map with their own EN/中文 selector. Staff can choose Modern campus, Heritage atlas, Tech blueprint or Future campus from Map style. The selection applies to phones and projection at the current lighting progress. The projector, staff preview and participant map show the same lighting progression. Each selected landmark fades into color. Selecting all 17 restores color to the terrain. Restarting a round clears its lighting.
+
+### A1 demo V1.2.0
+
+During the collective opening, participant taps gather the velvet on phones and the Big Screen. The projection plays the original adaptive orchestral music, with a six-bar lift and sustained resolution at the reveal. Select Full Screen on the projection to enable sound. Start, pause and recover the opening from the existing staff controls. Reduced-motion devices show the reveal without foil or animated folds.
+
+The phone and projection use separate Future Expo layouts for the same sixteen attractions. The base artwork is unpopulated. The participant map adds connected peers through its existing encounter layer. Projection reference maps label every destination in English and Chinese. Opening and closing scenes use the unlabelled landscape. Personal illumination still follows each participant’s discoveries.
+
+### A1 demo V1.3.0
+
+The connected participant journey uses the current programme section, personal station rotation and released learning to show destination artwork, map access and activity details. The park map becomes available after the collective opening. The Big Screen follows the host’s programme cues with English-first editorial layouts, landmark views, group rotation diagrams and bilingual timing information.
+
+In Event setup, an Admin can switch among preparation, registration, timetable and venues, and automatic rotation. The Host live desk groups the current cue, its action and navigation together. Screen mode, music, announcements and recovery remain available in the same workspace.
+
+On the A1 demo personal map, the registered participant and their group appear at their scheduled destination. A turquoise diamond marks a confirmed connection. Connections from another group appear at that group's programme destination for the encounter stage. The map list includes every represented person when portraits share a marker. The shared reference map shows the registered participant count, while nicknames, selected portraits and encounter links stay on personal screens.

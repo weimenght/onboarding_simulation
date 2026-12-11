@@ -1,6 +1,6 @@
 # DeloitteLand release naming
 
-Original suite: V0.0.0 (V0). Integrated A1: V1.0.0 (V1). This coordinated iteration: V1.1.0.
+Original suite: V0.0.0 (V0). Integrated A1: V1.0.0 (V1). Current integrated demo: V1.3.0.
 
 Use VMAJOR.MINOR.PATCH consistently in all four integrated views, release notes and PR titles. Machine metadata and cache identifiers use vMAJOR.MINOR.PATCH. A release version does not establish deployment or database readiness.
 
