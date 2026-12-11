@@ -32,7 +32,7 @@ body.dl-participant37 #aboutDemo413{box-sizing:border-box;width:min(560px,calc(1
 #aboutDemo413 .about-body413 h3{font-size:15px;margin:0 0 5px;color:var(--dl-text)}
 #aboutDemo413 .about-body413 p{font-size:14px;line-height:1.55;color:var(--dl-muted);margin:0}
 #aboutDemo413 button{min-width:44px;min-height:44px;border:1px solid var(--dl-border);border-radius:12px;background:var(--dl-surface2);color:var(--dl-text);font-size:22px}
-</style><link rel="stylesheet" href="../shared/opening.css?v=1.3.0"><script src="../shared/opening-cloth.js?v=1.3.0"></script><link rel="icon" href="../shared/deloitte-land-mark.svg?v=expo2"><link rel="stylesheet" href="../shared/identity.css?v=expo2"><link rel="stylesheet" href="../shared/participant-journey.css?v=expo3"><link rel="stylesheet" href="../shared/suite-ux.css?release=fba3955"><link rel="stylesheet" href="../shared/role-entry-layout.css"><link rel="stylesheet" href="../shared/role-controls.css"></head><body class="dl-participant37"><div class="shell"><section class="device" aria-label="Participant portal"><header id="head"></header><main class="content" id="main"></main></section><aside id="admin" class="admin collapsed"><div class="row between"><div><div class="eyebrow">STAKEHOLDER PREVIEW / V3.4</div><h2>Quick admin</h2></div><button class="secondary admin-toggle" data-act="adminToggle">Show / hide</button></div><div class="admin-body" id="adminBody"></div></aside></div><dialog id="modal" class="dialog"></dialog><div id="print" class="print-only"></div>
+</style><link rel="stylesheet" href="../shared/opening.css?v=1.3.0"><script src="../shared/opening-cloth.js?v=1.3.0"></script><link rel="icon" href="../shared/deloitte-land-mark.svg?v=expo2"><link rel="stylesheet" href="../shared/identity.css?v=expo2"><link rel="stylesheet" href="../shared/participant-journey.css?v=expo3"><link rel="stylesheet" href="../shared/suite-ux.css?release=fba3955"><link rel="stylesheet" href="../shared/role-entry-layout.css"><link rel="stylesheet" href="../shared/role-controls.css"><link rel="stylesheet" href="../shared/role-mobile-flow.css"></head><body class="dl-participant37"><div class="shell"><section class="device" aria-label="Participant portal"><header id="head"></header><main class="content" id="main"></main></section><aside id="admin" class="admin collapsed"><div class="row between"><div><div class="eyebrow">STAKEHOLDER PREVIEW / V3.4</div><h2>Quick admin</h2></div><button class="secondary admin-toggle" data-act="adminToggle">Show / hide</button></div><div class="admin-body" id="adminBody"></div></aside></div><dialog id="modal" class="dialog"></dialog><div id="print" class="print-only"></div>
 <meta name="dl35-release" content="v1.3.0"><script src="../shared/connection.js?v=1.3.0"></script><script src="../shared/expo-cameras.js"></script><script src="../shared/visuals.js?v=1.3.0"></script><script>
 'use strict';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -90,10 +90,29 @@ function stageDestination(st){
 function destinationName(id){
  return L[id]?mapLabel(id):socialLabels390[id]?loc(socialLabels390[id]):tx('Entrance','入口','入口');
 }
+function nextGroupStation(st){
+ if(!['gameTime','lunch','dinner'].includes(st.key))return null;
+ const next=ST[S.stage+1];
+ return next&&(next.r!==undefined||next.move!==undefined)?stageDestination(next):null;
+}
+function findGroupDestination(id,primary=false){
+ return B(tx('Show station on map','在地图上查看站点','在地圖上查看站點'),'tab:campus',primary?'primary full':'secondary full').replace('<button ','<button data-route-target="'+esc(id)+'" ');
+}
+document.addEventListener('click',event=>{
+ const target=event.target.closest('[data-route-target]')?.dataset.routeTarget;
+ if(!target)return;
+ requestAnimationFrame(()=>{
+  const marker=document.querySelector('.mapwrap [data-act="land:'+target+'"]');
+  if(!marker)return;
+  marker.classList.add('group-route-target');
+  marker.focus({preventScroll:true});
+  marker.scrollIntoView({block:'center',behavior:'instant'});
+ });
+});
 function journeyDestinationCard(st){
- const id=stageDestination(st);
+ const next=nextGroupStation(st),id=next||stageDestination(st);
  if(!id||!L[id])return '';
- const heading=st.move!==undefined?tx('Next destination','下一站','下一站'):t('now');
+ const heading=next||st.move!==undefined?tx('Next destination','下一站','下一站'):t('now');
  return '<section class="panel journey-destination"><div class="eyebrow">'+esc(heading)+'</div><h2>'+esc(destinationName(id))+'</h2>'+B(tx('Station details','站点详情','站點詳情'),'land:'+id,'secondary full')+'</section>';
 }
 function journeyTabs(active){
@@ -509,6 +528,7 @@ home=()=>{
  const review=S.released.some(id=>has('lit',id))||policy.finale;
  const support=homeSupport384(policy,st,review);
  let html=priorHome38().replace(/<button class="rushchip"[^>]*>[\s\S]*?<\/button>/,'');
+ const nextStation=nextGroupStation(st);
  const target=st.move!==undefined?route()[st.move]:st.r!==undefined?route()[st.r]:null,venue=target&&venue110(target);
  html=html.replace('</section>','</section>'+support.main);
  const destination=stageDestination(st),artId=S.opened&&destination?destination:'entry';
@@ -523,9 +543,15 @@ home=()=>{
  if(S.opened&&destination){
    const moving=st.move!==undefined;
    if(moving)html=html.replace(/class="primary full"/,'class="secondary full"');
-   const find=B(tx('Find on the map','在地图上查找','在地圖上尋找'),'tab:campus',moving?'primary full':'secondary full');
-   html=html.replace('</section>',find+portrait+'</section>');
+   const find=L[destination]?findGroupDestination(destination,moving):B(tx('Park map','园区地图','園區地圖'),'tab:campus','secondary full');
+   if(moving)html=html.replace(/<button[^>]+data-act="schedule"/,button=>find+button);
+   html=html.replace('</section>',(moving?'':find)+portrait+'</section>');
  }else html=html.replace('</section>',portrait+'</section>');
+ if(S.opened&&nextStation){
+   const venue=venue110(nextStation);
+   const nextCard='<section class="panel group-next"><div class="eyebrow">'+tx('Your next station','你的小组下一站','你的小組下一站')+'</div><h2>'+esc(destinationName(nextStation))+'</h2>'+(venue?'<p>'+esc(venue)+'</p>':'')+findGroupDestination(nextStation)+'</section>';
+   html=html.replace('</section>','</section>'+nextCard);
+ }
  return html.replace(/<\/div>$/,support.links+'</div>');
 };
 

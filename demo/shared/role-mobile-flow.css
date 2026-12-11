@@ -1,0 +1,15 @@
+body.dl-admin37 #remote384 .remote-head396,
+body.dl-admin37 .admin-status382 #message,
+body.dl-participant37 #main :is(.alertbar,.group-next){border-inline-start:0}
+body.dl-participant37 #main .group-next{
+ display:grid;gap:8px;padding:14px;border:1px solid var(--dl-border);border-radius:12px
+}
+body.dl-participant37 #main .group-next :is(h2,p){margin:0}
+body.dl-participant37 #main .group-route-target>rect{
+ stroke:#dafa9b;stroke-width:3;fill:#163b2d;fill-opacity:1
+}
+@media(max-width:650px){
+ body.dl-participant37 #main:has(#nick)>.stack>.journey-portrait{order:1}
+ body.dl-participant37 #main:has(#nick)>.stack{gap:10px}
+ body.dl-participant37 #main :is([data-route-target],[data-act="opening"]){min-height:44px}
+}
