@@ -40,6 +40,10 @@ These principles guide recommendations, not unilateral changes to programme requ
 - **Persistent announcement overlay.** Admin publishes, replaces or explicitly removes a shared announcement. Big Screen displays it as a passive chatbox independent of slide text, transitions and caption timing; Blackout temporarily hides it without clearing the message. No projection dismissal control. Participant retains its existing shared notice.
 - **Respect device preferences.** Admin and Participant use the browser/system light-dark preference and browser-local clock formatting. The programme schedule, shared countdowns and projection artistic direction remain independent.
 
+## Fictional cast and creative continuity (owner-approved, 12 December 2026)
+
+Use the six reusable fictional characters in [China fictional firms — reusable cast](CHINA_FICTIONAL_CAST.md) where they serve the learning purpose in DeloitteLand A1 and Experienced Hire (EH). They may also appear in Program Astra and other relevant China-based fictional firm scenarios. Preserve recognisable character identities while keeping programme roles and story contexts distinct. This is not a requirement to replace every existing character or participant avatar; the author is excluded. No real participant or staff identity, programme rule, backend or career history is implied. EH is a documented casting scope, not a verified implemented route in this baseline.
+
 ## Non-goals and boundaries
 
 No automatic integration with other owner projects; no real financial transactions; no use of simulation outcomes as employment assessment without explicit programme governance; no collection of unnecessary personal information; no expansion of activity catalogue without a clear event or learning need.

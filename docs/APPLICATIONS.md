@@ -30,6 +30,10 @@ Keep public redirects /admin/, /admin/m/, /journey/, /game/, /bc/, /qr/, /signal
 
 The shared language selector supports EN, Simplified Chinese (zh-Hans) and Traditional Chinese (zh-Hant, Hong Kong). Some older modules contain two base dictionaries and rely on shared conversion/replacement behavior; test language changes across embedded pages, not merely the shell. A1/info.txt is a bilingual participant text and moderation configuration, not the sole translation source. The shared m/rt.*.js contains DOM language conversion support. Preserve established Deloitte green (#86BC25), dark surfaces and time-of-day variants; this is a convention observed in code, not a newly approved brand manual. Preserve distinct participant, facilitator and operational interaction modes.
 
+## Fictional character artwork
+
+For A1 group-formation, campus and learning illustrations, and for future EH orientation and reflection scenarios, consult the [common fictional cast reference](CHINA_FICTIONAL_CAST.md). Use dedicated headshots for compact fictional identity displays, contextual portraits for storytelling and stateful SVG where interaction requires expression or pose changes. Keep real participant-selected identities and the existing encounter layer independent. Do not import Astra celestial labels into A1/EH unless separately required by the learning design. No route or runtime change is implied by this reference.
+
 ## Change checklist
 
 Verify active module resolution, deep links, back navigation, staff access, release switches, all affected locales, small-screen scrolling and big-screen readability. When replacing a versioned module, update all loaders/references and confirm a fresh and an already-open browser obtain the intended version. Do not infer that every module under m/ is an active route.
