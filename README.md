@@ -26,9 +26,9 @@ Baseline established 2026-12-03 against application commit [2828f41](https://git
 
 Documentation is public because the repository is public. Do not put participant records, staff account details, credentials, live join codes, puzzle solutions or internal event materials in it.
 
-## Separate Program Astra creative reference
+## Shared fictional cast for China-based firms
 
-[Program Astra — Reusable fictional cast](docs/ASTRA_CAST.md) records the owner's limited permission to reuse six fictional Journal characters. This documentation does not change the DeloitteLand / Project Sunrise project boundary or imply a shared application or backend.
+[China fictional firms — reusable cast](docs/CHINA_FICTIONAL_CAST.md) records the owner's permission to reuse the six fictional Journal characters in DeloitteLand A1, Experienced Hire (EH), Program Astra and relevant China-based fictional firm scenarios. [Astra-specific cast reference](docs/ASTRA_CAST.md) retains celestial identities and programme-specific rules. The author is excluded. Creative reuse does not change project boundaries or imply a shared application, backend or participant data.
 
 ## Release naming
 

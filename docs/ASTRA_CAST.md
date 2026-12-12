@@ -2,20 +2,20 @@
 
 **Decision:** 12 December 2026 · Owner-authorised creative reuse · Documentation only.
 
-Six fictional characters from the Learning Journal may be reused in Program Astra illustrations, fictional member journeys, Starfinder examples and experience demonstrations. The Journal author is excluded. This is a cross-project creative reference, not a shared application, real member record, programme policy or implementation approval.
+Six fictional characters from the Learning Journal may be reused in Program Astra illustrations, fictional member journeys, Starfinder examples and experience demonstrations. The Journal author is excluded. The owner's broader creative-reuse principle is recorded in [China fictional firms — reusable cast](CHINA_FICTIONAL_CAST.md), which also applies to DeloitteLand A1 and EH. This page retains the Astra-specific celestial identities and programme constraints. This is not a shared application, real member record, programme policy or implementation approval.
 
 ## Character index
 
-| Stable reference | Character | Proposed celestial identity | Creative direction | Developmental tension |
-|---|---|---|---|---|
-| `journal-alex` | Alex | Gemini | Initiator; dialogue, introductions and inclusive participation | Momentum / making room for others |
-| `journal-maya` | Maya | Spica | Observer; reflection, small-group exchange and ideas | Reflection / being understood |
-| `journal-daniel` | Daniel | Rigel | Optimiser; practical advice, technology and collaborative problem-solving | Efficiency / depth |
-| `journal-sophie` | Sophie | Polaris | Supporter; mentoring, encouragement and enabling others | Supporting others / personal development |
-| `journal-claire` | Claire | Altair | Explorer; new perspectives, creative ideas and opportunities | Certainty / exploration |
-| `journal-marcus` | Marcus | Ursa Major | Planner; dependable arrangements, resources and collaboration | Reliability / adaptability |
+| Stable reference | Character | Proposed celestial identity |
+| --- | --- | --- |
+| `journal-alex` | Alex | Gemini |
+| `journal-maya` | Maya | Spica |
+| `journal-daniel` | Daniel | Rigel |
+| `journal-sophie` | Sophie | Polaris |
+| `journal-claire` | Claire | Altair |
+| `journal-marcus` | Marcus | Ursa Major |
 
-The six identities and proposed stars derive from the Journal fictional cast registry. These are creative preferences, not Starfinder test results, personality assessments, evidence of talent or fixed behavioural predictions. The first four have established fictional learning-scenario behaviours; extended characterisations for Claire and Marcus remain proposals.
+The six identities and proposed stars derive from the Journal fictional cast registry. Shared creative directions and developmental tensions are maintained in [the common cast reference](CHINA_FICTIONAL_CAST.md). These are creative preferences, not Starfinder test results, personality assessments, evidence of talent or fixed behavioural predictions. The first four have established fictional learning-scenario behaviours; extended characterisations for Claire and Marcus remain proposals.
 
 ## Continuity and use
 
