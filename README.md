@@ -26,6 +26,10 @@ Baseline established 2026-12-03 against application commit [2828f41](https://git
 
 Documentation is public because the repository is public. Do not put participant records, staff account details, credentials, live join codes, puzzle solutions or internal event materials in it.
 
+## Separate Program Astra creative reference
+
+[Program Astra — Reusable fictional cast](docs/ASTRA_CAST.md) records the owner's limited permission to reuse six fictional Journal characters. This documentation does not change the DeloitteLand / Project Sunrise project boundary or imply a shared application or backend.
+
 ## Release naming
 
 Original suite V0.0.0; integrated A1 V1.0.0; current reviewable iteration **V1.3.0**. See [versioning](docs/VERSIONING.md).
