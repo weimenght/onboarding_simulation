@@ -32,4 +32,4 @@ Documentation is public because the repository is public. Do not put participant
 
 ## Release naming
 
-Original suite V0.0.0; integrated A1 V1.0.0; current reviewable iteration **V1.3.0**. See [versioning](docs/VERSIONING.md).
+Original suite V0.0.0; integrated A1 V1.0.0; current reviewable iteration **V1.3.1**. See [versioning](docs/VERSIONING.md).

@@ -77,3 +77,7 @@ Apply db/demo-v50-registration-qr.sql after v49. With Admin-prepared invitation 
 
 
 V1.1.0 presentation refinement: Launcher participation details are grouped in an information card; the Participant consent-screen information opens in a localized modal without leaving registration. Verify open/close, Escape, focus return, consent and the three languages on phones. The registration QR occupies its own slide column on landscape screens and a separate row on portrait screens; the slide title, description and illustration remain separate. Rehearse at actual projector size, with announcements, scan distance, cue changes and reconnects. No additional migration or cohort reset is required.
+
+### Application credential notice (V1.3.1)
+
+All staff account/password forms must visibly explain before entry that the credentials are application-specific, not firm credentials, and direct users to their programme contact if unsure. Check the launcher, integrated Admin/Host, and standalone Admin, Knowledge, QR and D.Signal forms in all supported languages. Passwordless participant flows must not request firm passwords. No authentication or database rule changes.
