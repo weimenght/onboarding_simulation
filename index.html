@@ -302,16 +302,16 @@ html[lang^="zh"] .sw-sec { letter-spacing: .04em; }
       <div>
         <div class="eyebrow" data-t="staffEyebrow"></div>
         <h1 data-t="loginTitle"></h1>
-        <p class="sub" data-t="loginSub"></p>
+        <p class="sub" data-t="loginSub"></p><aside id="app-credential-notice" data-no-hant style="border:1px solid #86BC25;border-inline-start:4px solid #86BC25;border-radius:8px;padding:12px;font-size:14px;line-height:1.55;margin:8px 0;grid-column:1/-1" aria-label="Application account notice"><p lang="en" data-no-hant style="margin:0 0 6px">Use only the account and password issued for this application. Do not use your firm account or firm password. If in doubt, ask your programme contact for clarification.</p><p lang="zh-CN" data-no-hant style="margin:0 0 6px">请仅使用为本应用提供的账户和密码。请勿使用事务所账户或密码。如有疑问，请向您的项目联系人确认。</p><p lang="zh-HK" data-no-hant style="margin:0">請只使用本應用程式專用的帳戶及密碼。請勿使用事務所帳戶或密碼。如有疑問，請向你的計劃聯絡人查詢。</p></aside>
       </div>
       <div class="field">
         <label for="loginEmail" data-t="email"></label>
-        <input class="input" id="loginEmail" type="email" autocomplete="username" inputmode="email" placeholder="name@e.mail" required>
+        <input class="input" id="loginEmail" aria-describedby="app-credential-notice" type="email" autocomplete="username" inputmode="email" placeholder="name@e.mail" required>
       </div>
       <div class="field">
         <label for="loginPw" data-t="password"></label>
         <div class="pw">
-          <input class="input" id="loginPw" type="password" autocomplete="current-password" required>
+          <input class="input" id="loginPw" aria-describedby="app-credential-notice" type="password" autocomplete="current-password" required>
           <button type="button" id="pwEye" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
         </div>
       </div>

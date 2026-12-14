@@ -175,12 +175,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         </div>
       </div>
 
-      <form onsubmit="handleLoginSubmit(event)" class="space-y-4 relative z-10 text-left">
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4 relative z-10 text-left"><aside id="app-credential-notice" data-no-hant style="border:1px solid #86BC25;border-inline-start:4px solid #86BC25;border-radius:8px;padding:12px;font-size:14px;line-height:1.55;margin:8px 0;grid-column:1/-1" aria-label="Application account notice"><p lang="en" data-no-hant style="margin:0 0 6px">Use only the account and password issued for this application. Do not use your firm account or firm password. If in doubt, ask your programme contact for clarification.</p><p lang="zh-CN" data-no-hant style="margin:0 0 6px">请仅使用为本应用提供的账户和密码。请勿使用事务所账户或密码。如有疑问，请向您的项目联系人确认。</p><p lang="zh-HK" data-no-hant style="margin:0">請只使用本應用程式專用的帳戶及密碼。請勿使用事務所帳戶或密碼。如有疑問，請向你的計劃聯絡人查詢。</p></aside>
         <div>
           <label class="block text-[11px] font-semibold text-gray-400 mb-1.5 uppercase tracking-wider" data-i18n="labelEmail">登录邮箱</label>
           <div class="relative">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"><i class="fa-solid fa-envelope"></i></span>
-            <input id="emailInput" type="email" placeholder="name@e.mail" autocomplete="username" class="w-full h-11 bg-black/60 border-2 border-white/15 focus:border-deloitte-green focus:outline-none rounded-xl pl-10 pr-4 text-sm text-white placeholder-gray-600 transition-colors" required>
+            <input id="emailInput" aria-describedby="app-credential-notice" type="email" placeholder="name@e.mail" autocomplete="username" class="w-full h-11 bg-black/60 border-2 border-white/15 focus:border-deloitte-green focus:outline-none rounded-xl pl-10 pr-4 text-sm text-white placeholder-gray-600 transition-colors" required>
           </div>
         </div>
 
@@ -188,7 +188,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           <label class="block text-[11px] font-semibold text-gray-400 mb-1.5 uppercase tracking-wider" data-i18n="labelPassword">密码</label>
           <div class="relative">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"><i class="fa-solid fa-lock"></i></span>
-            <input id="passwordInput" type="password" placeholder="••••••••••••" autocomplete="current-password" class="w-full h-11 bg-black/60 border-2 border-white/15 focus:border-deloitte-green focus:outline-none rounded-xl pl-10 pr-10 text-sm text-white placeholder-gray-600 transition-colors" required>
+            <input id="passwordInput" aria-describedby="app-credential-notice" type="password" placeholder="••••••••••••" autocomplete="current-password" class="w-full h-11 bg-black/60 border-2 border-white/15 focus:border-deloitte-green focus:outline-none rounded-xl pl-10 pr-10 text-sm text-white placeholder-gray-600 transition-colors" required>
             <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xs p-1">
               <i id="toggleEyeIcon" class="fa-solid fa-eye"></i>
             </button>
